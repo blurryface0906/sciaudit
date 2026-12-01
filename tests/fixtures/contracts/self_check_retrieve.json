@@ -1,0 +1,8 @@
+{
+  "action": "retrieve",
+  "prediction": null,
+  "issues": [
+    "Need the numerical results table."
+  ],
+  "query": "Method Z Dataset A accuracy Table 1"
+}

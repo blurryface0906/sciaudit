@@ -1,0 +1,30 @@
+{
+  "instance_id": "SYNTH_C01",
+  "paper_id": "SYNTH",
+  "query": "Method Z 82.0% accuracy Dataset A",
+  "candidates": [
+    {
+      "block": {
+        "bid": "b003",
+        "kind": "table",
+        "section": "Results",
+        "page": 3,
+        "label": "Table 1",
+        "text": "Dataset A accuracy: Method Z = 82.0%; Baseline R = 79.5%."
+      },
+      "rank": 1,
+      "score": 4.2
+    },
+    {
+      "block": {
+        "bid": "b001",
+        "kind": "text",
+        "section": "Abstract",
+        "page": 1,
+        "text": "We compare Method Z with Baseline R on Dataset A."
+      },
+      "rank": 2,
+      "score": 1.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "query": "Method Z reaches 82.0% accuracy on Dataset A.",
+  "entities": {
+    "methods": [
+      "Method Z"
+    ],
+    "datasets": [
+      "Dataset A"
+    ],
+    "metrics": [
+      "accuracy"
+    ],
+    "values": [
+      "82.0%"
+    ],
+    "comparisons": [],
+    "conditions": []
+  }
+}

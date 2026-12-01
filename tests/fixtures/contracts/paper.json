@@ -1,0 +1,28 @@
+{
+  "paper_id": "SYNTH",
+  "title": "Synthetic fixture for interface tests",
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 1,
+      "text": "We compare Method Z with Baseline R on Dataset A."
+    },
+    {
+      "bid": "b003",
+      "kind": "table",
+      "section": "Results",
+      "page": 3,
+      "label": "Table 1",
+      "text": "Dataset A accuracy: Method Z = 82.0%; Baseline R = 79.5%."
+    },
+    {
+      "bid": "b005",
+      "kind": "text",
+      "section": "Limitations",
+      "page": 4,
+      "text": "No experiments on other datasets are included."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "instance_id": "SYNTH_C01",
+  "verdict": "warranted",
+  "confidence": 0.9,
+  "predicted_eids": [
+    "b001"
+  ],
+  "issue_tags": [],
+  "rationale_short": "The comparison in b001 supports the stated accuracy."
+}

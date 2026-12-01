@@ -1,0 +1,6 @@
+{
+  "contract_version": "1",
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "model": null
+}

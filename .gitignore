@@ -19,6 +19,7 @@ __pycache__/
 # Local runtime logs and generated predictions (keep folder via .gitkeep)
 logs/*.json
 logs/*.jsonl
+logs/*/
 outputs/*.json
 outputs/*.jsonl
 

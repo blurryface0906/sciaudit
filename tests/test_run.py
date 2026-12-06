@@ -1,0 +1,104 @@
+"""Batch integration uses synthetic records and writes only to pytest temp dirs."""
+
+from copy import deepcopy
+import json
+
+import pytest
+import run
+
+from src import agent
+from src.contracts import ModelError
+from src.validation import get_schema
+from tests.fakes import FakeLLMClient
+from tests.test_agent_integration import accept, fake_verifier
+
+
+@pytest.fixture
+def batch(tmp_path, fixture_data):
+    item = fixture_data("input")
+    item["article_path"] = "paper.json"
+    (tmp_path / "paper.json").write_text(json.dumps(fixture_data("paper")), encoding="utf-8")
+    (tmp_path / "inputs.jsonl").write_text(json.dumps(item) + "\n", encoding="utf-8")
+    args = ["--method", "agent", "--repo-root", str(tmp_path), "--input", "inputs.jsonl",
+            "--output", "out.jsonl", "--log-dir", "run-logs"]
+    return tmp_path, item, args
+
+
+def read_lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def test_agent_batch_writes_prediction_and_trace(batch, fixture_data, monkeypatch):
+    root, _, args = batch
+    monkeypatch.setattr(agent.verification, "verify_claim", fake_verifier)
+    prediction = fixture_data("prediction")
+    client = FakeLLMClient([prediction, accept(prediction)])
+    assert run.main(args, client=client) == 0
+    assert read_lines(root / "out.jsonl") == [prediction]
+    assert read_lines(root / "run-logs/errors.jsonl") == []
+    events = read_lines(root / "run-logs/events.jsonl")
+    assert any(e["stage"] == "retrieval" for e in events)
+    assert any(e["stage"] == "self_check" for e in events)
+    manifest = json.loads((root / "run-logs/run_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["completed"] == 1 and manifest["failed"] == 0
+    assert manifest["finished_utc"]
+    assert manifest["papers_sha256"]["paper.json"] == run.digest(root / "paper.json")
+    assert manifest["client_class"] == "FakeLLMClient"
+
+
+def test_batch_continues_after_model_failure_without_fabricating_prediction(batch, fixture_data, monkeypatch):
+    root, first, args = batch
+    second = {**deepcopy(first), "instance_id": "SYNTH_C02"}
+    (root / "inputs.jsonl").write_text("\n".join(json.dumps(x) for x in [first, second]) + "\n", encoding="utf-8")
+    monkeypatch.setattr(agent.verification, "verify_claim", fake_verifier)
+    prediction = {**fixture_data("prediction"), "instance_id": second["instance_id"]}
+    client = FakeLLMClient([ModelError("synthetic service failure"), prediction, accept(prediction)])
+    assert run.main(args, client=client) == 1
+    assert read_lines(root / "out.jsonl") == [prediction]
+    errors = read_lines(root / "run-logs/errors.jsonl")
+    assert len(errors) == 1 and errors[0]["instance_id"] == first["instance_id"]
+    assert "verdict" not in errors[0]
+    manifest = json.loads((root / "run-logs/run_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["completed"] == manifest["failed"] == 1
+
+
+def test_batch_preserves_existing_output(batch):
+    root, _, args = batch
+    (root / "out.jsonl").write_bytes(b"existing result")
+    assert run.main(args, client=FakeLLMClient([])) == 1
+    assert (root / "out.jsonl").read_bytes() == b"existing result"
+    assert not (root / "run-logs").exists()
+
+
+def test_missing_client_does_not_create_fake_results(batch, monkeypatch):
+    root, _, args = batch
+    def missing(config):
+        raise run.PipelineError("client not connected")
+    monkeypatch.setattr(run, "build_client", missing)
+    assert run.main(args) == 1
+    assert not (root / "out.jsonl").exists()
+    assert not (root / "run-logs").exists()
+
+
+def test_baseline_uses_gosha_interface_and_validates_result(batch, fixture_data, monkeypatch):
+    root, _, args = batch
+    args[1] = "baseline"
+    def baseline(item, paper, *, client, trace, call_id):
+        return client.complete_json([{"role": "user", "content": json.dumps({"claim": item["claim"], "paper": paper})}],
+                                    schema=get_schema("prediction"), call_id=call_id, trace=trace)
+    monkeypatch.setattr(run.baseline, "run_baseline", baseline)
+    prediction = fixture_data("prediction")
+    client = FakeLLMClient([prediction])
+    assert run.main(args, client=client) == 0
+    assert read_lines(root / "out.jsonl") == [prediction]
+    assert client.call_count == 1
+    assert "paper" in json.loads(client.calls[0]["messages"][0]["content"])
+
+
+def test_malformed_item_does_not_crash_batch(batch):
+    root, item, args = batch
+    del item["article_path"]
+    (root / "inputs.jsonl").write_text(json.dumps(item) + "\n", encoding="utf-8")
+    assert run.main(args, client=FakeLLMClient([])) == 1
+    assert read_lines(root / "out.jsonl") == []
+    assert read_lines(root / "run-logs/errors.jsonl")[0]["error"] == "InputError"

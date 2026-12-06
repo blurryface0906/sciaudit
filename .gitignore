@@ -2,6 +2,12 @@
 .env
 .env.*
 !.env.example
+
+# I-JEPA originals and local full-text derivatives. Rebuild with prepare_ijepa.py.
+/data/papers/source/154/
+/data/papers/154.json
+/data/papers/154.manifest.json
+/data/papers/154.review.html
 *.key
 *.pem
 .venv/
@@ -13,6 +19,7 @@ __pycache__/
 # Local runtime logs and generated predictions (keep folder via .gitkeep)
 logs/*.json
 logs/*.jsonl
+logs/*/
 outputs/*.json
 outputs/*.jsonl
 

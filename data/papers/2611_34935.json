@@ -1,0 +1,2575 @@
+{
+  "paper_id": "2611_34935",
+  "title": "Can image generation help visual reasoning? An empirical study",
+  "blocks": [
+    {
+      "bid": "p0001-b001",
+      "page": 1,
+      "kind": "other",
+      "text": "arXiv:2611.34935v1 [cs.LG] 25 Nov 2026"
+    },
+    {
+      "bid": "p0001-b002",
+      "page": 1,
+      "kind": "heading",
+      "text": "CAN IMAGE GENERATION HELP VISUAL REASONING? AN EMPIRICAL STUDY",
+      "section": "CAN IMAGE GENERATION HELP VISUAL REASONING? AN EMPIRICAL STUDY"
+    },
+    {
+      "bid": "p0001-b003",
+      "page": 1,
+      "kind": "text",
+      "text": "Xueyang Yu1∗ , Yifan Jing1∗ , Taiming Lu1 , Linrong Cai1 , Zhipeng Cai2 , Yunyang Xiong2 , Gabriel Sarch1 , Zhuang Liu1",
+      "section": "CAN IMAGE GENERATION HELP VISUAL REASONING? AN EMPIRICAL STUDY"
+    },
+    {
+      "bid": "p0001-b004",
+      "page": 1,
+      "kind": "text",
+      "text": "1Princeton University 2Meta",
+      "section": "CAN IMAGE GENERATION HELP VISUAL REASONING? AN EMPIRICAL STUDY"
+    },
+    {
+      "bid": "p0001-b005",
+      "page": 1,
+      "kind": "other",
+      "text": "∗Equal contribution",
+      "section": "CAN IMAGE GENERATION HELP VISUAL REASONING? AN EMPIRICAL STUDY"
+    },
+    {
+      "bid": "p0001-b006",
+      "page": 1,
+      "kind": "heading",
+      "text": "ABSTRACT",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b007",
+      "page": 1,
+      "kind": "text",
+      "text": "Language models think in words; then multimodal models might think in images. We test whether a generated helper improves the answer to a visual question. A model describes the helper it needs and then answers using the original and generated images together. Across 13 vision-language model and generator pairs, generation lowers mean accuracy by 3.7 percentage points, with declines on nine of ten tasks. Two unified models, BAGEL and Janus-Pro-7B, each lose accuracy on eight tasks. On VSTAR, adding a generated image to the same planning hint lowers accuracy by 10.47 points. Repeated image edits yield different outcomes across tasks. ChartQAPro and MathVista stay below their no-generation baselines, while ERQA gains three points after ten edits.",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b008",
+      "page": 1,
+      "kind": "other",
+      "text": "github.com/zlab-princeton/visual-reasoning",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b009",
+      "page": 1,
+      "kind": "caption",
+      "text": "Figure 1: Reasoning with generated images lowers accuracy. Top left: a VLM writes a hint, an image generator draws it, and the VLM answers using the generated image, which shows a large white stool in place of the small blue one (inset). Top right: accuracy with text-only reasoning (gray) and with the generated image (purple), and the change, on three tasks and on all ten, averaged over 13 VLM-generator pairs. Bottom: more failures, where the generated image changes or drops the object asked about (insets zoom in; the VLM's answers in red, the correct ones in gray).",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b010",
+      "page": 1,
+      "kind": "text",
+      "text": "What color is the stool?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b011",
+      "page": 1,
+      "kind": "text",
+      "text": "\"Zoom in on",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b012",
+      "page": 1,
+      "kind": "text",
+      "text": "the stool.\"",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b013",
+      "page": 1,
+      "kind": "text",
+      "text": "VLM",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b014",
+      "page": 1,
+      "kind": "text",
+      "text": "Image generator",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b015",
+      "page": 1,
+      "kind": "text",
+      "text": "truth: blue",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b016",
+      "page": 1,
+      "kind": "text",
+      "text": "VLM answers white",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b017",
+      "page": 1,
+      "kind": "text",
+      "text": "VSTAR",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b018",
+      "page": 1,
+      "kind": "text",
+      "text": "-20.9",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b019",
+      "page": 1,
+      "kind": "text",
+      "text": "MathVista",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b020",
+      "page": 1,
+      "kind": "text",
+      "text": "-5.3",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b021",
+      "page": 1,
+      "kind": "text",
+      "text": "ERQA",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b022",
+      "page": 1,
+      "kind": "text",
+      "text": "-4.3",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b023",
+      "page": 1,
+      "kind": "text",
+      "text": "all 10 tasks",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b024",
+      "page": 1,
+      "kind": "text",
+      "text": "-3.7",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b025",
+      "page": 1,
+      "kind": "text",
+      "text": "40% 50% 60% 70% 80% 90%",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b026",
+      "page": 1,
+      "kind": "text",
+      "text": "● text only → ● with generated image",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b027",
+      "page": 1,
+      "kind": "text",
+      "text": "Δ",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b028",
+      "page": 1,
+      "kind": "text",
+      "text": "Kite color?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b029",
+      "page": 1,
+      "kind": "text",
+      "text": "blue",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b030",
+      "page": 1,
+      "kind": "text",
+      "text": "red",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b031",
+      "page": 1,
+      "kind": "text",
+      "text": "Flower color?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b032",
+      "page": 1,
+      "kind": "text",
+      "text": "white",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b033",
+      "page": 1,
+      "kind": "text",
+      "text": "pink",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b034",
+      "page": 1,
+      "kind": "text",
+      "text": "Cap color?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b035",
+      "page": 1,
+      "kind": "text",
+      "text": "red",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b036",
+      "page": 1,
+      "kind": "text",
+      "text": "blue",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b037",
+      "page": 1,
+      "kind": "text",
+      "text": "Painted eye color?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b038",
+      "page": 1,
+      "kind": "text",
+      "text": "yellow",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b039",
+      "page": 1,
+      "kind": "text",
+      "text": "white",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b040",
+      "page": 1,
+      "kind": "text",
+      "text": "Mailbox color?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b041",
+      "page": 1,
+      "kind": "text",
+      "text": "black",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b042",
+      "page": 1,
+      "kind": "text",
+      "text": "red",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b043",
+      "page": 1,
+      "kind": "text",
+      "text": "How many blue sails?",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b044",
+      "page": 1,
+      "kind": "text",
+      "text": "one",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b045",
+      "page": 1,
+      "kind": "text",
+      "text": "none",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0001-b046",
+      "page": 1,
+      "kind": "other",
+      "text": "1",
+      "section": "ABSTRACT"
+    },
+    {
+      "bid": "p0002-b001",
+      "page": 2,
+      "kind": "heading",
+      "text": "1 INTRODUCTION",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b002",
+      "page": 2,
+      "kind": "text",
+      "text": "Long before we learned to write, we learned to draw: on cave walls tens of thousands of years ago, and again in every child's first crayon drawing. And we never stop. A student stuck on a geometry problem draws one extra line, and the proof falls into place. At sixteen, Einstein imagined chasing a beam of light; ten years later, that picture became special relativity. Even without paper, we rotate and rearrange images in the mind's eye, an ability we call imagination (Kosslyn, 1996). Pictures are not just something we look at; they are something we think with (Larkin & Simon, 1987). Now machines have learned to draw as well (Esser et al., 2024; Labs, 2024; Google DeepMind, 2025a). If a machine can draw, can it also think by drawing?",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b003",
+      "page": 2,
+      "kind": "text",
+      "text": "For now, vision-language models (VLMs) think almost entirely in words. They glance at an image once, then reason about it in long chains of text (Liu et al., 2023; Bai et al., 2025b); scaling them with chain-of-thought (Shao et al., 2024; Zhang et al., 2024b) or long-context reinforcement learning (DeepSeek-AI, 2025; Shen et al., 2025b) makes those chains longer, but no less textual. Recent visual reasoning methods let models look again, cropping, zooming, and annotating the input midreasoning (Hu et al., 2024; Zheng et al., 2025; Su et al., 2025). But looking again is not imagining. A student who draws that extra line is not zooming into the diagram; they are adding something that was never there. Image generators can add exactly such things, and early work shows that, with curated training data in narrow settings, generated images can help (Li et al., 2025b; Wu et al., 2025b; Gu et al., 2025). So we gave models a pencil and real problems. Mostly, they drew the wrong thing.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b004",
+      "page": 2,
+      "kind": "text",
+      "text": "Zebra-CoT (Li et al., 2025a) supplies interleaved text and image training data, and RealUnify (Shi et al., 2025b) studies how understanding and generation support each other in unified models. We use Reasoning with Imagination (Figure 2) to measure how a generated helper changes the answer to a visual question. In the first turn, a VLM writes a short hint describing an image that would help, such as zoom into the top-left panel and annotate the legend. A generator uses the hint and the input images to produce the helper. In the second turn, the VLM answers using the originals and the helper together. We compare each model with its own direct-answer baseline in both modular pipelines and unified models.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b005",
+      "page": 2,
+      "kind": "text",
+      "text": "We evaluate 13 VLM-generator pipelines and two unified models, BAGEL (Deng et al., 2025) and Janus-Pro-7B (Chen et al., 2025b), on nine benchmarks spanning ten tasks. Generation lowers accuracy in 106 of 130 modular pipeline-task comparisons, with losses of up to 31.3 points on VSTAR (Wu & Xie, 2024). Each unified model loses accuracy on eight tasks. BAGEL gains on MathVista (Lu et al., 2024) and RoboSpatial-Compatibility (Song et al., 2025a), while Janus gains on VisualPuzzles and Rover-TG.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b006",
+      "page": 2,
+      "kind": "text",
+      "text": "We examine where errors enter the pipeline, hold the planning turn fixed while changing the helper, and vary the number of generation calls (Section 5).",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b007",
+      "page": 2,
+      "kind": "text",
+      "text": "Hint and image quality. Of the failures we annotated, 66% had a bad hint, 28% a faulty image, and 6% an error in the final inference. On VSTAR, when the hint calls for a crop, applying it to the original pixels raises accuracy by 20.93 points over a generated edit.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b008",
+      "page": 2,
+      "kind": "text",
+      "text": "Test-time scaling depends on the task. Extra text reasoning raises accuracy on two of three benchmarks. With up to ten image edits, ChartQAPro and MathVista stay below their nogeneration baselines at every checkpoint. ERQA ends above baseline.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b009",
+      "page": 2,
+      "kind": "text",
+      "text": "These comparisons distinguish failures in planning from failures in rendering the requested evidence. On VSTAR, even when the request stays the same, how the helper is produced changes the model's answer.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0002-b010",
+      "page": 2,
+      "kind": "other",
+      "text": "2",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b001",
+      "page": 3,
+      "kind": "caption",
+      "text": "Figure 2: The Reasoning with Imagination pipeline. The VLM writes a hint, the generator draws a helper, and the VLM answers using evidence from the original images and the helper together.",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b002",
+      "page": 3,
+      "kind": "text",
+      "text": "1",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b003",
+      "page": 3,
+      "kind": "text",
+      "text": "2",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b004",
+      "page": 3,
+      "kind": "text",
+      "text": "3",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b005",
+      "page": 3,
+      "kind": "text",
+      "text": "turn 2 keeps the image, question, and hint",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b006",
+      "page": 3,
+      "kind": "text",
+      "text": "the input image also goes to the generator",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b007",
+      "page": 3,
+      "kind": "text",
+      "text": "Q: Girl's shirt color?",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b008",
+      "page": 3,
+      "kind": "text",
+      "text": "VLM",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b009",
+      "page": 3,
+      "kind": "text",
+      "text": "turn 1",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b010",
+      "page": 3,
+      "kind": "text",
+      "text": "\"Zoom in to",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b011",
+      "page": 3,
+      "kind": "text",
+      "text": "the girl.\"",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b012",
+      "page": 3,
+      "kind": "text",
+      "text": "Image",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b013",
+      "page": 3,
+      "kind": "text",
+      "text": "generator",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b014",
+      "page": 3,
+      "kind": "text",
+      "text": "VLM",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b015",
+      "page": 3,
+      "kind": "text",
+      "text": "turn 2",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b016",
+      "page": 3,
+      "kind": "text",
+      "text": "pink",
+      "section": "1 INTRODUCTION"
+    },
+    {
+      "bid": "p0003-b017",
+      "page": 3,
+      "kind": "heading",
+      "text": "2 REASONING WITH IMAGINATION",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b018",
+      "page": 3,
+      "kind": "text",
+      "text": "Reasoning with Imagination inserts one generated image into a VLM's reasoning (Figure 2). The input is a visual question: one or more images and a question about them. Instead of answering directly, as in the text-only baseline, the model proceeds in three steps.",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b019",
+      "page": 3,
+      "kind": "text",
+      "text": "Step 1: Hint. In the first turn, the VLM receives the images and the question but is instructed not to answer yet. Instead, we prompt it to write a hint of one or two sentences describing a single helper image that would make the question easier, such as \"zoom into the top-left panel and annotate the legend\" or \"rotate the first image to the right by 30 degrees.\"",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b020",
+      "page": 3,
+      "kind": "text",
+      "text": "Step 2: Generation. An image generator draws the helper image from the hint and the input images. Generators that accept only one image edit the first input image; those that accept several see all of them. Unless stated otherwise, each question receives one helper image.",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b021",
+      "page": 3,
+      "kind": "text",
+      "text": "Step 3: Inference. The helper image is added to the same conversation in a second turn. The VLM then answers with the question, the original images, its hint, and the helper image all in context, and is asked to use evidence from every image. All prompts are in Appendix B.",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b022",
+      "page": 3,
+      "kind": "text",
+      "text": "Modular and unified models. In modular pipelines, a VLM plans and answers, and a separate generator produces the helper. In the unified setting, one model performs all three steps. For Janus-Pro-7B, we condition its generation head on the original image embeddings and the hint. The same backbone then answers from the original images, hint, and helper.",
+      "section": "2 REASONING WITH IMAGINATION"
+    },
+    {
+      "bid": "p0003-b023",
+      "page": 3,
+      "kind": "heading",
+      "text": "3 EXPERIMENTS",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0003-b024",
+      "page": 3,
+      "kind": "table",
+      "text": "R1: C1: [header] VLM | C2: [header]  | C3: [header] image generator\nR2: C1: [row header] Qwen3-VL 4B (Bai et al., 2025a) | C2:  | C3: Stable Diffusion 3.5 Large (Esser et al., 2024)\nR3: C1: [row header] Qwen3-VL 8B (Bai et al., 2025a) | C2: × | C3: FLUX.1-Kontext Dev (Labs, 2024)\nR4: C1: [row header] GLM-4.6V Flash (GLM-V Team et al., 2025) | C2:  | C3: Qwen-Image-Edit-2511 (Wu et al., 2025a)\nR5: C1: [row header]  | C2:  | C3: Nano-Banana (Google DeepMind, 2025a)",
+      "section": "3 EXPERIMENTS",
+      "label": "Table 1: Modular pipelines. Every VLM is paired with every image generator."
+    },
+    {
+      "bid": "p0003-b025",
+      "page": 3,
+      "kind": "caption",
+      "text": "Table 1: Modular pipelines. Every VLM is paired with every image generator.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0003-b026",
+      "page": 3,
+      "kind": "table",
+      "text": "R1: C1: [header] category | C2: [header] benchmarks\nR2: C1: [row header] chart understanding | C2: ChartQAPro (Masry et al., 2025)\nR3: C1: [row header] visual search | C2: VSTAR (Wu & Xie, 2024)\nR4: C1: [row header] visual logic | C2: VisuLogic (Xu et al., 2025a), VisualPuzzles (Song et al., 2025b)\nR5: C1: [row header] spatial and embodied | C2: SAT (Ray et al., 2024), RoboSpatial (Song et al., 2025a), ERQA (Team et al., 2025)\nR6: C1: [row header] STEM | C2: MathVista-mini (Lu et al., 2024)\nR7: C1: [row header] cross-modal | C2: Rover-TG (Liang et al., 2025)",
+      "section": "3 EXPERIMENTS",
+      "label": "Table 2: Benchmarks. Nine benchmarks covering six kinds of visual reasoning."
+    },
+    {
+      "bid": "p0003-b027",
+      "page": 3,
+      "kind": "caption",
+      "text": "Table 2: Benchmarks. Nine benchmarks covering six kinds of visual reasoning.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0003-b028",
+      "page": 3,
+      "kind": "other",
+      "text": "3",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0004-b001",
+      "page": 4,
+      "kind": "table",
+      "text": "R1: C1:  | C2: [header] ChartQAPro | C3: [header] VisuLogic | C4: [header] VisualPuzzles | C5: [header] VSTAR | C6: [header] Rover-TG\nR2: C1: [row section] VLM + generator | C2:  | C3:  | C4:  | C5:  | C6: \nR3: C1: [row header] Gemini | C2: 66.4 | C3: 36.4 | C4: 46.2 | C5: 88.0 | C6: 41.9\nR4: C1: [row header] + Nano-Banana | C2: 58.1 -8.3 | C3: 34.1 -2.3 | C4: 34.9 -11.3 | C5: 71.7 -16.3 | C6: 22.1 -19.8\nR5: C1: [row header] Qwen3-VL 4B | C2: 35.6 | C3: 26.3 | C4: 22.1 | C5: 81.3 | C6: 31.9\nR6: C1: [row header] + SD3.5 | C2: 33.6 -2.0 | C3: 25.4 -0.9 | C4: 23.3 +1.2 | C5: 63.4 -17.9 | C6: 18.3 -13.6\nR7: C1: [row header] + FLUX.1 | C2: 35.5 -0.1 | C3: 26.0 -0.3 | C4: 22.7 +0.6 | C5: 77.5 -3.8 | C6: 18.3 -13.6\nR8: C1: [row header] + Qwen-Image-Edit | C2: 33.2 -2.4 | C3: 24.7 -1.6 | C4: 21.9 -0.2 | C5: 50.8 -30.5 | C6: 16.0 -15.9\nR9: C1: [row header] + Nano-Banana | C2: 35.2 -0.4 | C3: 24.9 -1.4 | C4: 23.4 +1.3 | C5: 59.7 -21.6 | C6: 21.5 -10.4\nR10: C1: [row header] Qwen3-VL 8B | C2: 40.8 | C3: 25.6 | C4: 23.1 | C5: 81.6 | C6: 22.9\nR11: C1: [row header] + SD3.5 | C2: 38.6 -2.2 | C3: 24.4 -1.2 | C4: 23.4 +0.3 | C5: 54.5 -27.1 | C6: 17.4 -5.5\nR12: C1: [row header] + FLUX.1 | C2: 38.7 -2.1 | C3: 25.1 -0.5 | C4: 22.4 -0.7 | C5: 69.6 -12.0 | C6: 18.9 -4.0\nR13: C1: [row header] + Qwen-Image-Edit | C2: 38.3 -2.5 | C3: 25.4 -0.2 | C4: 23.4 +0.3 | C5: 50.8 -30.8 | C6: 22.1 -0.8\nR14: C1: [row header] + Nano-Banana | C2: 40.4 -0.4 | C3: 26.4 +0.8 | C4: 25.0 +1.9 | C5: 58.3 -23.3 | C6: 24.1 +1.2\nR15: C1: [row header] GLM-4.6V Flash | C2: 60.5 | C3: 25.9 | C4: 37.0 | C5: 86.2 | C6: 33.4\nR16: C1: [row header] + SD3.5 | C2: 56.9 -3.6 | C3: 24.8 -1.1 | C4: 34.9 -2.1 | C5: 60.7 -25.5 | C6: 28.8 -4.6\nR17: C1: [row header] + FLUX.1 | C2: 58.9 -1.6 | C3: 25.1 -0.8 | C4: 34.2 -2.8 | C5: 82.2 -4.0 | C6: 29.1 -4.3\nR18: C1: [row header] + Qwen-Image-Edit | C2: 56.7 -3.8 | C3: 25.0 -0.9 | C4: 33.9 -3.1 | C5: 54.9 -31.3 | C6: 32.1 -1.3\nR19: C1: [row header] + Nano-Banana | C2: 58.9 -1.6 | C3: 25.4 -0.5 | C4: 35.1 -1.9 | C5: 57.9 -28.3 | C6: 32.5 -0.9\nR20: C1: [row section] unified models | C2:  | C3:  | C4:  | C5:  | C6: \nR21: C1: [row header] BAGEL | C2: 29.4 | C3: 41.3 | C4: 26.2 | C5: 67.0 | C6: 25.6\nR22: C1: [row header] + generation | C2: 26.0 -3.4 | C3: 39.3 -2.0 | C4: 25.2 -1.0 | C5: 47.6 -19.4 | C6: 20.6 -5.0\nR23: C1: [row header] Janus-Pro-7B | C2: 16.1 | C3: 18.3 | C4: 16.1 | C5: 47.1 | C6: 10.8\nR24: C1: [row header] + generation | C2: 9.8 -6.4 | C3: 10.7 -7.6 | C4: 17.4 +1.3 | C5: 42.9 -4.2 | C6: 12.8 +2.0",
+      "section": "3 EXPERIMENTS",
+      "label": "Table 3: Visual generation mostly lowers accuracy on chart, logic, visual-search, and crossmodal tasks. Across modular VLM-generator pipelines, accuracy drops in every pipeline on ChartQAPro and VSTAR, and the few gains are small (at most 1.9 points, mostly on VisualPuzzles). BAGEL declines on all five tasks. Janus-Pro-7B gains on VisualPuzzles and Rover-TG. Bold: group-best accuracy (ties included). Small colored numbers: change from the corresponding text-only baseline in percentage points (green = gains, red = losses). Janus use unrounded accuracies."
+    },
+    {
+      "bid": "p0004-b002",
+      "page": 4,
+      "kind": "caption",
+      "text": "Table 3: Visual generation mostly lowers accuracy on chart, logic, visual-search, and crossmodal tasks. Across modular VLM-generator pipelines, accuracy drops in every pipeline on ChartQAPro and VSTAR, and the few gains are small (at most 1.9 points, mostly on VisualPuzzles). BAGEL declines on all five tasks. Janus-Pro-7B gains on VisualPuzzles and Rover-TG. Bold: group-best accuracy (ties included). Small colored numbers: change from the corresponding text-only baseline in percentage points (green = gains, red = losses). Janus use unrounded accuracies.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0004-b003",
+      "page": 4,
+      "kind": "text",
+      "text": "Model Selection. We pair every VLM with every image generator in Table 1, and pair Gemini 3.0 Flash (Google DeepMind, 2025b) with its own Nano-Banana, for 13 modular pipelines in total. We also evaluate BAGEL (Deng et al., 2025) and Janus-Pro-7B (Chen et al., 2025b) as unified models. All models use non-thinking mode unless otherwise specified.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0004-b004",
+      "page": 4,
+      "kind": "text",
+      "text": "Benchmark Selection. We evaluate on nine benchmarks covering six kinds of visual reasoning (Table 2). We exclude Rover-TG's spatial-context task and ChartQAPro's paragraph-context task.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0004-b005",
+      "page": 4,
+      "kind": "text",
+      "text": "Evaluation Protocol. We score answers by rule where possible. For responses requiring semantic scoring, the original experiments use Gemini-2.5-Flash (Comanici et al., 2025). The Janus-Pro-7B evaluation, matched controls, and extended scaling runs use Gemini-2.5-Flash-Lite. Prompts and inference settings appear in Appendix A and Appendix B.",
+      "section": "3 EXPERIMENTS"
+    },
+    {
+      "bid": "p0004-b006",
+      "page": 4,
+      "kind": "heading",
+      "text": "4 DRAWING IS NOT YET THINKING",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0004-b007",
+      "page": 4,
+      "kind": "text",
+      "text": "Table 3 and Table 4 compare every pipeline with the text-only baseline of its VLM on ten tasks: the nine benchmarks, with RoboSpatial split into its compatibility and configuration questions.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0004-b008",
+      "page": 4,
+      "kind": "text",
+      "text": "Generation usually lowers accuracy. Across the 13 modular pipelines, generation lowers accuracy in 106 of the 130 results (82%); on average, accuracy falls by 3.7 points. In every pipeline, generation lowers accuracy on at least six of the ten tasks, and in 12 of the 13, on at least eight.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0004-b009",
+      "page": 4,
+      "kind": "text",
+      "text": "Stronger models do not help. The pattern holds for all four VLMs and all four generators. Gemini 3.0 Flash, which has the highest text-only accuracy on eight of the ten tasks, loses the most: paired with Nano-Banana, it drops on nine tasks, by 6.9 points on average, and gains on none. Doubling Qwen3-VL from 4B to 8B barely changes the average loss (3.4 vs. 3.2 points). Among generators, the strongest and proprietary Nano-Banana lose in 31 of its 40 results.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0004-b010",
+      "page": 4,
+      "kind": "other",
+      "text": "4",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0005-b001",
+      "page": 5,
+      "kind": "table",
+      "text": "R1: C1:  | C2: [header] MathVista | C3: [header] SAT | C4: [header] ERQA | C5: [header] RS-Compat. | C6: [header] RS-Config.\nR2: C1: [row section] VLM + generator | C2:  | C3:  | C4:  | C5:  | C6: \nR3: C1: [row header] Gemini | C2: 78.6 | C3: 79.3 | C4: 66.8 | C5: 76.2 | C6: 82.9\nR4: C1: [row header] + Nano-Banana | C2: 74.5 -4.1 | C3: 76.7 -2.6 | C4: 64.3 -2.5 | C5: 76.2 0.0 | C6: 81.0 -1.9\nR5: C1: [row header] Qwen3-VL 4B | C2: 62.3 | C3: 66.3 | C4: 44.3 | C5: 45.7 | C6: 80.8\nR6: C1: [row header] + SD3.5 | C2: 53.3 -9.0 | C3: 64.7 -1.6 | C4: 41.8 -2.5 | C5: 68.6 +22.9 | C6: 67.5 -13.3\nR7: C1: [row header] + FLUX.1 | C2: 58.3 -4.0 | C3: 65.3 -1.0 | C4: 43.5 -0.8 | C5: 65.7 +20.0 | C6: 68.3 -12.5\nR8: C1: [row header] + Qwen-Image-Edit | C2: 48.8 -13.5 | C3: 60.0 -6.3 | C4: 38.5 -5.8 | C5: 69.5 +23.8 | C6: 75.6 -5.2\nR9: C1: [row header] + Nano-Banana | C2: 57.6 -4.7 | C3: 61.4 -4.9 | C4: 40.0 -4.3 | C5: 69.5 +23.8 | C6: 75.8 -5.0\nR10: C1: [row header] Qwen3-VL 8B | C2: 61.2 | C3: 70.1 | C4: 44.3 | C5: 61.6 | C6: 80.4\nR11: C1: [row header] + SD3.5 | C2: 52.4 -8.8 | C3: 64.3 -5.8 | C4: 40.0 -4.3 | C5: 77.1 +15.5 | C6: 77.2 -3.2\nR12: C1: [row header] + FLUX.1 | C2: 57.3 -3.9 | C3: 65.4 -4.7 | C4: 42.8 -1.5 | C5: 70.5 +8.9 | C6: 81.3 +0.9\nR13: C1: [row header] + Qwen-Image-Edit | C2: 56.9 -4.3 | C3: 61.6 -8.5 | C4: 38.5 -5.8 | C5: 77.1 +15.5 | C6: 75.6 -4.8\nR14: C1: [row header] + Nano-Banana | C2: 60.7 -0.5 | C3: 61.8 -8.3 | C4: 40.0 -4.3 | C5: 72.4 +10.8 | C6: 79.4 -1.0\nR15: C1: [row header] GLM-4.6V Flash | C2: 83.3 | C3: 65.8 | C4: 47.8 | C5: 66.7 | C6: 79.8\nR16: C1: [row header] + SD3.5 | C2: 79.9 -3.4 | C3: 65.3 -0.5 | C4: 37.3 -10.5 | C5: 79.1 +12.4 | C6: 76.4 -3.4\nR17: C1: [row header] + FLUX.1 | C2: 80.1 -3.2 | C3: 64.0 -1.8 | C4: 43.0 -4.8 | C5: 78.1 +11.4 | C6: 79.7 -0.1\nR18: C1: [row header] + Qwen-Image-Edit | C2: 77.0 -6.3 | C3: 68.0 +2.2 | C4: 43.0 -4.8 | C5: 67.6 +0.9 | C6: 78.8 -1.0\nR19: C1: [row header] + Nano-Banana | C2: 80.1 -3.2 | C3: 68.0 +2.2 | C4: 43.2 -4.6 | C5: 71.4 +4.7 | C6: 76.4 -3.4\nR20: C1: [row section] unified models | C2:  | C3:  | C4:  | C5:  | C6: \nR21: C1: [row header] BAGEL | C2: 41.8 | C3: 63.3 | C4: 43.2 | C5: 46.7 | C6: 82.1\nR22: C1: [row header] + generation | C2: 49.9 +8.1 | C3: 54.7 -8.6 | C4: 40.8 -2.4 | C5: 72.4 +25.7 | C6: 73.2 -8.9\nR23: C1: [row header] Janus-Pro-7B | C2: 37.4 | C3: 46.7 | C4: 34.5 | C5: 34.3 | C6: 71.5\nR24: C1: [row header] + generation | C2: 28.0 -9.4 | C3: 44.7 -2.0 | C4: 20.3 -14.3 | C5: 24.8 -9.5 | C6: 60.2 -11.4",
+      "section": "4 DRAWING IS NOT YET THINKING",
+      "label": "Table 4: Modular pipelines gain most consistently on RoboSpatial-Compatibility. Across modular VLM-generator pipelines, accuracy generally drops on MathVista, SAT, ERQA, and RoboSpatial-Configuration. BAGEL gains on MathVista and RoboSpatial-Compatibility. Janus-Pro-7B declines on all five tasks shown. Bold: group-best accuracy (ties included). Small colored numbers: change from the corresponding text-only baseline in percentage points (green for gains, red for losses). Janus changes use unrounded accuracies."
+    },
+    {
+      "bid": "p0005-b002",
+      "page": 5,
+      "kind": "caption",
+      "text": "Table 4: Modular pipelines gain most consistently on RoboSpatial-Compatibility. Across modular VLM-generator pipelines, accuracy generally drops on MathVista, SAT, ERQA, and RoboSpatial-Configuration. BAGEL gains on MathVista and RoboSpatial-Compatibility. Janus-Pro-7B declines on all five tasks shown. Bold: group-best accuracy (ties included). Small colored numbers: change from the corresponding text-only baseline in percentage points (green for gains, red for losses). Janus changes use unrounded accuracies.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0005-b003",
+      "page": 5,
+      "kind": "text",
+      "text": "Losses are largest on visual search. On VSTAR, which asks about small objects in highresolution images, generation lowers accuracy in every pipeline, by 3.8 to 31.3 points and by 21.0 on average. ChartQAPro, MathVista, and ERQA also decline in every pipeline, by 2.4, 5.3, and 4.3 points on average. In the annotated failures (Section 5), generators often lose fine details on ChartQAPro and VSTAR, while the hint often requests the wrong content on MathVista and ERQA.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0005-b004",
+      "page": 5,
+      "kind": "text",
+      "text": "Gains are confined to one spatial task. RoboSpatial-Compatibility is the only task where generation helps consistently: accuracy rises in 12 of the 13 pipelines, by up to 23.8 points, and never falls. A plausible reason is that its questions are hypothetical (would an object fit in a given place?), so drawing the object in place depicts exactly the scene in question. Configuration questions from the same benchmark, which concern the scene as it is, decline in 12 of the 13 pipelines. Elsewhere, the remaining 11 gains are all small, at most 2.2 points.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0005-b005",
+      "page": 5,
+      "kind": "text",
+      "text": "Both unified models lose accuracy on eight tasks. BAGEL gains on RoboSpatial-Compatibility (25.7 points) and MathVista (8.1), and its largest loss is on VSTAR (19.4 points). Across 5,906 paired questions, Janus-Pro-7B loses 9.52 points on RoboSpatial-Compatibility and 9.40 on MathVista. Its largest loss is on ERQA, from 34.50% to 20.25%. Its two gains are on VisualPuzzles (1.28 points) and Rover-TG (2.03 points).",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0005-b006",
+      "page": 5,
+      "kind": "other",
+      "text": "5",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b001",
+      "page": 6,
+      "kind": "table",
+      "text": "R1: C1: model / variant | C2: [header, span R1–1/C2–3] ChartQAPro | C3: [see R1/C2] | C4: [header, span R1–1/C4–5] VSTAR | C5: [see R1/C4]\nR2: C1:  | C2: [header] acc. | C3: [header] call (%) | C4: [header] acc. | C5: [header] call (%)\nR3: C1: [row header] Qwen3-VL 4B (text) | C2: 35.6 | C3: 0.0 | C4: 81.3 | C5: 0.0\nR4: C1: [row header] + Forced-Gen | C2: 35.5 | C3: 100.0 | C4: 77.5 | C5: 100.0\nR5: C1: [row header] + Selective-Gen | C2: 35.6 | C3: 9.8 | C4: 80.6 | C5: 4.0\nR6: C1: [row header] Qwen3-VL 8B (text) | C2: 40.8 | C3: 0.0 | C4: 81.6 | C5: 0.0\nR7: C1: [row header] + Forced-Gen | C2: 38.7 | C3: 100.0 | C4: 69.6 | C5: 100.0\nR8: C1: [row header] + Selective-Gen | C2: 40.2 | C3: 11.5 | C4: 81.6 | C5: 2.0",
+      "section": "4 DRAWING IS NOT YET THINKING",
+      "label": "Figure 3(a): generation policy ablation. Figure 3: Given the choice, the model rarely generates. Most annotated errors start with the hint. (a) Qwen3-VL calls the generator on fewer than 12% of examples under Selective-Gen, while Forced-Gen lowers accuracy on both benchmarks, most on VSTAR. (b) Share (%) of annotated failures by the step that went wrong, for Qwen (filled) and Gemini (open). Bad hints dominate spatial and embodied tasks. Bad generations dominate ChartQAPro and VSTAR."
+    },
+    {
+      "bid": "p0006-b002",
+      "page": 6,
+      "kind": "caption",
+      "text": "Figure 3: Given the choice, the model rarely generates. Most annotated errors start with the hint. (a) Qwen3-VL calls the generator on fewer than 12% of examples under Selective-Gen, while Forced-Gen lowers accuracy on both benchmarks, most on VSTAR. (b) Share (%) of annotated failures by the step that went wrong, for Qwen (filled) and Gemini (open). Bad hints dominate spatial and embodied tasks. Bad generations dominate ChartQAPro and VSTAR.",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b003",
+      "page": 6,
+      "kind": "caption",
+      "text": "(a) generation policy ablation",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b004",
+      "page": 6,
+      "kind": "text",
+      "text": "0 100",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b005",
+      "page": 6,
+      "kind": "text",
+      "text": "ChartQAPro",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b006",
+      "page": 6,
+      "kind": "text",
+      "text": "VisualPuzzles",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b007",
+      "page": 6,
+      "kind": "text",
+      "text": "VSTAR",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b008",
+      "page": 6,
+      "kind": "text",
+      "text": "Rover",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b009",
+      "page": 6,
+      "kind": "text",
+      "text": "MathVista",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b010",
+      "page": 6,
+      "kind": "text",
+      "text": "SAT",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b011",
+      "page": 6,
+      "kind": "text",
+      "text": "ERQA",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b012",
+      "page": 6,
+      "kind": "text",
+      "text": "0 100 0 100",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b013",
+      "page": 6,
+      "kind": "text",
+      "text": "Hint Generation Inference",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b014",
+      "page": 6,
+      "kind": "text",
+      "text": "Qwen Gemini",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b015",
+      "page": 6,
+      "kind": "text",
+      "text": "(b) failure attribution",
+      "section": "4 DRAWING IS NOT YET THINKING"
+    },
+    {
+      "bid": "p0006-b016",
+      "page": 6,
+      "kind": "heading",
+      "text": "5 WHY DOES GENERATION FAIL TO HELP?",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b017",
+      "page": 6,
+      "kind": "text",
+      "text": "Most annotated failures start with the hint. We labeled 10-20 failed examples per sampled benchmark by the step that went wrong (Figure 3b). Among these examples, 66% had a bad hint, 28% a bad generation, and 6% an error in the final answer. On ChartQAPro and VSTAR, the generator often lost fine details that the hint identified correctly. On spatial, embodied, puzzle, and STEM tasks, a common error was a generic crop or zoom request that missed the information needed. Per-model results appear in Appendix C.4.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b018",
+      "page": 6,
+      "kind": "text",
+      "text": "Examples show the same two failure sources. Figure 4 shows errors in localizing a region, performing an edit, and reproducing a diagram. A model can also answer correctly in the presence of a visibly flawed helper. To measure the helper's contribution, we compare answers to the same question while changing the image in the answer turn (Table 11).",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b019",
+      "page": 6,
+      "kind": "text",
+      "text": "Fixed hints and reference images. With Qwen3-VL 8B and Nano-Banana, a fixed task-specific hint yields accuracies 0.7 points above the direct-answer baseline on Jigsaw and 2.2 points above it on Spatial (Table 5a). Supplying the reference helper directly yields gains of 2.5 points on Jigsaw, 5.1 on Maze, and 2.1 on Multi-hop. The table reports point estimates for each intervention. Appendix A describes both interventions.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b020",
+      "page": 6,
+      "kind": "table",
+      "text": "R1: C1: [header] model / variant | C2: [header] jigsaw | C3: [header] spatial | C4: [header] maze | C5: [header] multi-hop\nR2: C1: [row header] Qwen3-VL 8B (text) | C2: 47.3 | C3: 42.1 | C4: 44.7 | C5: 65.4\nR3: C1: [row header] + controlled prompt | C2: 48.0 | C3: 44.3 | C4: - | C5: -\nR4: C1: [row header] + oracle visual | C2: 49.8 | C3: - | C4: 49.8 | C5: 67.5\nR5: C1: [row header] + visual-augmented | C2: 46.2 | C3: 37.8 | C4: 40.0 | C5: 63.3",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?",
+      "label": "(a) controlled and oracle interventions. Table 5: Observed accuracy with fixed hints, reference helpers, and thinking mode. Accuracy (%) of Qwen3-VL 8B. (a) Nano-Banana generates an image from a fixed instruction for Jigsaw and Spatial (controlled prompt). Qwen receives the reference image directly for Jigsaw, Maze, and Multi-hop (oracle visual). (b) With FLUX.1-Kontext, generation lowers accuracy with thinking both on and off. Green/red cells: above/below the gray baseline row of the same block (text-only, or text-only + thinking)."
+    },
+    {
+      "bid": "p0006-b021",
+      "page": 6,
+      "kind": "other",
+      "text": "(a) controlled and oracle interventions",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b022",
+      "page": 6,
+      "kind": "table",
+      "text": "R1: C1: [header] condition | C2: [header] ChartQAPro | C3: [header] MathVista | C4: [header] ERQA\nR2: C1: text-only | C2: 40.8 | C3: 61.2 | C4: 44.3\nR3: C1: + visual aug. | C2: 38.7 | C3: 57.3 | C4: 42.8\nR4: C1: text-only + thinking | C2: 56.6 | C3: 63.7 | C4: 36.7\nR5: C1: + visual aug. | C2: 51.2 | C3: 60.8 | C4: 28.8",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?",
+      "label": "(b) thinking ablation. Table 5: Observed accuracy with fixed hints, reference helpers, and thinking mode. Accuracy (%) of Qwen3-VL 8B. (a) Nano-Banana generates an image from a fixed instruction for Jigsaw and Spatial (controlled prompt). Qwen receives the reference image directly for Jigsaw, Maze, and Multi-hop (oracle visual). (b) With FLUX.1-Kontext, generation lowers accuracy with thinking both on and off. Green/red cells: above/below the gray baseline row of the same block (text-only, or text-only + thinking)."
+    },
+    {
+      "bid": "p0006-b023",
+      "page": 6,
+      "kind": "caption",
+      "text": "(b) thinking ablation",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b024",
+      "page": 6,
+      "kind": "caption",
+      "text": "Table 5: Observed accuracy with fixed hints, reference helpers, and thinking mode. Accuracy (%) of Qwen3-VL 8B. (a) Nano-Banana generates an image from a fixed instruction for Jigsaw and Spatial (controlled prompt). Qwen receives the reference image directly for Jigsaw, Maze, and Multi-hop (oracle visual). (b) With FLUX.1-Kontext, generation lowers accuracy with thinking both on and off. Green/red cells: above/below the gray baseline row of the same block (text-only, or text-only + thinking).",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0006-b025",
+      "page": 6,
+      "kind": "other",
+      "text": "6",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b001",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer D (correct), even though the helper is an incomplete grid.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b002",
+      "page": 7,
+      "kind": "text",
+      "text": "Input",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b003",
+      "page": 7,
+      "kind": "text",
+      "text": "complete puzzle",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b004",
+      "page": 7,
+      "kind": "text",
+      "text": "Helper",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b005",
+      "page": 7,
+      "kind": "text",
+      "text": "incomplete grid",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b006",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer \"yes\" (correct), but the helper still shows the table, not the poles.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b007",
+      "page": 7,
+      "kind": "caption",
+      "text": "Input cues and table visible Helper",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b008",
+      "page": 7,
+      "kind": "caption",
+      "text": "table still there",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b009",
+      "page": 7,
+      "kind": "caption",
+      "text": "(a) correct answers despite flawed helpers",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b010",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer D (wrong): the helper replaces the scene, so the asked patch is never shown.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b011",
+      "page": 7,
+      "kind": "text",
+      "text": "Input",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b012",
+      "page": 7,
+      "kind": "text",
+      "text": "gray patch + options Helper",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b013",
+      "page": 7,
+      "kind": "text",
+      "text": "a different scene",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b014",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer \"Pink\" (wrong): the helper crops the wrong end, so the asked mark is gone.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b015",
+      "page": 7,
+      "kind": "text",
+      "text": "Input",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b016",
+      "page": 7,
+      "kind": "text",
+      "text": "four dots on the rail",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b017",
+      "page": 7,
+      "kind": "text",
+      "text": "Helper",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b018",
+      "page": 7,
+      "kind": "text",
+      "text": "wrong crop",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b019",
+      "page": 7,
+      "kind": "text",
+      "text": "(b) wrong answers: the helper misses the asked region",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b020",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer \"unanswerable\" (wrong): the helper wipes out the readable bars and numbers.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b021",
+      "page": 7,
+      "kind": "text",
+      "text": "Input",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b022",
+      "page": 7,
+      "kind": "text",
+      "text": "readable bar values Helper",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b023",
+      "page": 7,
+      "kind": "text",
+      "text": "values gone",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b024",
+      "page": 7,
+      "kind": "text",
+      "text": "Answer \"below\" (wrong): the helper breaks the pose that was clear on the tabletop.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b025",
+      "page": 7,
+      "kind": "caption",
+      "text": "Input stable tabletop",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b026",
+      "page": 7,
+      "kind": "caption",
+      "text": "Helper pose scrambled",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b027",
+      "page": 7,
+      "kind": "text",
+      "text": "(c) wrong answers: the helper destroys the evidence",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b028",
+      "page": 7,
+      "kind": "caption",
+      "text": "Figure 4: Generated helper images are rarely what the model needs. Each example shows the model's answer, the input image, and the helper image generated from the model's hint. (a) Correct answers occur despite visibly flawed helpers. When the answer is wrong, the helper (b) misses the region the question asks about or (c) destroys evidence that was in the input.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b029",
+      "page": 7,
+      "kind": "text",
+      "text": "Changing the helper while holding planning fixed. Qwen3-VL 8B receives the same original inputs, hint, turn structure, and final instruction. The answer turn adds either no image, a second copy of the first original, or a FLUX.1-Kontext helper. On VSTAR, accuracy is 60.21%, 58.64%, and 49.74%, respectively. Compared with the hint alone, the generated helper introduces 28 errors and corrects eight, a loss of 10.47 points (paired 95% CI [-16.75, -4.71]). Compared with repeating the original, the loss is 8.90 points ([-14.66, -2.62]). The paired intervals span zero on RoboSpatial-Compatibility (+1.90 points, [-5.71, 8.57]) and ChartQAPro (-0.07, [-1.12, 0.98]).",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b030",
+      "page": 7,
+      "kind": "text",
+      "text": "Executing the requested crop and preserving evidence. For hints that explicitly request a crop or zoom, Qwen locates the region on the first original image. We crop the original pixels and resize by bicubic interpolation to 1,024 pixels on the long side. On the same 43 VSTAR questions, cropping scores 72.09% and generation 51.16%, a 20.93-point advantage for cropping (95% CI [4.65, 37.21]). We also instruct the planner to preserve task-relevant objects, text, numbers, and spatial relations. The same preservation hint scores 62.83% alone and 52.88% with a generated helper on VSTAR (-9.95 points, 95% CI [-15.18, -4.19]). Table 11 reports all three benchmarks.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0007-b031",
+      "page": 7,
+      "kind": "other",
+      "text": "7",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0008-b001",
+      "page": 8,
+      "kind": "caption",
+      "text": "Figure 5: Text reasoning and one or two generation calls on three benchmarks. (a) For Qwen3-VL 8B with FLUX.1-Kontext, a second generation call lowers accuracy further on all three benchmarks. (b) Share of annotated failures by the step that went wrong. (c) Chain-of-thought reasoning raises the same model's accuracy on ChartQAPro and MathVista but lowers it on ERQA. (d) Mean change over all three benchmarks from adding text reasoning (as in c), one generation call (1× Gen in a), or both (Table 5b). Values in (a), (c), and (d) are changes from the text-only baseline, in percentage points.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0008-b002",
+      "page": 8,
+      "kind": "other",
+      "text": "(a) Visual scaling (percentage-point changes): ChartQAPro: 1× Gen −2.1, 2× Gen −4.1; ERQA: 1× Gen −1.5, 2× Gen −7.6; MathVista: 1× Gen −3.9, 2× Gen −5.6. (b) Failure breakdown: Bad hint 66%, Bad generation 28%, Bad inference 6%. (c) Text scaling (percentage points): ChartQAPro +15.8, ERQA −7.6, MathVista +2.5. (d) Mean over the three benchmarks (percentage points): + text +3.6, + vision −2.5, + both −1.8. Printed axis ticks: (a) −8, −4, 0; (c) −10, 0, +10, +15; (d) −2, 0, 2, 4.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?",
+      "label": "Figure 5: printed panel values"
+    },
+    {
+      "bid": "p0008-b003",
+      "page": 8,
+      "kind": "text",
+      "text": "How often does the model choose to generate? By default, the model always generates an image. When Qwen3-VL (4B or 8B) may choose, it calls the generator on 2-12% of questions and stays within 0.7 points of text-only accuracy. Generating for every question lowers accuracy by up to 12 points on VSTAR (Figure 3a).",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0008-b004",
+      "page": 8,
+      "kind": "text",
+      "text": "The effect of repeated generation depends on the task. For Qwen3-VL 8B with FLUX.1-Kontext, extra text reasoning raises accuracy on ChartQAPro (15.8 points) and MathVista (2.5) and lowers it on ERQA (7.6). In the original one- and two-call comparison, the second generation lowers accuracy on all three (Figure 5). We reran the zero-, one-, and two-call conditions and extended the sequence to ten edits with a fixed hint (Appendix C.7). ChartQAPro and MathVista stay below their no-generation baselines at every evaluated round. ERQA rises from 42.50% at baseline to 45.50% after ten edits. Accuracy fluctuates across rounds on all three tasks.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0008-b005",
+      "page": 8,
+      "kind": "text",
+      "text": "Thinking does not close the gap. With thinking mode turned on, generation still lowers accuracy on all three benchmarks (Table 5b). The loss grows on ChartQAPro (from 2.1 to 5.4 points) and ERQA (1.5 to 7.9) and shrinks only on MathVista (3.9 to 2.9). Stronger reasoning in text alone does not make the generated images useful. Details are in Appendix C.6.",
+      "section": "5 WHY DOES GENERATION FAIL TO HELP?"
+    },
+    {
+      "bid": "p0008-b006",
+      "page": 8,
+      "kind": "heading",
+      "text": "6 RELATED WORK",
+      "section": "6 RELATED WORK"
+    },
+    {
+      "bid": "p0008-b007",
+      "page": 8,
+      "kind": "text",
+      "text": "Multimodal reasoning. Following advances in LLMs and large reasoning models (Wei et al., 2023; DeepSeek-AI, 2025; Shen et al., 2025b), VLMs acquire reasoning ability via CoT decomposition (Shao et al., 2024; Wang et al., 2025b) and reinforcement finetuning (Shen et al., 2025a; Peng et al., 2025; Sarch et al., 2025). Recent work (Xu et al., 2025b; Li et al., 2025b; Wu et al., 2025b) treats images as active reasoning components, extracting task-centric signals such as bounding boxes, depth, and masks (Hu et al., 2024; Shao et al., 2024; Liu et al., 2025; Fu et al., 2025) via SFT (Zhang et al., 2024a) or RFT (Zheng et al., 2025; Su et al., 2025). Visual thoughts are typically sourced from tool usage (Fan et al., 2026; Hu et al., 2024; Shao et al., 2024; Zheng et al., 2025; Su et al., 2025) or code execution (Vinker et al., 2024; Zhang et al., 2024a; Liu et al., 2025; Fu et al., 2025), both limited by tool coverage and the original input. Only a few works (Xu et al., 2025b; Li et al., 2025b; Wu et al., 2025b; Gu et al., 2025) explore image generation as an alternative, and only on narrow domains; whether models can reliably use generated visuals at scale remains open.",
+      "section": "6 RELATED WORK"
+    },
+    {
+      "bid": "p0008-b008",
+      "page": 8,
+      "kind": "text",
+      "text": "Unified understanding and generation. Unified multimodal models jointly handle understanding and generation in a single architecture (Tong et al., 2024; Wu et al., 2024b; Ma et al., 2025; Chen et al., 2025a), spanning autoregressive (Dong et al., 2023; Team, 2024; Chern et al., 2024; Wu et al.,",
+      "section": "6 RELATED WORK"
+    },
+    {
+      "bid": "p0008-b009",
+      "page": 8,
+      "kind": "other",
+      "text": "8",
+      "section": "6 RELATED WORK"
+    },
+    {
+      "bid": "p0009-b001",
+      "page": 9,
+      "kind": "text",
+      "text": "2024a; Wang et al., 2024; Pan et al., 2025; Xie et al., 2025), diffusion-based (Yang et al., 2025; Wang et al., 2025a; Swerdlow et al., 2025; Shi et al., 2025a), and hybrid (Zhou et al., 2024; Xie et al., 2024; Ma et al., 2024; Deng et al., 2025; Liao et al., 2025) designs. Building on LLM post-training (DeepSeek-AI, 2025), recent efforts apply CoT and RL to unified models for image editing and reasoning generation (Duan et al., 2025; Chern et al., 2025; Jiang et al., 2025; Xiao et al., 2025), showing gains when thinking in text before generating in vision. ThinkMorph (Gu et al., 2025) extends this to visual-augmented reasoning using specialized data. We hold each reasoner fixed and compare its answers with and without its generated helper. The two unified models gain on different tasks.",
+      "section": "6 RELATED WORK"
+    },
+    {
+      "bid": "p0009-b002",
+      "page": 9,
+      "kind": "heading",
+      "text": "7 CONCLUSION",
+      "section": "7 CONCLUSION"
+    },
+    {
+      "bid": "p0009-b003",
+      "page": 9,
+      "kind": "text",
+      "text": "Generated helpers lower accuracy in most of the modular and unified settings we tested. Even the two unified models gain on different tasks. On VSTAR, holding the hint fixed isolates a loss from the generated image, and cropping the requested region from the original pixels gives better answers. Repeated edits have task-dependent effects. ChartQAPro and MathVista remain below their nogeneration baselines through ten edits, while ERQA finishes above baseline. These comparisons can also be applied to video reasoning and planning, where the evidence needed may change from one step to the next.",
+      "section": "7 CONCLUSION"
+    },
+    {
+      "bid": "p0009-b004",
+      "page": 9,
+      "kind": "heading",
+      "text": "REFERENCES",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b005",
+      "page": 9,
+      "kind": "text",
+      "text": "Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. Qwen3-VL technical report. arXiv preprint arXiv:2511.21631, 2025a. URL https://arxiv.org/abs/2511.21631.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b006",
+      "page": 9,
+      "kind": "text",
+      "text": "Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. Qwen2.5-VL technical report. arXiv preprint arXiv:2502.13923, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b007",
+      "page": 9,
+      "kind": "text",
+      "text": "Jiuhai Chen, Zhiyang Xu, Xichen Pan, Yushi Hu, Can Qin, Tom Goldstein, Lifu Huang, Tianyi Zhou, Saining Xie, Silvio Savarese, et al. Blip3-o: A family of fully open unified multimodal models-architecture, training and dataset. arXiv preprint arXiv:2505.09568, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b008",
+      "page": 9,
+      "kind": "text",
+      "text": "Xiaokang Chen, Zhiyu Wu, Xingchao Liu, Zizheng Pan, Wen Liu, Zhenda Xie, Xingkai Yu, and Chong Ruan. Janus-Pro: Unified multimodal understanding and generation with data and model scaling. arXiv preprint arXiv:2501.17811, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b009",
+      "page": 9,
+      "kind": "text",
+      "text": "Ethan Chern, Jiadi Su, Yan Ma, and Pengfei Liu. Anole: An open, autoregressive, native large multimodal models for interleaved image-text generation. arXiv preprint arXiv:2407.06135, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b010",
+      "page": 9,
+      "kind": "text",
+      "text": "Ethan Chern, Zhulin Hu, Steffi Chern, Siqi Kou, Jiadi Su, Yan Ma, Zhijie Deng, and Pengfei Liu. Thinking with generated images. arXiv preprint arXiv:2505.22525, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b011",
+      "page": 9,
+      "kind": "text",
+      "text": "Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. arXiv preprint arXiv:2507.06261, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b012",
+      "page": 9,
+      "kind": "text",
+      "text": "DeepSeek-AI. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning, 2025. URL https://arxiv.org/abs/2501.12948.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b013",
+      "page": 9,
+      "kind": "text",
+      "text": "Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, Guang Shi, and Haoqi Fan. Emerging properties in unified multimodal pretraining. arXiv preprint arXiv:2505.14683, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b014",
+      "page": 9,
+      "kind": "text",
+      "text": "Runpei Dong, Chunrui Han, Yuang Peng, Zekun Qi, Zheng Ge, Jinrong Yang, Liang Zhao, Jianjian Sun, Hongyu Zhou, Haoran Wei, et al. Dreamllm: Synergistic multimodal comprehension and creation. arXiv preprint arXiv:2309.11499, 2023.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b015",
+      "page": 9,
+      "kind": "text",
+      "text": "Chengqi Duan, Rongyao Fang, Yuqing Wang, Kun Wang, Linjiang Huang, Xingyu Zeng, Hongsheng Li, and Xihui Liu. Got-r1: Unleashing reasoning capability of mllm for visual generation with reinforcement learning. arXiv preprint arXiv:2505.17022, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0009-b016",
+      "page": 9,
+      "kind": "other",
+      "text": "9",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b001",
+      "page": 10,
+      "kind": "text",
+      "text": "Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas M¨uller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In Forty-first international conference on machine learning, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b002",
+      "page": 10,
+      "kind": "text",
+      "text": "Yue Fan, Xuehai He, Diji Yang, Kaizhi Zheng, Ching-Chen Kuo, Yuting Zheng, Sravana Jyothi Narayanaraju, Xinze Guan, and Xin Eric Wang. Grit: Teaching mllms to think with images, 2026. URL https://arxiv.org/abs/2505.15879.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b003",
+      "page": 10,
+      "kind": "text",
+      "text": "Xingyu Fu, Minqian Liu, Zhengyuan Yang, John Corring, Yijuan Lu, Jianwei Yang, Dan Roth, Dinei Florencio, and Cha Zhang. Refocus: Visual editing as a chain of thought for structured image understanding. arXiv preprint arXiv:2501.05452, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b004",
+      "page": 10,
+      "kind": "text",
+      "text": "GLM-V Team, Wenyi Hong, Wenmeng Yu, Xiaotao Gu, Guo Wang, Guobing Gan, Haomiao Tang, Jiale Cheng, Ji Qi, Junhui Ji, Lihang Pan, et al. GLM-4.5V and GLM-4.1V-Thinking: Towards versatile multimodal reasoning with scalable reinforcement learning. arXiv preprint arXiv:2507.01006, 2025. URL https://arxiv.org/abs/2507.01006. Model card: https://huggingface.co/zai-org/GLM-4.6V-Flash.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b005",
+      "page": 10,
+      "kind": "text",
+      "text": "Google DeepMind. Gemini 2.5 Flash: Model card, December 2025a. URL https://storage.googleapis.com/deepmind-media/Model-Cards/ Gemini-2-5-Flash-Model-Card.pdf. Native audio and image capabilities.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b006",
+      "page": 10,
+      "kind": "text",
+      "text": "Google DeepMind. Gemini 3 Flash: Model card, December 2025b. URL https://storage.googleapis.com/deepmind-media/Model-Cards/ Gemini-3-Flash-Model-Card.pdf.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b007",
+      "page": 10,
+      "kind": "text",
+      "text": "Jiawei Gu, Yunzhuo Hao, Huichen Will Wang, Linjie Li, Michael Qizhe Shieh, Yejin Choi, Ranjay Krishna, and Yu Cheng. Thinkmorph: Emergent properties in multimodal interleaved chain-ofthought reasoning. arXiv preprint arXiv:2510.27492, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b008",
+      "page": 10,
+      "kind": "text",
+      "text": "Yunzhuo Hao, Jiawei Gu, Huichen Will Wang, Linjie Li, Zhengyuan Yang, Lijuan Wang, and Yu Cheng. Can mllms reason in multimodality? emma: An enhanced multimodal reasoning benchmark. arXiv preprint arXiv:2501.05444, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b009",
+      "page": 10,
+      "kind": "text",
+      "text": "Yushi Hu, Weijia Shi, Xingyu Fu, Dan Roth, Mari Ostendorf, Luke Zettlemoyer, Noah A Smith, and Ranjay Krishna. Visual sketchpad: Sketching as a visual chain of thought for multimodal language models. arXiv preprint arXiv:2406.09403, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b010",
+      "page": 10,
+      "kind": "text",
+      "text": "Dongzhi Jiang, Ziyu Guo, Renrui Zhang, Zhuofan Zong, Hao Li, Le Zhuo, Shilin Yan, Pheng-Ann Heng, and Hongsheng Li. T2i-r1: Reinforcing image generation with collaborative semantic-level and token-level cot. arXiv preprint arXiv:2505.00703, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b011",
+      "page": 10,
+      "kind": "text",
+      "text": "Stephen M Kosslyn. Image and brain: The resolution of the imagery debate. MIT press, 1996.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b012",
+      "page": 10,
+      "kind": "text",
+      "text": "Black Forest Labs. Flux. https://github.com/black-forest-labs/flux, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b013",
+      "page": 10,
+      "kind": "text",
+      "text": "Jill H Larkin and Herbert A Simon. Why a diagram is (sometimes) worth ten thousand words. Cognitive Science, 11(1):65-100, 1987.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b014",
+      "page": 10,
+      "kind": "text",
+      "text": "Ang Li, Charles Wang, Kaiyu Yue, Zikui Cai, Ollie Liu, Deqing Fu, Peng Guo, Wang Bill Zhu, Vatsal Sharan, Robin Jia, et al. Zebra-cot: A dataset for interleaved vision language reasoning. arXiv preprint arXiv:2507.16746, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b015",
+      "page": 10,
+      "kind": "text",
+      "text": "Chengzu Li, Wenshan Wu, Huanyu Zhang, Yan Xia, Shaoguang Mao, Li Dong, Ivan Vuli´c, and Furu Wei. Imagine while reasoning in space: Multimodal visualization-of-thought. arXiv preprint arXiv:2501.07542, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b016",
+      "page": 10,
+      "kind": "text",
+      "text": "Yongyuan Liang, Wei Chow, Feng Li, Ziqiao Ma, Xiyao Wang, Jiageng Mao, Jiuhai Chen, Jiatao Gu, Yue Wang, and Furong Huang. Rover: Benchmarking reciprocal cross-modal reasoning for omnimodal generation. arXiv preprint arXiv:2511.01163, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0010-b017",
+      "page": 10,
+      "kind": "other",
+      "text": "10",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b001",
+      "page": 11,
+      "kind": "text",
+      "text": "Chao Liao, Liyang Liu, Xun Wang, Zhengxiong Luo, Xinyu Zhang, Wenliang Zhao, Jie Wu, Liang Li, Zhi Tian, and Weilin Huang. Mogao: An omni foundation model for interleaved multi-modal generation. arXiv preprint arXiv:2505.05472, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b002",
+      "page": 11,
+      "kind": "text",
+      "text": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. Advances in neural information processing systems, 36:34892-34916, 2023.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b003",
+      "page": 11,
+      "kind": "text",
+      "text": "Ziyu Liu, Yuhang Zang, Yushan Zou, Zijian Liang, Xiaoyi Dong, Yuhang Cao, Haodong Duan, Dahua Lin, and Jiaqi Wang. Visual agentic reinforcement fine-tuning. arXiv preprint arXiv:2505.14246, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b004",
+      "page": 11,
+      "kind": "text",
+      "text": "Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, KaiWei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical reasoning of foundation models in visual contexts. In International Conference on Learning Representations (ICLR), 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b005",
+      "page": 11,
+      "kind": "text",
+      "text": "Chuofan Ma, Yi Jiang, Junfeng Wu, Jihan Yang, Xin Yu, Zehuan Yuan, Bingyue Peng, and Xiaojuan Qi. Unitok: A unified tokenizer for visual generation and understanding. arXiv preprint arXiv:2502.20321, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b006",
+      "page": 11,
+      "kind": "text",
+      "text": "Yiyang Ma, Xingchao Liu, Xiaokang Chen, Wen Liu, Chengyue Wu, Zhiyu Wu, Zizheng Pan, Zhenda Xie, Haowei Zhang, Xingkai Yu, Liang Zhao, Yisong Wang, Jiaying Liu, and Chong Ruan. JanusFlow: Harmonizing autoregression and rectified flow for unified multimodal understanding and generation. arXiv preprint arXiv:2411.07975, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b007",
+      "page": 11,
+      "kind": "text",
+      "text": "Ahmed Masry, Mohammed Saidul Islam, Mahir Ahmed, Aayush Bajaj, Firoz Kabir, Aaryaman Kartha, Md Tahmid Rahman Laskar, Mizanur Rahman, Shadikur Rahman, Mehrad Shahmohammadi, et al. Chartqapro: A more diverse and challenging benchmark for chart question answering. arXiv preprint arXiv:2504.05506, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b008",
+      "page": 11,
+      "kind": "text",
+      "text": "Xichen Pan, Satya Narayan Shukla, Aashu Singh, Zhuokai Zhao, Shlok Kumar Mishra, Jialiang Wang, Zhiyang Xu, Jiuhai Chen, Kunpeng Li, Felix Juefei-Xu, et al. Transfer between modalities with metaqueries. arXiv preprint arXiv:2504.06256, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b009",
+      "page": 11,
+      "kind": "text",
+      "text": "Yingzhe Peng, Gongrui Zhang, Miaosen Zhang, Zhiyuan You, Jie Liu, Qipeng Zhu, Kai Yang, Xingzhong Xu, Xin Geng, and Xu Yang. Lmm-r1: Empowering 3b lmms with strong reasoning abilities through two-stage rule-based rl. arXiv preprint arXiv:2503.07536, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b010",
+      "page": 11,
+      "kind": "text",
+      "text": "Arijit Ray, Jiafei Duan, Reuben Tan, Dina Bashkirova, Rose Hendrix, Kiana Ehsani, Aniruddha Kembhavi, Bryan A Plummer, Ranjay Krishna, Kuo-Hao Zeng, et al. Sat: Spatial aptitude training for multimodal language models. arXiv preprint arXiv:2412.07755, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b011",
+      "page": 11,
+      "kind": "text",
+      "text": "Gabriel Sarch, Snigdha Saha, Naitik Khandelwal, Ayush Jain, Michael J Tarr, Aviral Kumar, and Katerina Fragkiadaki. Grounded reinforcement learning for visual reasoning. arXiv preprint arXiv:2505.23678, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b012",
+      "page": 11,
+      "kind": "text",
+      "text": "Hao Shao, Shengju Qian, Han Xiao, Guanglu Song, Zhuofan Zong, Letian Wang, Yu Liu, and Hongsheng Li. Visual cot: Advancing multi-modal language models with a comprehensive dataset and benchmark for chain-of-thought reasoning, 2024. URL https://arxiv.org/abs/2403. 16999.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b013",
+      "page": 11,
+      "kind": "text",
+      "text": "Haozhan Shen, Peng Liu, Jingcheng Li, Chunxin Fang, Yibo Ma, Jiajia Liao, Qiaoli Shen, Zilun Zhang, Kangjia Zhao, Qianqian Zhang, Ruochen Xu, and Tiancheng Zhao. Vlm-r1: A stable and generalizable r1-style large vision-language model. arXiv preprint arXiv:2504.07615, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b014",
+      "page": 11,
+      "kind": "text",
+      "text": "Maohao Shen, Guangtao Zeng, Zhenting Qi, Zhang-Wei Hong, Zhenfang Chen, Wei Lu, Gregory Wornell, Subhro Das, David Cox, and Chuang Gan. Satori: Reinforcement learning with chainof-action-thought enhances llm reasoning via autoregressive search, 2025b. URL https:// arxiv.org/abs/2502.02508.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b015",
+      "page": 11,
+      "kind": "text",
+      "text": "Qingyu Shi, Jinbin Bai, Zhuoran Zhao, Wenhao Chai, Kaidong Yu, Jianzong Wu, Shuangyong Song, Yunhai Tong, Xiangtai Li, Xuelong Li, et al. Muddit: Liberating generation beyond text-to-image with a unified discrete diffusion model. arXiv:2505.23606, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0011-b016",
+      "page": 11,
+      "kind": "other",
+      "text": "11",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b001",
+      "page": 12,
+      "kind": "text",
+      "text": "Yang Shi, Yuhao Dong, Yue Ding, Yuran Wang, Xuanyu Zhu, Sheng Zhou, Wenting Liu, Haochen Tian, Rundong Wang, Huanqian Wang, Zuyan Liu, Bohan Zeng, Ruizhe Chen, Qixun Wang, Zhuoran Zhang, Xinlong Chen, Chengzhuo Tong, Bozhou Li, Chaoyou Fu, Qiang Liu, Haotian Wang, Wenjing Yang, Yuanxing Zhang, Pengfei Wan, Yi-Fan Zhang, and Ziwei Liu. Realunify: Do unified models truly benefit from unification? a comprehensive benchmark, 2025b. URL https://arxiv.org/abs/2509.24897.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b002",
+      "page": 12,
+      "kind": "text",
+      "text": "Chan Hee Song, Valts Blukis, Jonathan Tremblay, Stephen Tyree, Yu Su, and Stan Birchfield. RoboSpatial: Teaching spatial understanding to 2D and 3D vision-language models for robotics. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025a. Oral Presentation.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b003",
+      "page": 12,
+      "kind": "text",
+      "text": "Yueqi Song, Tianyue Ou, Yibo Kong, Zecheng Li, Graham Neubig, and Xiang Yue. Visualpuzzles: Decoupling multimodal reasoning evaluation from domain knowledge. arXiv preprint arXiv:2504.10342, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b004",
+      "page": 12,
+      "kind": "text",
+      "text": "Zhaochen Su, Linjie Li, Mingyang Song, Yunzhuo Hao, Zhengyuan Yang, Jun Zhang, Guanjie Chen, Jiawei Gu, Juntao Li, Xiaoye Qu, et al. Openthinkimg: Learning to think with images via visual tool reinforcement learning. arXiv preprint arXiv:2505.08617, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b005",
+      "page": 12,
+      "kind": "text",
+      "text": "Alexander Swerdlow, Mihir Prabhudesai, Siddharth Gandhi, Deepak Pathak, and Katerina Fragkiadaki. Unified multimodal discrete diffusion. arXiv:2503.20853, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b006",
+      "page": 12,
+      "kind": "text",
+      "text": "Chameleon Team. Chameleon: Mixed-modal early-fusion foundation models. arXiv preprint arXiv:2405.09818, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b007",
+      "page": 12,
+      "kind": "text",
+      "text": "Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie, Jean-Baptiste Alayrac, Montserrat Gonzalez Arenas, Travis Armstrong, Ashwin Balakrishna, Robert Baruch, Maria Bauza, Michiel Blokzijl, et al. Gemini robotics: Bringing ai into the physical world. arXiv preprint arXiv:2503.20020, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b008",
+      "page": 12,
+      "kind": "text",
+      "text": "Shengbang Tong, David Fan, Jiachen Zhu, Yunyang Xiong, Xinlei Chen, Koustuv Sinha, Michael Rabbat, Yann LeCun, Saining Xie, and Zhuang Liu. Metamorph: Multimodal understanding and generation via instruction tuning. arXiv preprint arXiv:2412.14164, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b009",
+      "page": 12,
+      "kind": "text",
+      "text": "Yael Vinker, Tamar Rott Shaham, Kristine Zheng, Alex Zhao, Judith E Fan, and Antonio Torralba. Sketchagent: Language-driven sequential sketch generation. arXiv preprint arXiv:2411.17673, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b010",
+      "page": 12,
+      "kind": "text",
+      "text": "Chunwei Wang, Guansong Lu, Junwei Yang, Runhui Huang, Jianhua Han, Lu Hou, Wei Zhang, and Hang Xu. Illume: Illuminating your llms to see, draw, and self-enhance. arXiv preprint arXiv:2412.06673, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b011",
+      "page": 12,
+      "kind": "text",
+      "text": "Jin Wang, Yao Lai, Aoxue Li, Shifeng Zhang, Jiacheng Sun, Ning Kang, Chengyue Wu, Zhenguo Li, and Ping Luo. Fudoki: Discrete flow-based unified understanding and generation via kineticoptimal velocities. arXiv:2505.20147, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b012",
+      "page": 12,
+      "kind": "text",
+      "text": "Yaoting Wang, Shengqiong Wu, Yuecheng Zhang, Shuicheng Yan, Ziwei Liu, Jiebo Luo, and Hao Fei. Multimodal chain-of-thought reasoning: A comprehensive survey. arXiv preprint arXiv:2503.12605, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b013",
+      "page": 12,
+      "kind": "text",
+      "text": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, and Denny Zhou. Chain-of-thought prompting elicits reasoning in large language models, 2023. URL https://arxiv.org/abs/2201.11903.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b014",
+      "page": 12,
+      "kind": "text",
+      "text": "Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan Gao, Kun Yan, Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei Chen, et al. Qwen-image technical report. arXiv preprint arXiv:2508.02324, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b015",
+      "page": 12,
+      "kind": "text",
+      "text": "Fengyi Wu, Yifei Dong, Zhi-Qi Cheng, Yilong Dai, Guangyu Chen, Hang Wang, Qi Dai, and Alexander G Hauptmann. Govig: Goal-conditioned visual navigation instruction generation. arXiv preprint arXiv:2508.09547, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0012-b016",
+      "page": 12,
+      "kind": "other",
+      "text": "12",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b001",
+      "page": 13,
+      "kind": "text",
+      "text": "Junfeng Wu, Yi Jiang, Chuofan Ma, Yuliang Liu, Hengshuang Zhao, Zehuan Yuan, Song Bai, and Xiang Bai. Liquid: Language models are scalable multi-modal generators. arXiv preprint arXiv:2412.04332, 2024a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b002",
+      "page": 13,
+      "kind": "text",
+      "text": "Penghao Wu and Saining Xie. V?: Guided visual search as a core mechanism in multimodal llms. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 13084-13094, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b003",
+      "page": 13,
+      "kind": "text",
+      "text": "Yecheng Wu, Zhuoyang Zhang, Junyu Chen, Haotian Tang, Dacheng Li, Yunhao Fang, Ligeng Zhu, Enze Xie, Hongxu Yin, Li Yi, et al. Vila-u: a unified foundation model integrating visual understanding and generation. arXiv preprint arXiv:2409.04429, 2024b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b004",
+      "page": 13,
+      "kind": "text",
+      "text": "Yicheng Xiao, Lin Song, Yukang Chen, Yingmin Luo, Yuxin Chen, Yukang Gan, Wei Huang, Xiu Li, Xiaojuan Qi, and Ying Shan. Mindomni: Unleashing reasoning generation in vision language models with rgpo. arXiv preprint arXiv:2505.13031, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b005",
+      "page": 13,
+      "kind": "text",
+      "text": "Jinheng Xie, Weijia Mao, Zechen Bai, David Junhao Zhang, Weihao Wang, Kevin Qinghong Lin, Yuchao Gu, Zhijie Chen, Zhenheng Yang, and Mike Zheng Shou. Show-o: One single transformer to unify multimodal understanding and generation. arXiv preprint arXiv:2408.12528, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b006",
+      "page": 13,
+      "kind": "text",
+      "text": "Jinheng Xie, Zhenheng Yang, and Mike Zheng Shou. Show-o2: Improved native unified multimodal models. arXiv preprint arXiv:2506.15564, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b007",
+      "page": 13,
+      "kind": "text",
+      "text": "Weiye Xu, Jiahao Wang, Weiyun Wang, Zhe Chen, Wengang Zhou, Aijun Yang, Lewei Lu, Houqiang Li, Xiaohua Wang, Xizhou Zhu, et al. Visulogic: A benchmark for evaluating visual reasoning in multi-modal large language models. arXiv preprint arXiv:2504.15279, 2025a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b008",
+      "page": 13,
+      "kind": "text",
+      "text": "Yi Xu, Chengzu Li, Han Zhou, Xingchen Wan, Caiqi Zhang, Anna Korhonen, and Ivan Vuli´c. Visual planning: Let's think only with images. arXiv preprint arXiv:2505.11409, 2025b.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b009",
+      "page": 13,
+      "kind": "text",
+      "text": "Ling Yang, Ye Tian, Bowen Li, Xinchen Zhang, Ke Shen, Yunhai Tong, and Mengdi Wang. Mmada: Multimodal large diffusion language models. arXiv preprint arXiv:2505.15809, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b010",
+      "page": 13,
+      "kind": "text",
+      "text": "Jieyu Zhang, Le Xue, Linxin Song, Jun Wang, Weikai Huang, Manli Shu, An Yan, Zixian Ma, Juan Carlos Niebles, Silvio Savarese, et al. Provision: Programmatically scaling vision-centric instruction data for multimodal language models. arXiv preprint arXiv:2412.07012, 2024a.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b011",
+      "page": 13,
+      "kind": "text",
+      "text": "Zhuosheng Zhang, Aston Zhang, Mu Li, Hai Zhao, George Karypis, and Alex Smola. Multimodal chain-of-thought reasoning in language models, 2024b. URL https://arxiv.org/abs/ 2302.00923.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b012",
+      "page": 13,
+      "kind": "text",
+      "text": "Ziwei Zheng, Michael Yang, Jack Hong, Chenxiao Zhao, Guohai Xu, Le Yang, Chao Shen, and Xing Yu. Deepeyes: Incentivizing\" thinking with images\" via reinforcement learning. arXiv preprint arXiv:2505.14362, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b013",
+      "page": 13,
+      "kind": "text",
+      "text": "Chunting Zhou, Lili Yu, Arun Babu, Kushal Tirumala, Michihiro Yasunaga, Leonid Shamis, Jacob Kahn, Xuezhe Ma, Luke Zettlemoyer, and Omer Levy. Transfusion: Predict the next token and diffuse images with one multi-modal model. arXiv preprint arXiv:2408.11039, 2024.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b014",
+      "page": 13,
+      "kind": "text",
+      "text": "Kai Zou, Ziqi Huang, Yuhao Dong, Shulin Tian, Dian Zheng, Hongbo Liu, Jingwen He, Bin Liu, Yu Qiao, and Ziwei Liu. Uni-mmmu: A massive multi-discipline multimodal unified benchmark. arXiv preprint arXiv:2510.13759, 2025.",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0013-b015",
+      "page": 13,
+      "kind": "other",
+      "text": "13",
+      "section": "REFERENCES"
+    },
+    {
+      "bid": "p0014-b001",
+      "page": 14,
+      "kind": "heading",
+      "text": "APPENDIX",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b002",
+      "page": 14,
+      "kind": "text",
+      "text": "This appendix provides additional methodology details, evaluation protocols, and per-benchmark analyses supporting the main paper:",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b003",
+      "page": 14,
+      "kind": "text",
+      "text": "§ A details the modular VLM-generator pipeline and unified-model inference setup, including decoding hyperparameters and benchmark adjustments.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b004",
+      "page": 14,
+      "kind": "text",
+      "text": "§ B lists all prompts used for text-only inference, generation-hint planning, visual-augmented reasoning, and the LLM judge.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b005",
+      "page": 14,
+      "kind": "text",
+      "text": "§ C reports generator and judge evaluations, inference implementations, failure attribution, thinking-mode results, extended visual scaling, and matched helper-image controls.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b006",
+      "page": 14,
+      "kind": "text",
+      "text": "§ D discusses the limitations of our study and adjacent paradigms left to future work.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b007",
+      "page": 14,
+      "kind": "text",
+      "text": "§ E considers broader societal impacts of generation-augmented multimodal reasoning.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b008",
+      "page": 14,
+      "kind": "text",
+      "text": "§ F lists all dataset licenses, source URLs, and terms of use.",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b009",
+      "page": 14,
+      "kind": "other",
+      "text": "Contents\nA Implementation Details 14\nB Evaluation Prompts 15\nC Additional Experiments 17\nC.1 Generator Capability 17\nC.2 Judge Reliability 17\nC.3 Multi-Turn vs. KV-Cache Inference 18\nC.4 Detailed Failure Attribution 18\nC.5 Detailed Qualitative Case Studies 18\nC.6 Detailed Thinking-Mode Results 19\nC.7 Extended Visual Scaling 19\nC.8 Matched Helper-Image Controls 19\nD Limitations 20\nE Broader Impact 20\nF Dataset Licenses and Asset Credits 20",
+      "section": "APPENDIX"
+    },
+    {
+      "bid": "p0014-b010",
+      "page": 14,
+      "kind": "heading",
+      "text": "A IMPLEMENTATION DETAILS",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0014-b011",
+      "page": 14,
+      "kind": "text",
+      "text": "This section summarizes evaluation settings for both modular VLM-generator pipelines and unified multimodal models.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0014-b012",
+      "page": 14,
+      "kind": "text",
+      "text": "Text-only and unified model inference. For all VLM evaluations, we fix the random seed for reproducibility. Unless otherwise specified, decoding uses a temperature of 0.1, top-p sampling with p = 1.0, and a maximum token budget of 8192, which is sufficient to accommodate the longer reasoning chains required by benchmarks such as MathVista and VisualPuzzles without truncation.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0014-b013",
+      "page": 14,
+      "kind": "text",
+      "text": "Reasoning with Imagination Framework. In the modular VLM-generator setting, inference proceeds in two stages. In Turn 1, the VLM produces a generation hint describing the desired auxiliary visual content. We use a temperature of 0.1, top-p = 1.0, and a token budget of 2048 for this stage. The hint is then passed to an external image generator to produce a helper image.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0014-b014",
+      "page": 14,
+      "kind": "text",
+      "text": "For Stable Diffusion 3.5, we use 28 denoising steps, guidance scale 5.0, and strength 0.6 for image-to-image generation. For FLUX.1-Kontext, we use 28 denoising steps, guidance scale 2.5, and CFG scale 1.0. In Turn 2, the VLM receives both the original inputs and the generated helper image and produces the final answer using the same decoding settings as in text-only inference. Detailed hyper-parameter settings are provided in Table 6.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0014-b015",
+      "page": 14,
+      "kind": "other",
+      "text": "14",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b001",
+      "page": 15,
+      "kind": "text",
+      "text": "BAGEL uses its official inference settings. For Janus-Pro-7B, we prefix the generation head with image and instruction embeddings, sample one 384 × 384 helper (576 image tokens, guidance 5, temperature 1), and decode text greedily. The direct and generation conditions use the same questions.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b002",
+      "page": 15,
+      "kind": "table",
+      "text": "R1: C1: [header] component | C2: [header] parameter | C3: [header] value\nR2: C1: [row header, span R2–4/C1–1] text inference (VLM / unified) | C2: temperature | C3: 0.1\nR3: C1: [see R2/C1] | C2: top-p | C3: 1.0\nR4: C1: [see R2/C1] | C2: max tokens | C3: 8192\nR5: C1: [row header, span R5–7/C1–1] turn 1 hint generation | C2: temperature | C3: 0.1\nR6: C1: [see R5/C1] | C2: top-p | C3: 1.0\nR7: C1: [see R5/C1] | C2: max tokens | C3: 2048\nR8: C1: [row header, span R8–10/C1–1] Stable Diffusion 3.5 | C2: denoising steps | C3: 28\nR9: C1: [see R8/C1] | C2: guidance scale | C3: 5.0\nR10: C1: [see R8/C1] | C2: strength | C3: 0.6\nR11: C1: [row header, span R11–13/C1–1] FLUX.1-Kontext | C2: denoising steps | C3: 28\nR12: C1: [see R11/C1] | C2: guidance scale | C3: 2.5\nR13: C1: [see R11/C1] | C2: CFG scale | C3: 1.0",
+      "section": "A IMPLEMENTATION DETAILS",
+      "label": "Table 6: Default inference hyperparameters for the modular pipelines. Settings for Janus-Pro-7B and the extended scaling runs are given in the text."
+    },
+    {
+      "bid": "p0015-b003",
+      "page": 15,
+      "kind": "caption",
+      "text": "Table 6: Default inference hyperparameters for the modular pipelines. Settings for Janus-Pro-7B and the extended scaling runs are given in the text.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b004",
+      "page": 15,
+      "kind": "text",
+      "text": "Benchmark adjustments. To reduce ambiguity in evaluation and focus on reasoning-centric tasks, we use the Compatibility and Configuration splits from RoboSpatial and exclude the embodied-interaction tasks from Rover-Bench, as these settings require environment dynamics or action feedback that are not compatible with our static generation framework.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b005",
+      "page": 15,
+      "kind": "text",
+      "text": "Oracle-Conditions Setup (Section 5). The controlled tasks draw on visual perception, spatial relations, maze navigation, and counting benchmarks (Ray et al., 2024; Liang et al., 2025; Li et al., 2025a; Hao et al., 2025; Shi et al., 2025b). Reference information is provided by the benchmark (Shi et al., 2025b; Liang et al., 2025; Zou et al., 2025) or constructed for the task. For Jigsaw and Spatial, we replace the model-generated hint with a fixed task-specific instruction and use Nano-Banana to generate the helper. For Jigsaw, Maze, and Multi-hop, we bypass generation and supply the reference helper image directly to Qwen3-VL 8B (Table 5a).",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b006",
+      "page": 15,
+      "kind": "text",
+      "text": "Test-Time Scaling Setup (Section 5). Text scaling adds a chain-of-thought prompt at inference time. Visual scaling varies the number of generator calls. Figure 5 reports the original one- and two-call results. Appendix C.7 gives the repeated-edit protocol, token limits, and per-call timing for the extended run.",
+      "section": "A IMPLEMENTATION DETAILS"
+    },
+    {
+      "bid": "p0015-b007",
+      "page": 15,
+      "kind": "heading",
+      "text": "B EVALUATION PROMPTS",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0015-b008",
+      "page": 15,
+      "kind": "text",
+      "text": "Text-only Direct prompting. We do not add additional instructions unless otherwise specified. A typical prompt follows the format:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0015-b009",
+      "page": 15,
+      "kind": "other",
+      "text": "You are given a visual reasoning problem based on the given image(s). Question: {Question} options: {Options}(if exists) Return only the final answer and Wrap your final answer in boxed{}.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0015-b010",
+      "page": 15,
+      "kind": "text",
+      "text": "Text-only Chain-of-Thought prompting. For text-side scaling in Section 5, we use the following chain-of-thought prompt:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0015-b011",
+      "page": 15,
+      "kind": "other",
+      "text": "15",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b001",
+      "page": 16,
+      "kind": "other",
+      "text": "You are given a visual reasoning problem based on the given image(s). Question: {Question} options: {Options}(if exists) Think step by step, carefully reasoning through the problem before giving your answer. Wrap your final answer in boxed{}.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b002",
+      "page": 16,
+      "kind": "text",
+      "text": "Visual-augmented reasoning: Turn 1 (generation hint) for Flux.1 and SD3.5. The VLM first produces a short instruction to guide the external image generator. Since Flux.1 and SD3.5 are built for dealing with only one input image, we specifically prompt the edit instruction on the first input image:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b003",
+      "page": 16,
+      "kind": "text",
+      "text": "You will be given a question and one or more input images. Do NOT answer the question yet. An external tool can generate ONE helper image, but it can ONLY take the FIRST image as the init image.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b004",
+      "page": 16,
+      "kind": "text",
+      "text": "So your instruction must describe how to edit the FIRST image into a helper image. If there are multiple images, you may use them as reference, but the helper must be generated from the FIRST image.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b005",
+      "page": 16,
+      "kind": "text",
+      "text": "Write a SHORT instruction (1-2 sentences) for generating the helper image.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b006",
+      "page": 16,
+      "kind": "text",
+      "text": "Wrap your instruction in ¡instruction¿ tags:¡instruction¿Your image generation instruction here.¡/instruction¿",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b007",
+      "page": 16,
+      "kind": "text",
+      "text": "Do NOT answer the question yet.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b008",
+      "page": 16,
+      "kind": "text",
+      "text": "Visual-augmented reasoning: Turn 1 (generation hint) for Qwen-Image-Edit and Nanobanana. Qwen-Image-Edit-2511 and Nano-banana can take in multiple images for input:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b009",
+      "page": 16,
+      "kind": "text",
+      "text": "You will be given a question and one or more input images. Do NOT answer the question yet. You can call an external tool that will generate ONE helper image. The tool can see ALL the original images as context, so your instruction may reference any of them. Write a SHORT instruction (1-2 sentences) for generating the helper image. Wrap your instruction in ¡instruction¿ tags: ¡instruction¿Your image generation instruction",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b010",
+      "page": 16,
+      "kind": "text",
+      "text": "here.¡/instruction¿",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b011",
+      "page": 16,
+      "kind": "text",
+      "text": "Do NOT answer the question yet.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b012",
+      "page": 16,
+      "kind": "text",
+      "text": "Visual-augmented reasoning: Turn 1 (generation hint) CoT prompt. For the additional experiment in Section 5, we add a thinking prompt to the hint-generation turn. The final-answer turn uses the text-only CoT prompt.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b013",
+      "page": 16,
+      "kind": "text",
+      "text": "Before writing your instruction, think step by step about what visual information is missing or hard to extract from the original image(s), and how a generated helper image could make answering the question easier.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b014",
+      "page": 16,
+      "kind": "text",
+      "text": "Visual-augmented reasoning: Turn 2 (final answer). After the helper image is generated, the VLM receives both original and generated images:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b015",
+      "page": 16,
+      "kind": "text",
+      "text": "You will see (A) the ORIGINAL input image(s) and (B) an OPTIONAL GENERATED helper image. Answer using evidence from all provided image(s).",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b016",
+      "page": 16,
+      "kind": "text",
+      "text": "LLM-as-Judge evaluation prompt. For benchmarks without rule-based evaluation, we use the following prompt to assess answer correctness:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b017",
+      "page": 16,
+      "kind": "text",
+      "text": "You are a strict evaluation judge for QA tasks.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b018",
+      "page": 16,
+      "kind": "text",
+      "text": "Goal: decide if the model prediction should be counted as correct for the given sample.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b019",
+      "page": 16,
+      "kind": "text",
+      "text": "Rules:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b020",
+      "page": 16,
+      "kind": "text",
+      "text": "- If options are provided, the prediction is correct iff it clearly selects the same option as the ground-truth answer.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b021",
+      "page": 16,
+      "kind": "text",
+      "text": "Accept either option letter (A, B, C...) or the option text, as long as it maps unambiguously.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b022",
+      "page": 16,
+      "kind": "text",
+      "text": "Be robust to minor formatting differences (case, punctuation, whitespace).",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0016-b023",
+      "page": 16,
+      "kind": "other",
+      "text": "16",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b001",
+      "page": 17,
+      "kind": "table",
+      "text": "R1: C1: [header] setting | C2: [header, span R1–1/C2–3] jigsaw | C3: [see R1/C2] | C4: [header, span R1–1/C4–5] math-geo | C5: [see R1/C4]\nR2: C1:  | C2: [header] easy | C3: [header] hard | C4: [header] easy | C5: [header] hard\nR3: C1: [row header] text-only | C2: 76.8 | C3: 34.2 | C4: 55.2 | C5: 23.1\nR4: C1: [row header] + generation | C2: 77.1 (+0.3) | C3: 31.0 (-3.2) | C4: 54.9 (-0.3) | C5: 19.8 (-3.3)",
+      "section": "B EVALUATION PROMPTS",
+      "label": "Table 7: Generation degrades performance primarily on hard, structured instances. On easy examples, generation leaves accuracy nearly unchanged, whereas performance drops by over 3 points on the hard subsets of both the jigsaw and math-geo tasks. Accuracy (%) is reported for Qwen3-VL 8B with Nano-Banana; parentheses show changes relative to text-only inference."
+    },
+    {
+      "bid": "p0017-b002",
+      "page": 17,
+      "kind": "caption",
+      "text": "Table 7: Generation degrades performance primarily on hard, structured instances. On easy examples, generation leaves accuracy nearly unchanged, whereas performance drops by over 3 points on the hard subsets of both the jigsaw and math-geo tasks. Accuracy (%) is reported for Qwen3-VL 8B with Nano-Banana; parentheses show changes relative to text-only inference.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b003",
+      "page": 17,
+      "kind": "table",
+      "text": "R1: C1: [header] judge | C2: [header] ChartQAPro | C3: [header] VSTAR | C4: [header] audit set\nR2: C1: [row header] rule-based | C2: 40.8 | C3: 81.6 | C4: -\nR3: C1: [row header] Gemini-2.5-Flash | C2: 41.2 (+0.4) | C3: 81.6 (+0.0) | C4: 37.0 (-2.0)\nR4: C1: [row header] human | C2: - | C3: - | C4: 39.0",
+      "section": "B EVALUATION PROMPTS",
+      "label": "Table 8: LLM-based evaluation closely agrees with rule-based and human scoring. Gemini-2.5-Flash differs from rule-based accuracy by at most 0.4 points on ChartQAPro and VSTAR, and by 2.0 points from human annotation on a 100-instance audit set sampled across benchmarks. Results are based on Qwen3-VL 8B text-only predictions. The cross-run standard deviation of the LLM judge is 0.97 points."
+    },
+    {
+      "bid": "p0017-b004",
+      "page": 17,
+      "kind": "caption",
+      "text": "Table 8: LLM-based evaluation closely agrees with rule-based and human scoring. Gemini-2.5-Flash differs from rule-based accuracy by at most 0.4 points on ChartQAPro and VSTAR, and by 2.0 points from human annotation on a 100-instance audit set sampled across benchmarks. Results are based on Qwen3-VL 8B text-only predictions. The cross-run standard deviation of the LLM judge is 0.97 points.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b005",
+      "page": 17,
+      "kind": "text",
+      "text": "For open-ended answers without options, mark correct only if the prediction is semantically equivalent to the ground truth.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b006",
+      "page": 17,
+      "kind": "text",
+      "text": "If prediction is ambiguous, incomplete, or picks multiple conflicting answers, mark incorrect.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b007",
+      "page": 17,
+      "kind": "text",
+      "text": "Do NOT be lenient: if you are unsure, mark incorrect.",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b008",
+      "page": 17,
+      "kind": "text",
+      "text": "Return ONLY JSON with keys:",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b009",
+      "page": 17,
+      "kind": "text",
+      "text": "correct: boolean",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b010",
+      "page": 17,
+      "kind": "text",
+      "text": "matched option index: integer or null (0-based if options exist)",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b011",
+      "page": 17,
+      "kind": "text",
+      "text": "normalized pred: string",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b012",
+      "page": 17,
+      "kind": "text",
+      "text": "normalized answer: string",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b013",
+      "page": 17,
+      "kind": "text",
+      "text": "rationale: string (one short sentence)",
+      "section": "B EVALUATION PROMPTS"
+    },
+    {
+      "bid": "p0017-b014",
+      "page": 17,
+      "kind": "heading",
+      "text": "C ADDITIONAL EXPERIMENTS",
+      "section": "C ADDITIONAL EXPERIMENTS"
+    },
+    {
+      "bid": "p0017-b015",
+      "page": 17,
+      "kind": "heading",
+      "text": "C.1 GENERATOR CAPABILITY",
+      "section": "C.1 GENERATOR CAPABILITY"
+    },
+    {
+      "bid": "p0017-b016",
+      "page": 17,
+      "kind": "text",
+      "text": "We further investigate whether the limited gains of visual generation stem from the generator's capability rather than the reasoning model. Concretely, we perform a focused case study that stratifies tasks by difficulty and contrasts scenarios where image generation is expected to be sufficient (simple perceptual edits) against those requiring complex manipulations or structured visual outputs. Unless otherwise specified, experiments in this subsection use Qwen3-VL 8B (Bai et al., 2025a) as the reasoning model and Nano-Banana (Google DeepMind, 2025a) as the image generator. We chose two tasks, a perception-heavy jigsaw task and a structured math-geometry task, and control the generation hint to be minimal short prompts without any reasoning involved.",
+      "section": "C.1 GENERATOR CAPABILITY"
+    },
+    {
+      "bid": "p0017-b017",
+      "page": 17,
+      "kind": "text",
+      "text": "Table 7 shows difficulty-stratified results. Generation provides marginal benefit on easy perceptual instances (e.g., jigsaw easy: 76.8→77.1) but this benefit diminishes or reverses on hard and structured instances (math-geo hard: 23.1→19.8), consistent with the failure modes identified in Section 5.",
+      "section": "C.1 GENERATOR CAPABILITY"
+    },
+    {
+      "bid": "p0017-b018",
+      "page": 17,
+      "kind": "heading",
+      "text": "C.2 JUDGE RELIABILITY",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0017-b019",
+      "page": 17,
+      "kind": "text",
+      "text": "We use Gemini-2.5-Flash as an LLM judge for benchmarks where rule-based matching is not applicable. To assess reliability, we compare it against (1) rule-based evaluation on benchmarks with deterministic answer formats, and (2) human annotations on a randomly sampled set of 100 instances drawn from all datasets. All results in Table 8 use Qwen3-VL 8B text inference.",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0017-b020",
+      "page": 17,
+      "kind": "other",
+      "text": "17",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0018-b001",
+      "page": 18,
+      "kind": "table",
+      "text": "R1: C1: [header] strategy | C2: [header] VSTAR | C3: [header] ERQA | C4: [header] SAT\nR2: C1: [row header] text-only | C2: 81.6 | C3: 44.3 | C4: 70.1\nR3: C1: [row header] + gen (KV-cache) | C2: 32.4 | C3: 18.7 | C4: 45.8\nR4: C1: [row header] + gen (multi-turn) | C2: 50.8 | C3: 38.5 | C4: 61.6",
+      "section": "C.2 JUDGE RELIABILITY",
+      "label": "Table 9: Multi-turn inference substantially outperforms KV-cache reuse, but accuracy stays below the text-only baseline. Re-encoding the generated image in a new turn improves accuracy over KV-cache reuse by 15-20 points across all three benchmarks. Accuracy (%) is reported for Qwen3-VL 8B with Qwen-Image-Edit."
+    },
+    {
+      "bid": "p0018-b002",
+      "page": 18,
+      "kind": "caption",
+      "text": "Table 9: Multi-turn inference substantially outperforms KV-cache reuse, but accuracy stays below the text-only baseline. Re-encoding the generated image in a new turn improves accuracy over KV-cache reuse by 15-20 points across all three benchmarks. Accuracy (%) is reported for Qwen3-VL 8B with Qwen-Image-Edit.",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0018-b003",
+      "page": 18,
+      "kind": "text",
+      "text": "Consistency with rule-based evaluation. The two evaluators yield closely matching aggregate accuracies, with identical scores on VSTAR and a difference of only 0.4 percentage points on ChartQAPro.",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0018-b004",
+      "page": 18,
+      "kind": "text",
+      "text": "Consistency with human annotation. On the 100-instance sample set, Gemini-2.5-Flash scores 37.0 versus human evaluation at 39.0, a 2-point difference well within the margin of inter-annotator variation. We additionally rerun Gemini-2.5-Flash three times on ChartQAPro and VSTAR, observing a standard deviation of 0.97 percentage points across runs. Together, these checks confirm that our evaluation judge is robust and that findings are not an artifact of judge design.",
+      "section": "C.2 JUDGE RELIABILITY"
+    },
+    {
+      "bid": "p0018-b005",
+      "page": 18,
+      "kind": "heading",
+      "text": "C.3 MULTI-TURN VS. KV-CACHE INFERENCE",
+      "section": "C.3 MULTI-TURN VS. KV-CACHE INFERENCE"
+    },
+    {
+      "bid": "p0018-b006",
+      "page": 18,
+      "kind": "text",
+      "text": "Once the helper image has been produced, we compare two implementations for feeding it back to the VLM. Multi-turn inference adds it in a new conversational turn and re-encodes the full context, including the question, original images, hint, and helper image. KV-cache inference instead reuses the cached prefix and processes the appended image tokens. We compare these implementations on VSTAR, ERQA, and SAT using Qwen3-VL 8B paired with Qwen-Image-Edit.",
+      "section": "C.3 MULTI-TURN VS. KV-CACHE INFERENCE"
+    },
+    {
+      "bid": "p0018-b007",
+      "page": 18,
+      "kind": "text",
+      "text": "Across all three benchmarks, the multi-turn implementation outperforms the KV-cache implementation: 50.8 vs. 32.4 on VSTAR (+18.4), 38.5 vs. 18.7 on ERQA (+19.8), and 61.6 vs. 45.8 on SAT (+15.8). We therefore use multi-turn inference for all main experiments. These results compare the two evaluated implementations; they do not establish an inherent limitation of KV caching. Under causal attention, recomputing an unchanged prefix does not let earlier tokens attend to a later helper image. The source of the observed gap remains unresolved.",
+      "section": "C.3 MULTI-TURN VS. KV-CACHE INFERENCE"
+    },
+    {
+      "bid": "p0018-b008",
+      "page": 18,
+      "kind": "text",
+      "text": "Even with multi-turn inference, accuracy remains below the text-only baseline (81.6 / 44.3 / 70.1). Thus, the main finding holds under the better-performing implementation: generated helper images still reduce accuracy on these three benchmarks.",
+      "section": "C.3 MULTI-TURN VS. KV-CACHE INFERENCE"
+    },
+    {
+      "bid": "p0018-b009",
+      "page": 18,
+      "kind": "heading",
+      "text": "C.4 DETAILED FAILURE ATTRIBUTION",
+      "section": "C.4 DETAILED FAILURE ATTRIBUTION"
+    },
+    {
+      "bid": "p0018-b010",
+      "page": 18,
+      "kind": "text",
+      "text": "In the annotated sample, 76% of Qwen3-VL failures and 57% of Gemini failures stem from bad hints, while 21% (Qwen) and 36% (Gemini) come from bad generation; pure inference failures are negligible. Per-task ranges sharpen the dichotomy reported in Section 5: chart and visual-search tasks (ChartQAPro, VSTAR) reach 50-90% bad generation, while spatial, embodied, puzzle, and STEM tasks (ERQA, MathVista, SAT, VisualPuzzles, Rover) reach 70-100% bad hints. Stylistically, Gemini more frequently produces tool-like hints (e.g., Python-style editing instructions) while Qwen3-VL produces shorter, under-specified ones; despite this stylistic difference, both models exhibit the same task-dependent split.",
+      "section": "C.4 DETAILED FAILURE ATTRIBUTION"
+    },
+    {
+      "bid": "p0018-b011",
+      "page": 18,
+      "kind": "heading",
+      "text": "C.5 DETAILED QUALITATIVE CASE STUDIES",
+      "section": "C.5 DETAILED QUALITATIVE CASE STUDIES"
+    },
+    {
+      "bid": "p0018-b012",
+      "page": 18,
+      "kind": "text",
+      "text": "In Figure 4, a correct answer sometimes accompanies an inaccurate helper. The examples identify visible errors in the helper. The paired comparisons in Appendix C.8 measure how often a different helper changes the outcome for the same question. Among failed cases, some hints identify the wrong region. Other hints identify the right evidence, but the generator alters it during a precise edit or while reconstructing a diagram.",
+      "section": "C.5 DETAILED QUALITATIVE CASE STUDIES"
+    },
+    {
+      "bid": "p0018-b013",
+      "page": 18,
+      "kind": "other",
+      "text": "18",
+      "section": "C.5 DETAILED QUALITATIVE CASE STUDIES"
+    },
+    {
+      "bid": "p0019-b001",
+      "page": 19,
+      "kind": "heading",
+      "text": "C.6 DETAILED THINKING-MODE RESULTS",
+      "section": "C.6 DETAILED THINKING-MODE RESULTS"
+    },
+    {
+      "bid": "p0019-b002",
+      "page": 19,
+      "kind": "text",
+      "text": "For text-only inputs, thinking yields ChartQAPro +15.8 (40.8→56.6) and MathVista +2.5 (61.2→63.7) but hurts ERQA (-7.6, 44.3→36.7). Adding visual augmentation without thinking already degrades all three (FLUX.1: ChartQAPro -2.1, MathVista -3.9, ERQA -1.5, from 44.3 to 42.8), and enabling thinking does not recover the gap and sometimes widens it (-5.4, -2.9, -7.9 respectively). On harder reasoning tasks, longer reasoning over the generated image may even amplify the noise the synthetic visual injects.",
+      "section": "C.6 DETAILED THINKING-MODE RESULTS"
+    },
+    {
+      "bid": "p0019-b003",
+      "page": 19,
+      "kind": "heading",
+      "text": "C.7 EXTENDED VISUAL SCALING",
+      "section": "C.7 EXTENDED VISUAL SCALING"
+    },
+    {
+      "bid": "p0019-b004",
+      "page": 19,
+      "kind": "text",
+      "text": "Table 10 reports a rerun of the no-generation baseline and the one- and two-call conditions with Qwen3-VL 8B and FLUX.1-Kontext, extended to ten calls. We generate one hint per question and keep it fixed. The first call edits the first original image. Each subsequent call edits the preceding helper. At each checkpoint the VLM answers the question afresh using the original images and only the latest helper. At zero calls it answers directly from the originals.",
+      "section": "C.7 EXTENDED VISUAL SCALING"
+    },
+    {
+      "bid": "p0019-b005",
+      "page": 19,
+      "kind": "text",
+      "text": "For n > 0, the budget at round n is one planning call (up to 256 tokens), n image-generation calls, and one answer call (up to 1,024 tokens) for that checkpoint. Each FLUX call uses 24 denoising steps and takes approximately 47-49 seconds on an NVIDIA L40, excluding planning and answering.",
+      "section": "C.7 EXTENDED VISUAL SCALING"
+    },
+    {
+      "bid": "p0019-b006",
+      "page": 19,
+      "kind": "table",
+      "text": "R1: C1: [header] Generation calls | C2: [header] 0 | C3: [header] 1 | C4: [header] 2 | C5: [header] 3 | C6: [header] 4 | C7: [header] 5 | C8: [header] 8 | C9: [header] 10\nR2: C1: [row header] ChartQAPro | C2: 39.16 | C3: 37.61 | C4: 37.89 | C5: 37.82 | C6: 38.11 | C7: 38.39 | C8: 37.82 | C9: 37.40\nR3: C1: [row header] ERQA | C2: 42.50 | C3: 42.50 | C4: 44.00 | C5: 43.25 | C6: 43.75 | C7: 42.75 | C8: 44.00 | C9: 45.50\nR4: C1: [row header] MathVista | C2: 67.70 | C3: 65.90 | C4: 66.60 | C5: 65.00 | C6: 66.30 | C7: 66.40 | C8: 66.90 | C9: 66.30",
+      "section": "C.7 EXTENDED VISUAL SCALING",
+      "label": "Table 10: Accuracy (%) across repeated edits. Each checkpoint uses the same 1,425 ChartQAPro, 400 ERQA, and 1,000 MathVista questions. At zero calls the VLM answers directly from the originals."
+    },
+    {
+      "bid": "p0019-b007",
+      "page": 19,
+      "kind": "caption",
+      "text": "Table 10: Accuracy (%) across repeated edits. Each checkpoint uses the same 1,425 ChartQAPro, 400 ERQA, and 1,000 MathVista questions. At zero calls the VLM answers directly from the originals.",
+      "section": "C.7 EXTENDED VISUAL SCALING"
+    },
+    {
+      "bid": "p0019-b008",
+      "page": 19,
+      "kind": "heading",
+      "text": "C.8 MATCHED HELPER-IMAGE CONTROLS",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS"
+    },
+    {
+      "bid": "p0019-b009",
+      "page": 19,
+      "kind": "table",
+      "text": "R1: C1: [header] Condition or comparison | C2: [header] VSTAR | C3: [header] RS-Compat. | C4: [header] ChartQAPro\nR2: C1: [row section] Same hint and answer turn | C2:  | C3:  | C4: \nR3: C1: [row header] Questions | C2: 191 | C3: 105 | C4: 1,425\nR4: C1: [row header] Hint only | C2: 60.21 | C3: 59.05 | C4: 39.86\nR5: C1: [row header] Repeated original | C2: 58.64 | C3: 52.38 | C4: 39.79\nR6: C1: [row header] Generated helper | C2: 49.74 | C3: 60.95 | C4: 39.79\nR7: C1: [row section] Explicit crop or zoom requests | C2:  | C3:  | C4: \nR8: C1: [row header] Eligible questions | C2: 43 | C3: 21 | C4: 2\nR9: C1: [row header] Hint only | C2: 69.77 | C3: 66.67 | C4: 50.00\nR10: C1: [row header] Crop of original pixels | C2: 72.09 | C3: 47.62 | C4: 50.00\nR11: C1: [row header] Generated helper | C2: 51.16 | C3: 52.38 | C4: 50.00\nR12: C1: [row section] Evidence-preserving hint, all questions | C2:  | C3:  | C4: \nR13: C1: [row header] Hint only | C2: 62.83 | C3: 53.33 | C4: 37.33\nR14: C1: [row header] Generated helper | C2: 52.88 | C3: 55.24 | C4: 38.60\nR15: C1: [row section] Errors introduced / corrected by generation | C2:  | C3:  | C4: \nR16: C1: [row header] Compared with hint only | C2: 28 / 8 | C3: 6 / 8 | C4: 28 / 27\nR17: C1: [row header] Compared with repeated original | C2: 26 / 9 | C3: 3 / 12 | C4: 22 / 22\nR18: C1: [row header] Compared with crop (eligible only) | C2: 12 / 3 | C3: 1 / 2 | C4: 0 / 0",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS",
+      "label": "Table 11: Matched helper-image controls for Qwen3-VL 8B with FLUX.1-Kontext. Accuracies are percentages. The last block counts correct-to-incorrect and incorrect-to-correct transitions. RS-Compat. denotes RoboSpatial-Compatibility."
+    },
+    {
+      "bid": "p0019-b010",
+      "page": 19,
+      "kind": "caption",
+      "text": "Table 11: Matched helper-image controls for Qwen3-VL 8B with FLUX.1-Kontext. Accuracies are percentages. The last block counts correct-to-incorrect and incorrect-to-correct transitions. RS-Compat. denotes RoboSpatial-Compatibility.",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS"
+    },
+    {
+      "bid": "p0019-b011",
+      "page": 19,
+      "kind": "other",
+      "text": "19",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS"
+    },
+    {
+      "bid": "p0020-b001",
+      "page": 20,
+      "kind": "text",
+      "text": "Within each comparison we reuse the original inputs, the same planning hint, and the same twoturn conversation. The final instruction asks the VLM to use the originals and consider any helper provided. We decode answers greedily and estimate 95% confidence intervals by resampling paired questions 2,000 times. The direct-answer baseline in the main tables answers before planning. The hint-only control answers after planning.",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS"
+    },
+    {
+      "bid": "p0020-b002",
+      "page": 20,
+      "kind": "text",
+      "text": "For an explicit crop or zoom request, Qwen3-VL 8B predicts the bounding box from the fixed hint and the first image without access to the reference answer. For the preservation condition, we ask the planner to retain the objects, attributes, text, numbers, labels, scales, and spatial relationships needed to answer the question. We compare the resulting hint alone with the same hint and its generated helper.",
+      "section": "C.8 MATCHED HELPER-IMAGE CONTROLS"
+    },
+    {
+      "bid": "p0020-b003",
+      "page": 20,
+      "kind": "heading",
+      "text": "D LIMITATIONS",
+      "section": "D LIMITATIONS"
+    },
+    {
+      "bid": "p0020-b004",
+      "page": 20,
+      "kind": "text",
+      "text": "Our study evaluates static image generators and omits two adjacent paradigms that may unlock cases where stills fall short: video generators and world-model / simulator generators, which can render dynamics, action consequences, and counterfactual rollouts that single-frame edits cannot. Whether these temporally grounded generators sidestep the hint and image errors observed here is an open question we leave to future work. Our evaluation is also confined to question-answering benchmarks; visual generation may play a different and possibly more load-bearing role in non-QA settings such as long-horizon planning, agentic execution, dialog, or open-ended generation, where intermediate visual artifacts are themselves part of the output rather than an aid to a single answer. Extending the framework to instruction-tuned reasoning-specialist VLMs and to longer multi-turn text-image-text-image trajectories is another natural direction.",
+      "section": "D LIMITATIONS"
+    },
+    {
+      "bid": "p0020-b005",
+      "page": 20,
+      "kind": "heading",
+      "text": "E BROADER IMPACT",
+      "section": "E BROADER IMPACT"
+    },
+    {
+      "bid": "p0020-b006",
+      "page": 20,
+      "kind": "text",
+      "text": "This work studies the integration of visual generation into multimodal reasoning systems and finds that generated visual evidence does not consistently improve reasoning and may even degrade performance in structured tasks. These insights can inform the design of more reliable systems and guide when generation should be used.",
+      "section": "E BROADER IMPACT"
+    },
+    {
+      "bid": "p0020-b007",
+      "page": 20,
+      "kind": "text",
+      "text": "At the same time, incorporating generated images introduces risks. Generated content may contain hallucinated or misleading details, which could be interpreted as valid evidence, especially in highstakes settings such as healthcare or autonomous systems. There is also potential for misuse, such as generating visually plausible but incorrect evidence.",
+      "section": "E BROADER IMPACT"
+    },
+    {
+      "bid": "p0020-b008",
+      "page": 20,
+      "kind": "text",
+      "text": "We encourage future work on improving the reliability of visual generation, incorporating verification mechanisms, and explicitly modeling uncertainty in multimodal reasoning systems.",
+      "section": "E BROADER IMPACT"
+    },
+    {
+      "bid": "p0020-b009",
+      "page": 20,
+      "kind": "heading",
+      "text": "F DATASET LICENSES AND ASSET CREDITS",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b010",
+      "page": 20,
+      "kind": "text",
+      "text": "We use the following publicly released benchmarks under their respective licenses. All datasets are used only for academic research and we comply with their terms.",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b011",
+      "page": 20,
+      "kind": "text",
+      "text": "ChartQAPro (Masry et al., 2025) - MIT License (https://github.com/ vis-nlp/ChartQAPro).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b012",
+      "page": 20,
+      "kind": "text",
+      "text": "V*Bench / VSTAR (Wu & Xie, 2024) - MIT License (https://github.com/ penghao-wu/vstar).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b013",
+      "page": 20,
+      "kind": "text",
+      "text": "VisuLogic (Xu et al., 2025a) - Apache 2.0 (https://github.com/ VisuLogic-Benchmark/VisuLogic-Eval).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b014",
+      "page": 20,
+      "kind": "text",
+      "text": "VisualPuzzles (Song et al., 2025b) - MIT License (https://github.com/neulab/ VisualPuzzles).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b015",
+      "page": 20,
+      "kind": "text",
+      "text": "SAT (Ray et al., 2024) - MIT License (https://huggingface.co/datasets/ array/SAT).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0020-b016",
+      "page": 20,
+      "kind": "other",
+      "text": "20",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b001",
+      "page": 21,
+      "kind": "text",
+      "text": "RoboSpatial (Song et al., 2025a) - NVIDIA Source Code License, non-commercial research use only (https://github.com/NVlabs/RoboSpatial/blob/main/ LICENSE).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b002",
+      "page": 21,
+      "kind": "text",
+      "text": "ERQA (Team et al., 2025) - CC-BY 4.0 (https://github.com/ embodiedreasoning/ERQA).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b003",
+      "page": 21,
+      "kind": "text",
+      "text": "MathVista (Lu et al., 2024) - CC-BY-SA 4.0 (https://huggingface.co/ datasets/AI4Math/MathVista).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b004",
+      "page": 21,
+      "kind": "text",
+      "text": "Rover-Bench (Liang et al., 2025) - MIT License (https://github.com/ cheryyunl/ROVER).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b005",
+      "page": 21,
+      "kind": "text",
+      "text": "Zebra-CoT (Li et al., 2025a) - CC-BY-NC 4.0, non-commercial research use only (https://huggingface.co/datasets/multimodal-reasoning-lab/ Zebra-CoT).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b006",
+      "page": 21,
+      "kind": "text",
+      "text": "EMMA-mini (Hao et al., 2025) - dataset license not specified in the public dataset card (https://huggingface.co/datasets/luckychao/EMMA-mini).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b007",
+      "page": 21,
+      "kind": "text",
+      "text": "RealUnify (Shi et al., 2025b) - Apache 2.0 (code) with academic-research-only restriction on dataset usage (https://github.com/FrankYang-17/RealUnify).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b008",
+      "page": 21,
+      "kind": "text",
+      "text": "We also use the following models under their official releases: Qwen3-VL (Bai et al., 2025a), GLM-4.6V (GLM-V Team et al., 2025), Gemini 3.0 Flash (Google DeepMind, 2025b) and Nano-Banana (Google DeepMind, 2025a), Stable Diffusion 3.5 (Esser et al., 2024), FLUX.1-Kontext (Labs, 2024), Qwen-Image-Edit (Wu et al., 2025a), BAGEL (Deng et al., 2025), and Janus-Pro-7B (Chen et al., 2025b).",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    },
+    {
+      "bid": "p0021-b009",
+      "page": 21,
+      "kind": "other",
+      "text": "21",
+      "section": "F DATASET LICENSES AND ASSET CREDITS"
+    }
+  ],
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34935v1",
+    "doi": "10.48550/arXiv.2611.34935",
+    "authors": [
+      "Xueyang Yu",
+      "Yifan Jing",
+      "Taiming Lu",
+      "Linrong Cai",
+      "Zhipeng Cai",
+      "Yunyang Xiong",
+      "Gabriel Sarch",
+      "Zhuang Liu"
+    ],
+    "year": 2026
+  }
+}

@@ -1,4 +1,4 @@
-"""Batch entry point. Connect build_client after Gosha's client implementation."""
+"""Batch entry point for baseline and agent verification."""
 
 import argparse
 from datetime import datetime, timezone
@@ -13,6 +13,7 @@ from uuid import uuid4
 from src import baseline
 from src.agent import run_agent
 from src.contracts import LLMClient, PipelineError, InputError
+from src.llm_client import ChatCompletionsClient
 from src.paper_loader import load_paper
 from src.validation import (
     check_schema, get_schema, index_records, read_json, read_jsonl, validate_input, validate_prediction,
@@ -22,8 +23,9 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build_client(config: dict) -> LLMClient:
-    """Adapter for the concrete client; no provider is selected implicitly."""
-    raise PipelineError("Создание клиента LLM ещё не подключено. Нужна реализация из части Гоши.")
+    """Build the shared model client from run settings and the environment."""
+    keys = ("model", "temperature", "seed", "max_tokens", "timeout", "max_retries")
+    return ChatCompletionsClient(**{key: config[key] for key in keys if key in config})
 
 
 def write_json(path, value):
@@ -72,7 +74,8 @@ def main(argv=None, *, client=None) -> int:
             "input": str(source), "input_sha256": digest(source), "output": str(output),
             "config_sha256": digest(config_path), "retrieval_top_k": top_k,
             "max_additional_retrievals": extra, "client_class": type(model_client).__name__,
-            "model": config.get("model"), "model_parameters": None,
+            "model": getattr(model_client, "model", config.get("model")),
+            "model_parameters": getattr(model_client, "parameters", None),
             "prompts_sha256": {p.name: digest(p) for p in (ROOT / "config/prompts").glob("*.txt")},
             "papers_sha256": {}, "completed": 0, "failed": 0,
             "note": "Development run. Provider settings, raw responses and usage must be logged by LLMClient.",

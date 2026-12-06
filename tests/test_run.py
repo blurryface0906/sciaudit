@@ -102,3 +102,31 @@ def test_malformed_item_does_not_crash_batch(batch):
     assert run.main(args, client=FakeLLMClient([])) == 1
     assert read_lines(root / "out.jsonl") == []
     assert read_lines(root / "run-logs/errors.jsonl")[0]["error"] == "InputError"
+
+
+@pytest.mark.parametrize("method", ["agent", "baseline"])
+def test_cli_constructs_configured_client(batch, fixture_data, monkeypatch, method):
+    root, _, args = batch
+    args[1] = method
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "env-model")
+    config = {"model": "configured-model" if method == "agent" else None, "seed": 42}
+    (root / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    expected_model = config["model"] or "env-model"
+    prediction = fixture_data("prediction")
+    replies = [prediction, accept(prediction)] if method == "agent" else [prediction]
+
+    def post(client, body):
+        request = json.loads(body)
+        assert request["model"] == expected_model
+        assert request["seed"] == 42
+        choice = {"message": {"content": json.dumps(replies.pop(0))}, "finish_reason": "stop"}
+        return {"model": expected_model, "choices": [choice]}
+
+    monkeypatch.setattr(run.ChatCompletionsClient, "_post", post)
+    assert run.main(args + ["--config", "config.json"]) == 0
+    assert not replies
+    assert read_lines(root / "out.jsonl") == [prediction]
+    manifest = json.loads((root / "run-logs/run_manifest.json").read_text())
+    assert manifest["model"] == expected_model
+    assert manifest["model_parameters"]["seed"] == 42

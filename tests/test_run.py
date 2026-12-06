@@ -102,3 +102,65 @@ def test_malformed_item_does_not_crash_batch(batch):
     assert run.main(args, client=FakeLLMClient([])) == 1
     assert read_lines(root / "out.jsonl") == []
     assert read_lines(root / "run-logs/errors.jsonl")[0]["error"] == "InputError"
+
+
+@pytest.mark.parametrize("method", ["agent", "baseline"])
+def test_cli_constructs_configured_client(batch, fixture_data, monkeypatch, method):
+    root, _, args = batch
+    args[1] = method
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "env-model")
+    config = {"model": "configured-model" if method == "agent" else None, "seed": 42}
+    (root / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    expected_model = config["model"] or "env-model"
+    prediction = fixture_data("prediction")
+    replies = [prediction, accept(prediction)] if method == "agent" else [prediction]
+
+    def post(client, body):
+        request = json.loads(body)
+        assert request["model"] == expected_model
+        assert request["seed"] == 42
+        choice = {"message": {"content": json.dumps(replies.pop(0))}, "finish_reason": "stop"}
+        return {"model": expected_model, "choices": [choice]}
+
+    monkeypatch.setattr(run.ChatCompletionsClient, "_post", post)
+    assert run.main(args + ["--config", "config.json"]) == 0
+    assert not replies
+    assert read_lines(root / "out.jsonl") == [prediction]
+    manifest = json.loads((root / "run-logs/run_manifest.json").read_text())
+    assert manifest["model"] == expected_model
+    assert manifest["model_parameters"]["seed"] == 42
+
+
+@pytest.mark.parametrize("action", ["revise", "retrieve"])
+def test_full_client_agent_paths(batch, fixture_data, monkeypatch, action):
+    root, _, args = batch
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "synthetic-model")
+    draft, prediction = fixture_data("draft"), fixture_data("prediction")
+    if action == "revise":
+        replies = [draft, fixture_data("self_check")]
+    else:
+        replies = [prediction, {"action": "retrieve", "prediction": None,
+                   "issues": ["Check the scope"], "query": "No experiments on other datasets"},
+                   prediction, accept(prediction)]
+    expected_calls = len(replies)
+    requests = []
+
+    def post(client, body):
+        requests.append(json.loads(body))
+        return {"choices": [{"message": {"content": json.dumps(replies.pop(0))},
+                             "finish_reason": "stop"}]}
+
+    monkeypatch.setattr(run.ChatCompletionsClient, "_post", post)
+    assert run.main(args) == 0
+    assert len(requests) == expected_calls and not replies
+    assert read_lines(root / "out.jsonl") == [prediction]
+    events = read_lines(root / "run-logs/events.jsonl")
+    calls = [e for e in events if e["stage"] == "llm"]
+    assert len(calls) == expected_calls
+    assert len({e["details"]["call_id"] for e in calls}) == expected_calls
+    assert read_lines(root / "run-logs/errors.jsonl") == []
+    if action == "retrieve":
+        assert len([e for e in events if e["stage"] == "retrieval"]) == 2
+        assert json.loads(requests[-1]["messages"][-1]["content"])["allow_retrieval"] is False

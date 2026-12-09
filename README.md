@@ -97,3 +97,7 @@ def test_client_example(fixture_data, official_schema):
 Нужно подтвердить распределение работы, выбрать модель и бюджет, определить контрольную статью и поделить интеграцию, метрики и проверку устойчивости. Андрей берёт I-JEPA, Софья согласовала её под ID 154. Утверждения из статей и ручную разметку каждый подготовит отдельно.
 
 Основа проекта взята из [шаблона преподавателя](https://github.com/mcpushka/project-repo). Его версия и хеши файлов сохранены в `docs/template_source.json`.
+
+## Оценка результатов
+
+`python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl` считает метрики по согласованной разметке. Для baseline укажи `llm_raw.jsonl`. Отдельная контрольная оценка, человеческие исправления и правила расчёта описаны в [docs/SCORING.md](docs/SCORING.md).

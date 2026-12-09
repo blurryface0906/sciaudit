@@ -31,3 +31,6 @@ __pycache__/
 *.py[cod]
 .env
 !.env.example
+
+# Local agent journals
+/docs/agent_sessions/

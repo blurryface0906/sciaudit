@@ -1,0 +1,20 @@
+{
+  "experiment_id": "sciaudit-v1",
+  "code_ref": "refs/tags/sciaudit-code-v1",
+  "run_config": "config/gemini_final.json",
+  "status": "awaiting_holdout_confirmation",
+  "holdout_paper_id": null,
+  "holdout_confirmed_by": null,
+  "paper_ids": [
+    "154",
+    "157",
+    "2611_34935"
+  ],
+  "config_sha256": "8f6d087b558c006724a31ada92b4bd7fbd33bbf840a4f9eefc8d946406de7e3b",
+  "prompts_sha256": {
+    "baseline.txt": "d7df723cb7443e031788eb085f4d5dbc0f97d2669f1f70b8b6c592de8dcc55fd",
+    "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725",
+    "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d"
+  },
+  "policy": "Confirm holdout eligibility and fix input/article versions before final API runs. Use the same code, config and prompts for baseline, agent and robustness. No tuning on holdout."
+}

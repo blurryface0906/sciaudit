@@ -1,0 +1,12 @@
+{
+  "contract_version": "1",
+  "model": "gemini-4-hydrogen",
+  "temperature": null,
+  "max_tokens": 4096,
+  "timeout": 120,
+  "max_retries": 0,
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "seed": null
+}

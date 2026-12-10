@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 
 def build_client(config: dict) -> LLMClient:
     """Build the shared model client from run settings and the environment."""
-    keys = ("model", "temperature", "seed", "max_tokens", "timeout", "max_retries")
+    keys = ("base_url", "model", "temperature", "seed", "max_tokens", "timeout", "max_retries")
     return ChatCompletionsClient(**{key: config[key] for key in keys if key in config})
 
 
@@ -39,6 +39,7 @@ def digest(path):
 def main(argv=None, *, client=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--method", required=True, choices=["baseline", "agent"])
+    parser.add_argument("--stage", choices=["development", "final"], default="development")
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--repo-root", type=Path, default=ROOT)
@@ -67,7 +68,7 @@ def main(argv=None, *, client=None) -> int:
         git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
         status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)
         manifest = {
-            "run_id": run_id, "stage": "development", "method": args.method,
+            "run_id": run_id, "stage": args.stage, "method": args.method,
             "started_utc": datetime.now(timezone.utc).isoformat(), "finished_utc": None,
             "code_commit": git.stdout.strip() if git.returncode == 0 else None,
             "dirty_tree": bool(status.stdout) if status.returncode == 0 else None,
@@ -78,7 +79,7 @@ def main(argv=None, *, client=None) -> int:
             "model_parameters": getattr(model_client, "parameters", None),
             "prompts_sha256": {p.name: digest(p) for p in (ROOT / "config/prompts").glob("*.txt")},
             "papers_sha256": {}, "completed": 0, "failed": 0,
-            "note": "Development run. Provider settings, raw responses and usage must be logged by LLMClient.",
+            "note": f"{args.stage.capitalize()} run. Provider settings, raw responses and usage must be logged by LLMClient.",
         }
         write_json(log_dir / "run_manifest.json", manifest)
         with output.open("x", encoding="utf-8", newline="\n") as results, \

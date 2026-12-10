@@ -28,8 +28,11 @@ def read_lines(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-def test_agent_batch_writes_prediction_and_trace(batch, fixture_data, monkeypatch):
+@pytest.mark.parametrize("stage", ["development", "final"])
+def test_agent_batch_writes_prediction_and_trace(batch, fixture_data, monkeypatch, stage):
     root, _, args = batch
+    if stage == "final":
+        args += ["--stage", stage]
     monkeypatch.setattr(agent.verification, "verify_claim", fake_verifier)
     prediction = fixture_data("prediction")
     client = FakeLLMClient([prediction, accept(prediction)])
@@ -41,6 +44,8 @@ def test_agent_batch_writes_prediction_and_trace(batch, fixture_data, monkeypatc
     assert any(e["stage"] == "self_check" for e in events)
     manifest = json.loads((root / "run-logs/run_manifest.json").read_text(encoding="utf-8"))
     assert manifest["completed"] == 1 and manifest["failed"] == 0
+    assert manifest["stage"] == stage
+    assert manifest["note"].startswith(stage.capitalize())
     assert manifest["finished_utc"]
     assert manifest["papers_sha256"]["paper.json"] == run.digest(root / "paper.json")
     assert manifest["client_class"] == "FakeLLMClient"
@@ -164,3 +169,17 @@ def test_full_client_agent_paths(batch, fixture_data, monkeypatch, action):
     if action == "retrieve":
         assert len([e for e in events if e["stage"] == "retrieval"]) == 2
         assert json.loads(requests[-1]["messages"][-1]["content"])["allow_retrieval"] is False
+
+
+def test_final_config_pins_endpoint_and_parameters(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://different.example/v1")
+    monkeypatch.setenv("LLM_MODEL", "different-model")
+    config = json.loads((run.ROOT / "config/gemini_final.json").read_text(encoding="utf-8"))
+    client = run.build_client(config)
+    assert client.endpoint.geturl() == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert client.model == "gemini-4-hydrogen"
+    assert client.parameters == {"max_tokens": 4096}
+    assert client.timeout == 120
+    assert client.max_retries == 0
+    assert config["retrieval_top_k"] == 8
+    assert config["max_additional_retrievals"] == 1

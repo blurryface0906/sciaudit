@@ -22,6 +22,43 @@ python -m venv .venv
 
 Тесты работают без API-ключей и обращений к модели. Они проверяют форматы, сигнатуры, self-check, валидацию и тестовый клиент. Команды проверки данных и устройство нашей части описаны в [docs/SELF_CHECK.md](docs/SELF_CHECK.md).
 
+## Резервный GigaChat на синтетических данных
+
+Создайте проект GigaChat API для физических лиц в Studio. В разделе «Настройки API» нажмите «Получить ключ». Используйте готовое значение **Authorization Key** для `GIGACHAT_CREDENTIALS`. Python читает переменные из окружения процесса. [Быстрый старт GigaChat](https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart).
+
+Если системное хранилище не доверяет цепочке, получите сертификат НУЦ Минцифры по официальной инструкции и укажите абсолютный путь к PEM-файлу в `GIGACHAT_CA_BUNDLE`. Клиент добавляет этот CA к системным доверенным сертификатам. Для OAuth и генерации включены проверка цепочки и имени хоста. [Настройка сертификатов GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates).
+
+Для baseline, verification и self-check GigaChat отправляет исходную схему вызова в `response_format` с `type=json_schema` и `strict=true`. Локальная проверка JSON Schema остаётся обязательной. Bearer-токен используется только для официального endpoint `https://api.giga.chat/v1/chat/completions`. [Structured output GigaChat](https://developers.sber.ru/docs/ru/gigachat/guides/structured-output).
+
+На `SYNTH_C01` до включения structured output baseline прошёл (`20261210T152347Z-09bc2e17f1`, `warranted`, `b003`), а agent остановился на verification (`20261210T152354Z-4159445304`): ответ содержал Markdown и пояснение после JSON. Повторите оба прогона для проверки нового формата.
+
+В Bash из корня репозитория введите ключ при запросе. Строку с путём к PEM задайте при необходимости.
+
+```bash
+read -rsp 'GigaChat Authorization Key: ' GIGACHAT_CREDENTIALS
+export GIGACHAT_CREDENTIALS
+printf '\n'
+# export GIGACHAT_CA_BUNDLE=/absolute/path/to/ca-bundle.pem
+
+run_dir="$(mktemp -d outputs/gigachat_structured_XXXXXXXX)" || exit 1
+python run.py --method baseline --stage development --config config/gigachat_dev.json \
+  --input tests/fixtures/contracts/inputs.jsonl \
+  --output "$run_dir/baseline.jsonl"
+python run.py --method agent --stage development --config config/gigachat_dev.json \
+  --input tests/fixtures/contracts/inputs.jsonl \
+  --output "$run_dir/agent.jsonl"
+```
+
+Для каждого прогона CLI создаёт собственный каталог в `logs/` и выводит его путь. В `run_manifest.json` проверьте `stage=development`, `completed=1` и `failed=0`. В событиях `llm` проверьте `details.parameters.response_format`, исходный `raw_text`, версию модели и usage, включая вызов self-check у агента. Выбор модели для итоговых экспериментов команда утверждает отдельно.
+
+### Экспериментальное ограничение ссылок
+
+В повторных прогонах со structured output baseline (`20261210T153309Z-fdd7fe5776`) и agent (`20261210T153326Z-ab959ba5c9`) вернули читаемый JSON и `warranted`, но оба указали отсутствующий `c003`. Проверка отклонила обе записи. Baseline упомянул `b003` только в обосновании. Agent остановился до self-check.
+
+Для нового эксперимента запустите обе команды выше с `--config config/gigachat_evidence_dev.json`. Новый временный каталог сохранит предыдущие outputs и логи. Флаг `constrain_evidence_ids` добавляет в схему этого вызова все ID переданных блоков и единственный фактический `instance_id`. Baseline использует блоки статьи, agent использует кандидатов текущего шага, включая объединённый список после второго поиска. Для пустого контекста допустим только пустой список ссылок.
+
+Сверьте enum в trace с полным набором ID из фактически отправленного контекста. На пяти синтетических сценариях оба метода завершились без технических ошибок, агент выполнил пять `accept` и один `retrieve`. В RETRIEVE baseline вернул `contradicted`, а агент завершился с `insufficient`. Реальная проверка отдельного длинного входа подтвердила приём enum из 303 блоков для baseline и вложенной схемы self-check для агента. Допустимый ID может указывать на нерелевантный блок. [Результаты, ограничения и команды воспроизведения](docs/GIGACHAT_ACCEPTANCE.md).
+
 ## Где что лежит
 
 | Путь | Содержание |

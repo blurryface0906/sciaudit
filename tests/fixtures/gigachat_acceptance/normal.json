@@ -1,0 +1,9 @@
+{
+  "paper_id": "SYNTH_GIGA_NORMAL",
+  "title": "Fictional GigaChat acceptance scenario NORMAL",
+  "blocks": [
+    {"bid": "intro-1", "kind": "text", "text": "Two fictional filters were evaluated on the Cedar benchmark."},
+    {"bid": "p0004-b003", "kind": "table", "text": "Table 1. Cedar benchmark, accuracy: Filter Lime 81%, Filter Plum 74%."},
+    {"bid": "limit-1", "kind": "text", "text": "No evaluation was performed on the Birch benchmark."}
+  ]
+}

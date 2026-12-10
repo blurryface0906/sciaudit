@@ -1,0 +1,5 @@
+{"instance_id": "SYNTH_GIGA_NORMAL_C01", "paper_id": "SYNTH_GIGA_NORMAL", "article_path": "tests/fixtures/gigachat_acceptance/normal.json", "claim": {"text": "Filter Lime reached 81% accuracy on Cedar."}}
+{"instance_id": "SYNTH_GIGA_REVISE_C01", "paper_id": "SYNTH_GIGA_REVISE", "article_path": "tests/fixtures/gigachat_acceptance/revise.json", "claim": {"text": "KiteCell achieved 96% efficiency at 45 °C."}}
+{"instance_id": "SYNTH_GIGA_RETRIEVE_C01", "paper_id": "SYNTH_GIGA_RETRIEVE", "article_path": "tests/fixtures/gigachat_acceptance/retrieve.json", "claim": {"text": "Aster-Q reached 92% accuracy on Aurora."}}
+{"instance_id": "SYNTH_GIGA_EMPTY_C01", "paper_id": "SYNTH_GIGA_EMPTY", "article_path": "tests/fixtures/gigachat_acceptance/empty.json", "claim": {"text": "Xylobrite latency 17 ms."}}
+{"instance_id": "SYNTH_GIGA_WIDE_C01", "paper_id": "SYNTH_GIGA_WIDE", "article_path": "tests/fixtures/gigachat_acceptance/wide.json", "claim": {"text": "The Northwind loop reached 12 °C after 5 min."}}

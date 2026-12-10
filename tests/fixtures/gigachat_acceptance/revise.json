@@ -1,0 +1,10 @@
+{
+  "paper_id": "SYNTH_GIGA_REVISE",
+  "title": "Fictional GigaChat acceptance scenario REVISE",
+  "blocks": [
+    {"bid": "summary-A", "kind": "text", "text": "KiteCell efficiency reached 96% in the reported experiments."},
+    {"bid": "p0004-b003", "kind": "table", "text": "KiteCell discharge efficiency: at 20 °C, 96%; at 45 °C, 81%."},
+    {"bid": "methods:ambient", "kind": "text", "text": "All values are measured after thermal equilibration at the stated temperature."},
+    {"bid": "limit-B", "kind": "text", "text": "The abstract reports the best measurement and does not specify the temperature."}
+  ]
+}

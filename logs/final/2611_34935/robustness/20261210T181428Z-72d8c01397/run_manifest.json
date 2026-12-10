@@ -1,0 +1,32 @@
+{
+  "run_id": "20261210T181428Z-72d8c01397",
+  "stage": "final",
+  "method": "agent",
+  "started_utc": "2026-12-10T18:14:28.998495+00:00",
+  "finished_utc": "2026-12-10T18:14:55.458610+00:00",
+  "code_commit": "adf9ae359ba242666bbff69da781f144ab578d8d",
+  "dirty_tree": false,
+  "input": "/home/renal/NeuroVenv/LLM-Ivanov/sciaudit/outputs/robustness-h4-2611_34935-H4nQu2Hy/run-data/data/robustness/inputs.jsonl",
+  "input_sha256": "47c749aee9751846e0656511ddd648be345af0e96ce899c8eb1c6503e59910cb",
+  "output": "/home/renal/NeuroVenv/LLM-Ivanov/sciaudit/outputs/robustness-h4-2611_34935-H4nQu2Hy/robustness_agent.jsonl",
+  "config_sha256": "1b1ceb46b073325cba0d29f56c66f20a680033f6ea512d74236bcad975a9c1b4",
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "client_class": "GigaChatClient",
+  "model": "GigaChat-2-Max",
+  "model_parameters": {
+    "max_tokens": 4096
+  },
+  "prompts_sha256": {
+    "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d",
+    "baseline.txt": "d7df723cb7443e031788eb085f4d5dbc0f97d2669f1f70b8b6c592de8dcc55fd",
+    "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725"
+  },
+  "papers_sha256": {
+    "data/papers/2611_34935.json": "fe6249c7b1a93b15a57e93622bcc7a935c185dd27cd74dc9cd665e009bddaa7f",
+    "data/robustness/papers/2611_34935_linewrap.json": "986820abd78682ff2d60a2ab87e8e899ac171ce9f1c71a08f075530048aa654d"
+  },
+  "completed": 2,
+  "failed": 2,
+  "note": "Final run. Provider settings, raw responses and usage must be logged by LLMClient."
+}

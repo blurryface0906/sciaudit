@@ -1,0 +1,1685 @@
+{
+  "complete": true,
+  "policies": {
+    "verdict_macro_f1": "Mean over all four labels; absent class F1=0. Missing outputs count as false negatives.",
+    "evidence": "Compare sets within each instance. Missing outputs excluded, coverage reported separately.",
+    "empty_sets": "Zero denominator yields null. Macro averages exclude nulls and report counts. Two empty sets are an exact match."
+  },
+  "overall": {
+    "coverage": {
+      "numerator": 18,
+      "denominator": 18,
+      "value": 1.0
+    },
+    "missing_ids": [],
+    "verdict": {
+      "accuracy": {
+        "numerator": 13,
+        "denominator": 18,
+        "value": 0.7222222222222222
+      },
+      "accuracy_on_returned": {
+        "numerator": 13,
+        "denominator": 18,
+        "value": 0.7222222222222222
+      },
+      "confusion_matrix": {
+        "rows_gold": [
+          "warranted",
+          "overclaimed",
+          "contradicted",
+          "insufficient"
+        ],
+        "columns_predicted": [
+          "warranted",
+          "overclaimed",
+          "contradicted",
+          "insufficient",
+          "missing"
+        ],
+        "counts": {
+          "warranted": {
+            "warranted": 13,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0,
+            "missing": 0
+          },
+          "overclaimed": {
+            "warranted": 3,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0,
+            "missing": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0,
+            "missing": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0,
+            "missing": 0
+          }
+        }
+      },
+      "per_class": {
+        "warranted": {
+          "support": 14,
+          "predicted": 17,
+          "tp": 13,
+          "fp": 4,
+          "fn": 1,
+          "errors": 1,
+          "precision": {
+            "numerator": 13,
+            "denominator": 17,
+            "value": 0.7647058823529411
+          },
+          "recall": {
+            "numerator": 13,
+            "denominator": 14,
+            "value": 0.9285714285714286
+          },
+          "f1": 0.8387096774193549
+        },
+        "overclaimed": {
+          "support": 3,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "errors": 3,
+          "precision": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "f1": 0.0
+        },
+        "contradicted": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "errors": 0,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": 0.0
+        },
+        "insufficient": {
+          "support": 1,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "errors": 1,
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "f1": 0.0
+        }
+      },
+      "macro_f1": {
+        "labels": [
+          "warranted",
+          "overclaimed",
+          "contradicted",
+          "insufficient"
+        ],
+        "value": 0.20967741935483872
+      }
+    },
+    "evidence": {
+      "evaluated_records": 18,
+      "excluded_missing": 0,
+      "micro": {
+        "tp": 9,
+        "fp": 15,
+        "fn": 39,
+        "precision": {
+          "numerator": 9,
+          "denominator": 24,
+          "value": 0.375
+        },
+        "recall": {
+          "numerator": 9,
+          "denominator": 48,
+          "value": 0.1875
+        },
+        "f1": {
+          "numerator": 18,
+          "denominator": 72,
+          "value": 0.25
+        }
+      },
+      "macro": {
+        "precision": {
+          "sum": 7.333333333333333,
+          "defined_count": 18,
+          "undefined_count": 0,
+          "value": 0.4074074074074074
+        },
+        "recall": {
+          "sum": 3.3666666666666667,
+          "defined_count": 18,
+          "undefined_count": 0,
+          "value": 0.18703703703703703
+        },
+        "f1": {
+          "sum": 4.419047619047619,
+          "defined_count": 18,
+          "undefined_count": 0,
+          "value": 0.24550264550264553
+        }
+      },
+      "exact_match": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0
+      },
+      "empty_gold": 0,
+      "empty_prediction": 0
+    },
+    "per_instance": [
+      {
+        "instance_id": "154_C01",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "154_C02",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "154_C03",
+        "gold_verdict": "overclaimed",
+        "predicted_verdict": "warranted",
+        "verdict_correct": false,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "gold_count": 4,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "exact_match": false
+      },
+      {
+        "instance_id": "154_C04",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "154_C05",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 3,
+        "predicted_count": 2,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "exact_match": false
+      },
+      {
+        "instance_id": "154_C06",
+        "gold_verdict": "insufficient",
+        "predicted_verdict": "warranted",
+        "verdict_correct": false,
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "gold_count": 4,
+        "predicted_count": 3,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.2857142857142857,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C01",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "gold_count": 2,
+        "predicted_count": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C02",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C03",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C04",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 4,
+        "gold_count": 5,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333333333333333,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C05",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "gold_count": 3,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "exact_match": false
+      },
+      {
+        "instance_id": "157_C06",
+        "gold_verdict": "overclaimed",
+        "predicted_verdict": "warranted",
+        "verdict_correct": false,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C01",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "gold_count": 4,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C02",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C03",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "overclaimed",
+        "verdict_correct": false,
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C04",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C05",
+        "gold_verdict": "overclaimed",
+        "predicted_verdict": "warranted",
+        "verdict_correct": false,
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "gold_count": 3,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      },
+      {
+        "instance_id": "2611_34935_C06",
+        "gold_verdict": "warranted",
+        "predicted_verdict": "warranted",
+        "verdict_correct": true,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "gold_count": 2,
+        "predicted_count": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false
+      }
+    ]
+  },
+  "by_paper": {
+    "154": {
+      "coverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "missing_ids": [],
+      "verdict": {
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "accuracy_on_returned": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_matrix": {
+          "rows_gold": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "columns_predicted": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient",
+            "missing"
+          ],
+          "counts": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            }
+          }
+        },
+        "per_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 6,
+            "tp": 4,
+            "fp": 2,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 6,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": 0.8
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "macro_f1": {
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "value": 0.2
+        }
+      },
+      "evidence": {
+        "evaluated_records": 6,
+        "excluded_missing": 0,
+        "micro": {
+          "tp": 3,
+          "fp": 7,
+          "fn": 14,
+          "precision": {
+            "numerator": 3,
+            "denominator": 10,
+            "value": 0.3
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 17,
+            "value": 0.17647058823529413
+          },
+          "f1": {
+            "numerator": 6,
+            "denominator": 27,
+            "value": 0.2222222222222222
+          }
+        },
+        "macro": {
+          "precision": {
+            "sum": 1.8333333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.3055555555555555
+          },
+          "recall": {
+            "sum": 0.8333333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.13888888888888887
+          },
+          "f1": {
+            "sum": 1.0857142857142859,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.18095238095238098
+          }
+        },
+        "exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "empty_gold": 0,
+        "empty_prediction": 0
+      },
+      "per_instance": [
+        {
+          "instance_id": "154_C01",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C02",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C03",
+          "gold_verdict": "overclaimed",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "gold_count": 4,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C04",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C05",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 3,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C06",
+          "gold_verdict": "insufficient",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 1,
+          "fp": 2,
+          "fn": 3,
+          "gold_count": 4,
+          "predicted_count": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "f1": 0.2857142857142857,
+          "exact_match": false
+        }
+      ]
+    },
+    "157": {
+      "coverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "missing_ids": [],
+      "verdict": {
+        "accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "accuracy_on_returned": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "confusion_matrix": {
+          "rows_gold": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "columns_predicted": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient",
+            "missing"
+          ],
+          "counts": {
+            "warranted": {
+              "warranted": 5,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            }
+          }
+        },
+        "per_class": {
+          "warranted": {
+            "support": 5,
+            "predicted": 6,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 5,
+              "denominator": 6,
+              "value": 0.8333333333333334
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "f1": 0.9090909090909091
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          },
+          "insufficient": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          }
+        },
+        "macro_f1": {
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "value": 0.22727272727272727
+        }
+      },
+      "evidence": {
+        "evaluated_records": 6,
+        "excluded_missing": 0,
+        "micro": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 10,
+          "precision": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571
+          },
+          "recall": {
+            "numerator": 6,
+            "denominator": 16,
+            "value": 0.375
+          },
+          "f1": {
+            "numerator": 12,
+            "denominator": 23,
+            "value": 0.5217391304347826
+          }
+        },
+        "macro": {
+          "precision": {
+            "sum": 5.5,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.9166666666666666
+          },
+          "recall": {
+            "sum": 2.533333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.4222222222222222
+          },
+          "f1": {
+            "sum": 3.333333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.5555555555555555
+          }
+        },
+        "exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "empty_gold": 0,
+        "empty_prediction": 0
+      },
+      "per_instance": [
+        {
+          "instance_id": "157_C01",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "gold_count": 2,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "exact_match": false
+        },
+        {
+          "instance_id": "157_C02",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "exact_match": false
+        },
+        {
+          "instance_id": "157_C03",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "exact_match": false
+        },
+        {
+          "instance_id": "157_C04",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "gold_count": 5,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "exact_match": false
+        },
+        {
+          "instance_id": "157_C05",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "gold_count": 3,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "exact_match": false
+        },
+        {
+          "instance_id": "157_C06",
+          "gold_verdict": "overclaimed",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "exact_match": false
+        }
+      ]
+    },
+    "2611_34935": {
+      "coverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "missing_ids": [],
+      "verdict": {
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "accuracy_on_returned": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_matrix": {
+          "rows_gold": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "columns_predicted": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient",
+            "missing"
+          ],
+          "counts": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            }
+          }
+        },
+        "per_class": {
+          "warranted": {
+            "support": 5,
+            "predicted": 5,
+            "tp": 4,
+            "fp": 1,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "f1": 0.8
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          },
+          "insufficient": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          }
+        },
+        "macro_f1": {
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "value": 0.2
+        }
+      },
+      "evidence": {
+        "evaluated_records": 6,
+        "excluded_missing": 0,
+        "micro": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 15,
+          "precision": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 22,
+            "value": 0.0
+          }
+        },
+        "macro": {
+          "precision": {
+            "sum": 0.0,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.0
+          },
+          "recall": {
+            "sum": 0.0,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.0
+          },
+          "f1": {
+            "sum": 0.0,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.0
+          }
+        },
+        "exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "empty_gold": 0,
+        "empty_prediction": 0
+      },
+      "per_instance": [
+        {
+          "instance_id": "2611_34935_C01",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 4,
+          "gold_count": 4,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "2611_34935_C02",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "2611_34935_C03",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "overclaimed",
+          "verdict_correct": false,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "2611_34935_C04",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "2611_34935_C05",
+          "gold_verdict": "overclaimed",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "gold_count": 3,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "2611_34935_C06",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        }
+      ]
+    }
+  },
+  "holdout": {
+    "paper_ids": [
+      "154"
+    ],
+    "metrics": {
+      "coverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "missing_ids": [],
+      "verdict": {
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "accuracy_on_returned": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_matrix": {
+          "rows_gold": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "columns_predicted": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient",
+            "missing"
+          ],
+          "counts": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0,
+              "missing": 0
+            }
+          }
+        },
+        "per_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 6,
+            "tp": 4,
+            "fp": 2,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 6,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": 0.8
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "errors": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": 0.0
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "errors": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "macro_f1": {
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "value": 0.2
+        }
+      },
+      "evidence": {
+        "evaluated_records": 6,
+        "excluded_missing": 0,
+        "micro": {
+          "tp": 3,
+          "fp": 7,
+          "fn": 14,
+          "precision": {
+            "numerator": 3,
+            "denominator": 10,
+            "value": 0.3
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 17,
+            "value": 0.17647058823529413
+          },
+          "f1": {
+            "numerator": 6,
+            "denominator": 27,
+            "value": 0.2222222222222222
+          }
+        },
+        "macro": {
+          "precision": {
+            "sum": 1.8333333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.3055555555555555
+          },
+          "recall": {
+            "sum": 0.8333333333333333,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.13888888888888887
+          },
+          "f1": {
+            "sum": 1.0857142857142859,
+            "defined_count": 6,
+            "undefined_count": 0,
+            "value": 0.18095238095238098
+          }
+        },
+        "exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "empty_gold": 0,
+        "empty_prediction": 0
+      },
+      "per_instance": [
+        {
+          "instance_id": "154_C01",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C02",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C03",
+          "gold_verdict": "overclaimed",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "gold_count": 4,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C04",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "gold_count": 2,
+          "predicted_count": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C05",
+          "gold_verdict": "warranted",
+          "predicted_verdict": "warranted",
+          "verdict_correct": true,
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "gold_count": 3,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "exact_match": false
+        },
+        {
+          "instance_id": "154_C06",
+          "gold_verdict": "insufficient",
+          "predicted_verdict": "warranted",
+          "verdict_correct": false,
+          "tp": 1,
+          "fp": 2,
+          "fn": 3,
+          "gold_count": 4,
+          "predicted_count": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "f1": 0.2857142857142857,
+          "exact_match": false
+        }
+      ]
+    }
+  },
+  "human_corrections": {
+    "records": 18,
+    "method": "llm_corrected",
+    "verdict_changed": 5,
+    "evidence_changed": 9,
+    "listed_changes": 33,
+    "human_minutes_total": 108.28130828071662,
+    "human_minutes_mean": 6.01562823781759
+  },
+  "source_sha256": {
+    "gold": "2e3080cd9f282e22b2969c036e942c215cd3f79e761976e8fc3368c969588be3",
+    "predictions": "a53da517eeaec76ecb580fdd058f4c9c2712c6fe6a5df059934b334081cd09ad",
+    "inputs": "d58d1be2b63d70d6048cea996a8266bb677dc7b5afa7d98c0051de837562d3ed",
+    "corrected": "c716d61f22c878a75c61790c38cb2f62f60f4519a0f75683bd2b62166dd04c5f"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "run_id": "20261210T184649Z-b9cd748509",
+  "stage": "final",
+  "method": "agent",
+  "started_utc": "2026-12-10T18:46:49.918045+00:00",
+  "finished_utc": "2026-12-10T18:47:06.519365+00:00",
+  "code_commit": "adf9ae359ba242666bbff69da781f144ab578d8d",
+  "dirty_tree": false,
+  "input": "C:\\Users\\amust\\Documents\\Codex\\2026-10-23\\llm-r-d-4\\outputs\\ijepa_gigachat_robustness\\inputs\\154_C03_FORMAT.jsonl",
+  "input_sha256": "e96166708040291dadd524f6198dab522f1de4bc201e76375fbccbeae45e256d",
+  "output": "C:\\Users\\amust\\Documents\\Codex\\2026-10-23\\llm-r-d-4\\outputs\\ijepa_gigachat_robustness\\agent_154_C03_FORMAT_20261210T184649Z_1afb3e6a\\raw.jsonl",
+  "config_sha256": "1b1ceb46b073325cba0d29f56c66f20a680033f6ea512d74236bcad975a9c1b4",
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "client_class": "GigaChatClient",
+  "model": "GigaChat-2-Max",
+  "model_parameters": {
+    "max_tokens": 4096
+  },
+  "prompts_sha256": {
+    "baseline.txt": "d7df723cb7443e031788eb085f4d5dbc0f97d2669f1f70b8b6c592de8dcc55fd",
+    "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725",
+    "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d"
+  },
+  "papers_sha256": {
+    "data/robustness/papers/154_linewrap.json": "7b98a5456c387772991c20ccc6be0d30ed883a2780a3bd26a7fd322a65ca98cf"
+  },
+  "completed": 1,
+  "failed": 0,
+  "note": "Final run. Provider settings, raw responses and usage must be logged by LLMClient."
+}

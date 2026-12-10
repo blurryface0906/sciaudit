@@ -1,0 +1,395 @@
+{
+  "trace_policy": "Source prompts and block bodies omitted. Hashes, candidate IDs/ranks/scores, model responses, intermediate decisions, usage and errors retained. Full original traces remain in participant archives.",
+  "runs": [
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T180838Z-9b2d2103cc",
+      "path": "logs/final/154/primary_agent/20261210T180838Z-9b2d2103cc",
+      "source_sha256": {
+        "run_manifest.json": "f923c994edf0ed87a77d41c674681032e881aabd5d726cf23914e17509b30f12",
+        "events.jsonl": "4d408ff71f841f8b413309c15210cf24855e86113102ddda8e9205c36e3a5cb4",
+        "errors.jsonl": "cb19f402adfa45a2a4caa7ffbe50d674ae7a1fad274b2b4c0c22ae483e911978"
+      },
+      "completed": 0,
+      "failed": 1
+    },
+    {
+      "paper_id": "154",
+      "category": "retry_agent",
+      "run_id": "20261210T184409Z-fdd7c0e64d",
+      "path": "logs/final/154/retry_agent/20261210T184409Z-fdd7c0e64d",
+      "source_sha256": {
+        "run_manifest.json": "a05ee7387a557ffe76d47203d07020f8bab7d885ac741b6b4f74c36bee6888b7",
+        "events.jsonl": "189a5c6c636cd6a0a4f24fe3724fd928ebeb9ff4d872f1bb0d305ff5e4e082c2",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T183807Z-3f417be130",
+      "path": "logs/final/154/primary_agent/20261210T183807Z-3f417be130",
+      "source_sha256": {
+        "run_manifest.json": "ca3717d788805b6ce0bef2c3d06f10645ab43dfc22eff578b1998e9c6a19012f",
+        "events.jsonl": "45b1bc3469d72b13c72edf9fb649b509086c7dd86378100f18fb1b3d8fafe2d0",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T183843Z-3b5aaedf1f",
+      "path": "logs/final/154/primary_agent/20261210T183843Z-3b5aaedf1f",
+      "source_sha256": {
+        "run_manifest.json": "008d68fff72edda9a8b099906a654fbd67fb7e805793117d05749a2731b89c32",
+        "events.jsonl": "71b975be58cb14a4bb1f546439572153a9f75d7ef8dca723a4605ac5984d9016",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T183905Z-2f2ad00fd9",
+      "path": "logs/final/154/primary_agent/20261210T183905Z-2f2ad00fd9",
+      "source_sha256": {
+        "run_manifest.json": "36139571176646d826f4a8f3acd660f3d09f72f1d4978b4c2d31ffdf11e97b1d",
+        "events.jsonl": "e4520c16a1301f9779a91abbbabe63f42765aad7d4d85d068e19f6cbdb62ba1f",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T183923Z-ccb7b2869d",
+      "path": "logs/final/154/primary_agent/20261210T183923Z-ccb7b2869d",
+      "source_sha256": {
+        "run_manifest.json": "ac0876a055b6496d5d83d2b7ea0365085c3539c56619a7a66ead85e49e471099",
+        "events.jsonl": "552a5b663e24807a73de2f6f1f339ddec81531506f77a47973c18069da373d56",
+        "errors.jsonl": "d4ad51a3e2dac1864fb1a9543bc913f22a32ec3db28ad5dd1fe0ff5219a61be2"
+      },
+      "completed": 0,
+      "failed": 1
+    },
+    {
+      "paper_id": "154",
+      "category": "retry_agent",
+      "run_id": "20261210T184430Z-1f7817e5ec",
+      "path": "logs/final/154/retry_agent/20261210T184430Z-1f7817e5ec",
+      "source_sha256": {
+        "run_manifest.json": "65d339dc959cc0728463822f292100954316a190acbfbad2343662e931a81104",
+        "events.jsonl": "a94093db832717b712814033034027fdcec19580c6f1924c0e0c423193974c37",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_agent",
+      "run_id": "20261210T184249Z-76192f08e8",
+      "path": "logs/final/154/primary_agent/20261210T184249Z-76192f08e8",
+      "source_sha256": {
+        "run_manifest.json": "e249c3e83914378ef44288baa86a178f483634f3287a9da5d5b50efd529c6de1",
+        "events.jsonl": "3e0e366a377384c341f1983913bf96dc5b6679ccb707461a9b8f0c9faf45bc5a",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "setup_baseline",
+      "run_id": "20261210T180319Z-d47d44d574",
+      "path": "logs/final/154/setup_baseline/20261210T180319Z-d47d44d574",
+      "source_sha256": {
+        "run_manifest.json": "c16fc56fbb5168d9272d0ca21418874bc5abe1487c3c9a04d119724c8e1930e1",
+        "events.jsonl": "041a8573155b74bf26b9063edfde2068dc18d702a3b2c60a0ae75a8b04febb41",
+        "errors.jsonl": "3a736f391afa500dc6a870e64701ba636adf1f273534c7f49314284ff3f02d55"
+      },
+      "completed": 0,
+      "failed": 1
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180423Z-5afc64745a",
+      "path": "logs/final/154/primary_baseline/20261210T180423Z-5afc64745a",
+      "source_sha256": {
+        "run_manifest.json": "d0e699740f2fad4207b37b854b496ccd08dafefb71a6e3acd1c96416d5f728a1",
+        "events.jsonl": "3842c67d471270a393c26a1ac2fe7384cb1c6b92eaca0b8e69249c07f25ee323",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180535Z-3a55aaaf8b",
+      "path": "logs/final/154/primary_baseline/20261210T180535Z-3a55aaaf8b",
+      "source_sha256": {
+        "run_manifest.json": "65d3f734f43be24df2d6e191fe8d5439eecc551a24ce84ee66426c140d56cefe",
+        "events.jsonl": "2fadb2df72d5a7dd5143faaf3d360a00da9d6128bcfea20868af5161747d261f",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180611Z-1106111856",
+      "path": "logs/final/154/primary_baseline/20261210T180611Z-1106111856",
+      "source_sha256": {
+        "run_manifest.json": "b01b5c626631f2124b4f019c51a31c5ec1e61df07871bacb6898bcee4ea05100",
+        "events.jsonl": "d5c5bf8bc8705246696d7f418d6939883652d58b697208822b8fabcf7ea08be3",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180629Z-7fb8448cd3",
+      "path": "logs/final/154/primary_baseline/20261210T180629Z-7fb8448cd3",
+      "source_sha256": {
+        "run_manifest.json": "23febb456a820eaecc057a565851a82470451479f393c107db41867f2acdf257",
+        "events.jsonl": "3b3c8c7ae00e4e9c693c47c355171f6025ecac85dae4d628116fb2be41cb9fc6",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180645Z-f02624a8cb",
+      "path": "logs/final/154/primary_baseline/20261210T180645Z-f02624a8cb",
+      "source_sha256": {
+        "run_manifest.json": "a788301f755882bfde9536c5378c46b34b867f661f73fbabe9b9be73b73368db",
+        "events.jsonl": "ca6830d996afbcefdbdd1e197aa15634a9bb57286f4f9c5833649d406d85ec37",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "primary_baseline",
+      "run_id": "20261210T180709Z-be0cca0441",
+      "path": "logs/final/154/primary_baseline/20261210T180709Z-be0cca0441",
+      "source_sha256": {
+        "run_manifest.json": "e72dc62722d23ddeeeb93959518bff8e29186eea3664d2b68ce79cad1fd6c182",
+        "events.jsonl": "086238de7414e91cb9522921ea50648ee84c2c25e361dd51270ec84c954554cb",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184553Z-4f58891d8b",
+      "path": "logs/final/154/robustness/20261210T184553Z-4f58891d8b",
+      "source_sha256": {
+        "run_manifest.json": "b2cb0d190e251308af7ebc03e31862567ddbcac0ed3b99ee631e6cc77b7667ea",
+        "events.jsonl": "628f2465a51fb3aecd03dfc703d953464893c534ce51266bfb975bd33a4ee6f8",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184610Z-d3dd79d19c",
+      "path": "logs/final/154/robustness/20261210T184610Z-d3dd79d19c",
+      "source_sha256": {
+        "run_manifest.json": "6241b994f1a481ca6e991dfeaa80332daba71c6ff54f0183f4d10c593cec5cfe",
+        "events.jsonl": "932345a04cdfa85e6c8f9ed4ddda219a79f544c3712486d2ce67fc41e1c40d2c",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184649Z-b9cd748509",
+      "path": "logs/final/154/robustness/20261210T184649Z-b9cd748509",
+      "source_sha256": {
+        "run_manifest.json": "5bdb53909114d7b6b158acfa9d63ef1abf6d0da84aaa288bccabe4cd873931a6",
+        "events.jsonl": "53fbbeb7fe5dcd84a65a28016b4735c6f91635850f89133c3448b6ca8ffdf1f7",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184706Z-32cc588686",
+      "path": "logs/final/154/robustness/20261210T184706Z-32cc588686",
+      "source_sha256": {
+        "run_manifest.json": "511f72581594e4a6c4eba95808d831f64f6ae9eda3718a10ec0002714f054c7d",
+        "events.jsonl": "67c39889dc3c261f2aa8dc72a6131ffea2247d1f01025620d3f6fa0383b2fbd5",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184752Z-a892317c39",
+      "path": "logs/final/154/robustness/20261210T184752Z-a892317c39",
+      "source_sha256": {
+        "run_manifest.json": "46909afe82760e4a8c1793822d2de7eafb52ddc162f4aeaeebd7aedfdd0b0111",
+        "events.jsonl": "16baa3b35145680dbbf0bc45044e585446ae65807cc296f42787f7220779b970",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "154",
+      "category": "robustness",
+      "run_id": "20261210T184803Z-ded808ee9a",
+      "path": "logs/final/154/robustness/20261210T184803Z-ded808ee9a",
+      "source_sha256": {
+        "run_manifest.json": "154284ac468d148593a7516a34ce31bc304ead94d59dc76b6a03cc576c77fa51",
+        "events.jsonl": "fb0ea5deaec7216efe4636ccc3c60acd4c67d95e72ab0f616a6fc28b8db652d6",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 1,
+      "failed": 0
+    },
+    {
+      "paper_id": "157",
+      "category": "primary_agent",
+      "run_id": "20261210T174423Z-e6f8f4bff9",
+      "path": "logs/final/157/primary_agent/20261210T174423Z-e6f8f4bff9",
+      "source_sha256": {
+        "run_manifest.json": "c8ac5838ce9b0c9c6d5861eb776e26910ab17992ebb17164a2ebc286742d9f86",
+        "events.jsonl": "b02dcc07e906860aa293f4c75c42405f7408c1cf693576eb363979425eba29d6",
+        "errors.jsonl": "b2f627d946ac2ae476f671c2fc8b5bb7a9e5f28547ef11708b4eb1dadff6f77d"
+      },
+      "completed": 5,
+      "failed": 1
+    },
+    {
+      "paper_id": "157",
+      "category": "primary_baseline",
+      "run_id": "20261210T174257Z-bea50da868",
+      "path": "logs/final/157/primary_baseline/20261210T174257Z-bea50da868",
+      "source_sha256": {
+        "run_manifest.json": "092e734287e415a6603c75fa2c067ab5b324a2d43ce374e1005252a872f1f680",
+        "events.jsonl": "e07af6bd833c056002c55fa12527fbbb8f806a845491cfec60d1dc3a9721e019",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 6,
+      "failed": 0
+    },
+    {
+      "paper_id": "157",
+      "category": "setup_baseline",
+      "run_id": "20261210T174029Z-dd8bb9ae8b",
+      "path": "logs/final/157/setup_baseline/20261210T174029Z-dd8bb9ae8b",
+      "source_sha256": {
+        "run_manifest.json": "808a923aa4c0337872db7dc891659c5b5733d953a3c6c87802826094f92ffa80",
+        "events.jsonl": "aed96a2a8ad1f73035f15a55ff2659e7d4f51e41efd8a59b0a7e381a7b851570",
+        "errors.jsonl": "48b81f58263000242132845f901ca06eff1b8c410b64377f4796840cd8d9cf43"
+      },
+      "completed": 0,
+      "failed": 6
+    },
+    {
+      "paper_id": "157",
+      "category": "retry_agent",
+      "run_id": "20261210T174632Z-4cf620d8cb",
+      "path": "logs/final/157/retry_agent/20261210T174632Z-4cf620d8cb",
+      "source_sha256": {
+        "run_manifest.json": "50def3d1bf16ba88ed1be1c294f0df45f88a744d1cc3617594179567d9dc0a59",
+        "events.jsonl": "b8fa2907c97cab6344e745a8a45d4e6354e27e83dad46dc2db2f50c1be125739",
+        "errors.jsonl": "b2f627d946ac2ae476f671c2fc8b5bb7a9e5f28547ef11708b4eb1dadff6f77d"
+      },
+      "completed": 0,
+      "failed": 1
+    },
+    {
+      "paper_id": "157",
+      "category": "robustness",
+      "run_id": "20261210T180852Z-4dff5255ee",
+      "path": "logs/final/157/robustness/20261210T180852Z-4dff5255ee",
+      "source_sha256": {
+        "run_manifest.json": "76a10e42095c7372104445a8a4b6a67d554d8da1f9c0ebd0e63ea0607c785f9c",
+        "events.jsonl": "c4354ac60e1e27b9b1ff95216d71176279e578ed720c42fdc41300666319bd67",
+        "errors.jsonl": "4107234e718bc3be9eec469b2e2dc29f84645344d47c1e095c224c197386ddec"
+      },
+      "completed": 5,
+      "failed": 1
+    },
+    {
+      "paper_id": "2611_34935",
+      "category": "primary_agent",
+      "run_id": "20261210T171107Z-46afb2b196",
+      "path": "logs/final/2611_34935/primary_agent/20261210T171107Z-46afb2b196",
+      "source_sha256": {
+        "run_manifest.json": "4ff0272f14093ba8a5d333bfe3fa0ae636bcf926407dc88a8287d60e217c8be6",
+        "events.jsonl": "d23aaccbb26bfa8b4ad8b9ada645443fe464887001d95bb12a2f5ddfaed5fc46",
+        "errors.jsonl": "0809b6e1be8f47bf685b53be620542bc0e7e2d5c59cf06b8bcbe76629b537d8c"
+      },
+      "completed": 2,
+      "failed": 4
+    },
+    {
+      "paper_id": "2611_34935",
+      "category": "primary_baseline",
+      "run_id": "20261210T170931Z-a5ca989092",
+      "path": "logs/final/2611_34935/primary_baseline/20261210T170931Z-a5ca989092",
+      "source_sha256": {
+        "run_manifest.json": "5e659a909c72a35432200f9c50974eaf38180938b60a30f64f282ec292e3a933",
+        "events.jsonl": "ed13773c4af5ed52cc32a3e5a7ecfe1b0926a0778c1aa907f02f6bbdad18849d",
+        "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": 6,
+      "failed": 0
+    },
+    {
+      "paper_id": "2611_34935",
+      "category": "retry_agent",
+      "run_id": "20261210T172548Z-f84f1b4ade",
+      "path": "logs/final/2611_34935/retry_agent/20261210T172548Z-f84f1b4ade",
+      "source_sha256": {
+        "run_manifest.json": "a5c930e5ab94cb46acb94135d3ed729feba6eb3b12ca71909a000bf4bb03e6d3",
+        "events.jsonl": "4ece289afe28bac22ebc38a2ffc9c49c970720e2d26e5b7df30ce3f5aec58c14",
+        "errors.jsonl": "21e24225dc58ede5ced3fcb6e52c246adf4c2de90b3ed7228ab28adad7884098"
+      },
+      "completed": 3,
+      "failed": 1
+    },
+    {
+      "paper_id": "2611_34935",
+      "category": "robustness",
+      "run_id": "20261210T181428Z-72d8c01397",
+      "path": "logs/final/2611_34935/robustness/20261210T181428Z-72d8c01397",
+      "source_sha256": {
+        "run_manifest.json": "482571ee2a960249964c0f3fee5f5e28842ae74d8eef9b93ca93ed5ff560484f",
+        "events.jsonl": "e7ad002b92526b8fa1a76facaf9b9a0b3a962912b599dd8a11e7f0012e5c3c0f",
+        "errors.jsonl": "56ae065dfa74a5a7db38593bd663ff532fcb21a4f24214ef5285cfa2764b9ca8"
+      },
+      "completed": 2,
+      "failed": 2
+    }
+  ]
+}

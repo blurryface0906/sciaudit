@@ -1,0 +1,781 @@
+{
+  "complete": false,
+  "diagnostics": {
+    "original": {
+      "missing_count": 2,
+      "missing_ids": [
+        "154_C01",
+        "2611_34935_C02"
+      ],
+      "invalid_count": 0,
+      "invalid": {},
+      "unmatched_count": 0,
+      "unmatched_ids": [],
+      "out_of_scope_ids": [
+        "154_C02",
+        "154_C04",
+        "157_C01",
+        "157_C04",
+        "2611_34935_C03"
+      ]
+    },
+    "variant": {
+      "missing_count": 3,
+      "missing_ids": [
+        "157_C05_PARA",
+        "2611_34935_C02_FORMAT",
+        "2611_34935_C02_PARA"
+      ],
+      "invalid_count": 0,
+      "invalid": {},
+      "unmatched_count": 0,
+      "unmatched_ids": [],
+      "out_of_scope_ids": []
+    }
+  },
+  "source_sha256": {
+    "inputs": "d58d1be2b63d70d6048cea996a8266bb677dc7b5afa7d98c0051de837562d3ed",
+    "robustness_inputs": "b379e7b15e4ad331b34484ff9c74ea374ee99eb081fcf105e5f579d3c536f805",
+    "manifest": "81e082a1713c81f257ca01c1e2af2a29897077cbff22d761168a77b32f5170cb",
+    "original_predictions": "a7d3062b24ff9ae0814b1ed2f2cd68f14589713d5b84f6b6d9854034e63f873a",
+    "robustness_predictions": "5352cfed7816ff17fcce745e176bc69caafdf37ed3dd77ba9b1144958a2b9ae1",
+    "gold": "2e3080cd9f282e22b2969c036e942c215cd3f79e761976e8fc3368c969588be3"
+  },
+  "overall": {
+    "original": {
+      "coverage": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75
+      },
+      "accuracy": {
+        "numerator": 3,
+        "denominator": 6,
+        "value": 0.5
+      },
+      "missing_count": 2,
+      "invalid_count": 0
+    },
+    "variant": {
+      "coverage": {
+        "numerator": 13,
+        "denominator": 16,
+        "value": 0.8125
+      },
+      "accuracy": {
+        "numerator": 4,
+        "denominator": 13,
+        "value": 0.3076923076923077
+      },
+      "missing_count": 3,
+      "invalid_count": 0
+    },
+    "available_accuracy_change_pp": -19.23076923076923,
+    "paired": {
+      "coverage": {
+        "numerator": 11,
+        "denominator": 16,
+        "value": 0.6875
+      },
+      "verdict_consistency": {
+        "numerator": 8,
+        "denominator": 11,
+        "value": 0.7272727272727273
+      },
+      "evidence_exact_set_consistency": {
+        "numerator": 8,
+        "denominator": 11,
+        "value": 0.7272727272727273
+      },
+      "evidence_jaccard": {
+        "sum": 9.5,
+        "defined_count": 11,
+        "undefined_count": 0,
+        "value": 0.8636363636363636
+      },
+      "original_accuracy": {
+        "numerator": 5,
+        "denominator": 11,
+        "value": 0.45454545454545453
+      },
+      "variant_accuracy": {
+        "numerator": 2,
+        "denominator": 11,
+        "value": 0.18181818181818182
+      },
+      "accuracy_change_pp": -27.272727272727273,
+      "transitions": {
+        "correct_to_incorrect": 3,
+        "incorrect_to_correct": 0,
+        "correct_to_correct": 2,
+        "incorrect_to_incorrect": 6
+      }
+    }
+  },
+  "by_transformation": {
+    "claim_paraphrase": {
+      "original": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "missing_count": 2,
+        "invalid_count": 0
+      },
+      "variant": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "accuracy": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "missing_count": 2,
+        "invalid_count": 0
+      },
+      "available_accuracy_change_pp": -33.333333333333336,
+      "paired": {
+        "coverage": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "verdict_consistency": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "evidence_exact_set_consistency": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        },
+        "evidence_jaccard": {
+          "sum": 4.5,
+          "defined_count": 5,
+          "undefined_count": 0,
+          "value": 0.9
+        },
+        "original_accuracy": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "variant_accuracy": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "accuracy_change_pp": -40.0,
+        "transitions": {
+          "correct_to_incorrect": 2,
+          "incorrect_to_correct": 0,
+          "correct_to_correct": 0,
+          "incorrect_to_incorrect": 3
+        }
+      }
+    },
+    "article_format": {
+      "original": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "missing_count": 2,
+        "invalid_count": 0
+      },
+      "variant": {
+        "coverage": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "accuracy": {
+          "numerator": 3,
+          "denominator": 7,
+          "value": 0.42857142857142855
+        },
+        "missing_count": 1,
+        "invalid_count": 0
+      },
+      "available_accuracy_change_pp": -7.142857142857145,
+      "paired": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "verdict_consistency": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "evidence_exact_set_consistency": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "evidence_jaccard": {
+          "sum": 5.0,
+          "defined_count": 6,
+          "undefined_count": 0,
+          "value": 0.8333333333333334
+        },
+        "original_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "variant_accuracy": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "accuracy_change_pp": -16.666666666666668,
+        "transitions": {
+          "correct_to_incorrect": 1,
+          "incorrect_to_correct": 0,
+          "correct_to_correct": 2,
+          "incorrect_to_incorrect": 3
+        }
+      }
+    }
+  },
+  "per_instance": [
+    {
+      "source_instance_id": "154_C01",
+      "variant_instance_id": "154_C01_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "b207",
+        "b209"
+      ],
+      "original": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b209"
+        ],
+        "correct": true
+      },
+      "same_verdict": null,
+      "same_evidence": null,
+      "evidence_jaccard": null,
+      "transition": null
+    },
+    {
+      "source_instance_id": "154_C01",
+      "variant_instance_id": "154_C01_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "b207",
+        "b209"
+      ],
+      "original": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b208",
+          "b209"
+        ],
+        "correct": true
+      },
+      "same_verdict": null,
+      "same_evidence": null,
+      "evidence_jaccard": null,
+      "transition": null
+    },
+    {
+      "source_instance_id": "154_C03",
+      "variant_instance_id": "154_C03_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "b037",
+        "b187",
+        "b190",
+        "b191"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b189",
+          "b190"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b190"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": false,
+      "evidence_jaccard": 0.5,
+      "transition": "incorrect_to_incorrect"
+    },
+    {
+      "source_instance_id": "154_C03",
+      "variant_instance_id": "154_C03_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "b037",
+        "b187",
+        "b190",
+        "b191"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b189",
+          "b190"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b190"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": false,
+      "evidence_jaccard": 0.5,
+      "transition": "incorrect_to_incorrect"
+    },
+    {
+      "source_instance_id": "154_C06",
+      "variant_instance_id": "154_C06_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "insufficient",
+      "gold_evidence_ids": [
+        "b043",
+        "b078",
+        "b170",
+        "b195"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b031",
+          "b043"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b031",
+          "b043"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "incorrect_to_incorrect"
+    },
+    {
+      "source_instance_id": "154_C06",
+      "variant_instance_id": "154_C06_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "renal",
+      "gold_verdict": "insufficient",
+      "gold_evidence_ids": [
+        "b043",
+        "b078",
+        "b170",
+        "b195"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b031",
+          "b043"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "b031",
+          "b043"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "incorrect_to_incorrect"
+    },
+    {
+      "source_instance_id": "157_C02",
+      "variant_instance_id": "157_C02_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0003-b006",
+        "p0003-b007"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0003-b006",
+          "p0003-b007"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "overclaimed",
+        "evidence_ids": [
+          "p0003-b006",
+          "p0003-b007"
+        ],
+        "correct": false
+      },
+      "same_verdict": false,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "correct_to_incorrect"
+    },
+    {
+      "source_instance_id": "157_C02",
+      "variant_instance_id": "157_C02_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0003-b006",
+        "p0003-b007"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0003-b006",
+          "p0003-b007"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0003-b006"
+        ],
+        "correct": true
+      },
+      "same_verdict": true,
+      "same_evidence": false,
+      "evidence_jaccard": 0.5,
+      "transition": "correct_to_correct"
+    },
+    {
+      "source_instance_id": "157_C05",
+      "variant_instance_id": "157_C05_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0005-b073",
+        "p0006-b003",
+        "p0006-b007"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0006-b003"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "same_verdict": null,
+      "same_evidence": null,
+      "evidence_jaccard": null,
+      "transition": null
+    },
+    {
+      "source_instance_id": "157_C05",
+      "variant_instance_id": "157_C05_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0005-b073",
+        "p0006-b003",
+        "p0006-b007"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0006-b003"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0006-b003"
+        ],
+        "correct": true
+      },
+      "same_verdict": true,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "correct_to_correct"
+    },
+    {
+      "source_instance_id": "157_C06",
+      "variant_instance_id": "157_C06_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "p0007-b001",
+        "p0008-b010"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "overclaimed",
+        "evidence_ids": [
+          "p0008-b010"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0008-b010"
+        ],
+        "correct": false
+      },
+      "same_verdict": false,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "correct_to_incorrect"
+    },
+    {
+      "source_instance_id": "157_C06",
+      "variant_instance_id": "157_C06_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "p0007-b001",
+        "p0008-b010"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "overclaimed",
+        "evidence_ids": [
+          "p0008-b010"
+        ],
+        "correct": true
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0008-b010"
+        ],
+        "correct": false
+      },
+      "same_verdict": false,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "correct_to_incorrect"
+    },
+    {
+      "source_instance_id": "2611_34935_C02",
+      "variant_instance_id": "2611_34935_C02_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0004-b003",
+        "p0005-b001"
+      ],
+      "original": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "variant": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "same_verdict": null,
+      "same_evidence": null,
+      "evidence_jaccard": null,
+      "transition": null
+    },
+    {
+      "source_instance_id": "2611_34935_C02",
+      "variant_instance_id": "2611_34935_C02_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "warranted",
+      "gold_evidence_ids": [
+        "p0004-b003",
+        "p0005-b001"
+      ],
+      "original": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "variant": {
+        "status": "missing",
+        "verdict": null,
+        "evidence_ids": null,
+        "correct": null
+      },
+      "same_verdict": null,
+      "same_evidence": null,
+      "evidence_jaccard": null,
+      "transition": null
+    },
+    {
+      "source_instance_id": "2611_34935_C05",
+      "variant_instance_id": "2611_34935_C05_PARA",
+      "transformation": "claim_paraphrase",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "p0017-b003",
+        "p0017-b019",
+        "p0018-b004"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0018-b004"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0018-b004"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "incorrect_to_incorrect"
+    },
+    {
+      "source_instance_id": "2611_34935_C05",
+      "variant_instance_id": "2611_34935_C05_FORMAT",
+      "transformation": "article_format",
+      "semantic_equivalence_checked": true,
+      "checked_by": "andrey",
+      "gold_verdict": "overclaimed",
+      "gold_evidence_ids": [
+        "p0017-b003",
+        "p0017-b019",
+        "p0018-b004"
+      ],
+      "original": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0018-b004"
+        ],
+        "correct": false
+      },
+      "variant": {
+        "status": "valid",
+        "verdict": "warranted",
+        "evidence_ids": [
+          "p0018-b004"
+        ],
+        "correct": false
+      },
+      "same_verdict": true,
+      "same_evidence": true,
+      "evidence_jaccard": 1.0,
+      "transition": "incorrect_to_incorrect"
+    }
+  ]
+}

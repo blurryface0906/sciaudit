@@ -35,3 +35,10 @@ __pycache__/
 
 # Local agent journals
 /docs/agent_sessions/
+/docs/GEMINI_RUNS.md
+/reports/presentation_plan.md
+/reports/metrics_recomputed/
+
+# Reviewed final experiment traces, with source text omitted
+!logs/final/
+!logs/final/**

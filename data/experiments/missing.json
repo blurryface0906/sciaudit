@@ -1,0 +1,56 @@
+{
+  "baseline_primary": [],
+  "agent_primary": [
+    "154_C01",
+    "154_C05",
+    "157_C03",
+    "2611_34935_C01",
+    "2611_34935_C02",
+    "2611_34935_C04",
+    "2611_34935_C06"
+  ],
+  "agent_retry": [
+    "157_C03",
+    "2611_34935_C02"
+  ],
+  "agent_after_retry": [
+    "157_C03",
+    "2611_34935_C02"
+  ],
+  "robustness_variants": [
+    "157_C05_PARA",
+    "2611_34935_C02_FORMAT",
+    "2611_34935_C02_PARA"
+  ],
+  "robustness_originals_primary": [
+    "154_C01",
+    "2611_34935_C02"
+  ],
+  "robustness_pairs_primary": {
+    "154_C01_PARA": {
+      "source_instance_id": "154_C01",
+      "missing_original": true,
+      "missing_variant": false
+    },
+    "154_C01_FORMAT": {
+      "source_instance_id": "154_C01",
+      "missing_original": true,
+      "missing_variant": false
+    },
+    "157_C05_PARA": {
+      "source_instance_id": "157_C05",
+      "missing_original": false,
+      "missing_variant": true
+    },
+    "2611_34935_C02_PARA": {
+      "source_instance_id": "2611_34935_C02",
+      "missing_original": true,
+      "missing_variant": true
+    },
+    "2611_34935_C02_FORMAT": {
+      "source_instance_id": "2611_34935_C02",
+      "missing_original": true,
+      "missing_variant": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "by_category": {
+    "primary_agent": {
+      "model_attempts": 35,
+      "client_events": 35,
+      "reported_tokens": 77113,
+      "llm_seconds": 340.6705632073581,
+      "completed": 11,
+      "failed": 7
+    },
+    "retry_agent": {
+      "model_attempts": 14,
+      "client_events": 14,
+      "reported_tokens": 34843,
+      "llm_seconds": 91.72327007190461,
+      "completed": 5,
+      "failed": 2
+    },
+    "setup_baseline": {
+      "model_attempts": 0,
+      "client_events": 7,
+      "reported_tokens": 0,
+      "llm_seconds": 4.62812146901183,
+      "completed": 0,
+      "failed": 7
+    },
+    "primary_baseline": {
+      "model_attempts": 18,
+      "client_events": 18,
+      "reported_tokens": 710311,
+      "llm_seconds": 231.58816993993128,
+      "completed": 18,
+      "failed": 0
+    },
+    "robustness": {
+      "model_attempts": 32,
+      "client_events": 32,
+      "reported_tokens": 73365,
+      "llm_seconds": 202.24605334792295,
+      "completed": 13,
+      "failed": 3
+    }
+  },
+  "note": "Reported tokens only. Failed calls may have unreported usage. Duration is summed LLM event time, not human review time or wall-clock project duration."
+}

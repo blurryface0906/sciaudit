@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "andrey": {
+      "count": 6,
+      "minutes": 42.5,
+      "verdict_changes": 2,
+      "evidence_changes": 0
+    },
+    "gosha": {
+      "count": 6,
+      "minutes": 48.5,
+      "verdict_changes": 1,
+      "evidence_changes": 4
+    },
+    "renal": {
+      "count": 6,
+      "minutes": 17.28130828071662,
+      "verdict_changes": 2,
+      "evidence_changes": 5
+    }
+  },
+  "agent_primary": {
+    "andrey": {
+      "count": 4,
+      "minutes": 39.75,
+      "verdict_changes": 2,
+      "evidence_changes": 0
+    },
+    "gosha": {
+      "count": 5,
+      "minutes": 42.5,
+      "verdict_changes": 0,
+      "evidence_changes": 4
+    },
+    "renal": {
+      "count": 2,
+      "minutes": 2.2022329343667177,
+      "verdict_changes": 2,
+      "evidence_changes": 1
+    }
+  },
+  "agent_available": {
+    "andrey": {
+      "count": 6,
+      "minutes": 52.5,
+      "verdict_changes": 2,
+      "evidence_changes": 0
+    },
+    "gosha": {
+      "count": 5,
+      "minutes": 42.5,
+      "verdict_changes": 0,
+      "evidence_changes": 4
+    },
+    "renal": {
+      "count": 5,
+      "minutes": 3.271348921450044,
+      "verdict_changes": 2,
+      "evidence_changes": 2
+    }
+  },
+  "agent_retry": {
+    "andrey": {
+      "count": 2,
+      "minutes": 12.75,
+      "verdict_changes": 0,
+      "evidence_changes": 0
+    },
+    "renal": {
+      "count": 3,
+      "minutes": 1.0691159870833264,
+      "verdict_changes": 0,
+      "evidence_changes": 1
+    }
+  }
+}

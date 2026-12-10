@@ -1,0 +1,31 @@
+{
+  "run_id": "20261210T170931Z-a5ca989092",
+  "stage": "final",
+  "method": "baseline",
+  "started_utc": "2026-12-10T17:09:31.200624+00:00",
+  "finished_utc": "2026-12-10T17:10:16.697121+00:00",
+  "code_commit": "adf9ae359ba242666bbff69da781f144ab578d8d",
+  "dirty_tree": false,
+  "input": "/home/renal/NeuroVenv/LLM-Ivanov/sciaudit/outputs/sciaudit-v2-renal-rnuqXBvt/inputs.jsonl",
+  "input_sha256": "10c01272ab830641fe2b3604ffb5927c8462c16740c99ba8c0208957f92448cc",
+  "output": "/home/renal/NeuroVenv/LLM-Ivanov/sciaudit/outputs/sciaudit-v2-renal-rnuqXBvt/llm_raw_retry1.jsonl",
+  "config_sha256": "1b1ceb46b073325cba0d29f56c66f20a680033f6ea512d74236bcad975a9c1b4",
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "client_class": "GigaChatClient",
+  "model": "GigaChat-2-Max",
+  "model_parameters": {
+    "max_tokens": 4096
+  },
+  "prompts_sha256": {
+    "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d",
+    "baseline.txt": "d7df723cb7443e031788eb085f4d5dbc0f97d2669f1f70b8b6c592de8dcc55fd",
+    "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725"
+  },
+  "papers_sha256": {
+    "data/papers/2611_34935.json": "fe6249c7b1a93b15a57e93622bcc7a935c185dd27cd74dc9cd665e009bddaa7f"
+  },
+  "completed": 6,
+  "failed": 0,
+  "note": "Final run. Provider settings, raw responses and usage must be logged by LLMClient."
+}

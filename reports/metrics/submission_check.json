@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "agent_corrected: missing=['154_C01', '154_C05', '157_C03', '2611_34935_C01', '2611_34935_C02', '2611_34935_C04', '2611_34935_C06'], extra=[]",
+    "agent_raw: missing=['154_C01', '154_C05', '157_C03', '2611_34935_C01', '2611_34935_C02', '2611_34935_C04', '2611_34935_C06'], extra=[]"
+  ],
+  "note": "The strict completeness check reports documented missing primary agent outputs. It is not bypassed."
+}

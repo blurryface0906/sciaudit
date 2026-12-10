@@ -1,0 +1,15 @@
+{
+  "eval_commit": "adf9ae359ba242666bbff69da781f144ab578d8d",
+  "returned_model": "GigaChat-2-Max:2.0.30.01",
+  "robustness_dataset_commit": "a2816219350116513dc057b26de1c05a200d7cbe",
+  "source_archives_sha256": {
+    "154": "e322f5d3c607911ba7bccbb5586219217a117546a5cab58240fd826cc1589295",
+    "157": "c465ec51a2d4bf24b86c07ae70da435f2e69f1504c832d3fc73fa65938125e3f",
+    "2611_34935": "fb42dfff458e7666f02cda0e2dea80412e909452196d3639ea65a4f58bc19912"
+  },
+  "corrections": "Andrey: measured review times supplied by author, C03/C06 corrected as confirmed. Gosha: reviewer_id=andrey, review_status=agreed confirmed by Andrey. Renal: own corrections retained.",
+  "primary": "data/submission",
+  "retry": "data/experiments/retry",
+  "available": "data/experiments/available",
+  "policy": "Primary is the main comparison. Available adds one separately recorded retry per missing claim. No synthetic predictions or verification drafts fill missing outputs."
+}

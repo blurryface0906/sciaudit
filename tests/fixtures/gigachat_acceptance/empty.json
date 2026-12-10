@@ -1,0 +1,8 @@
+{
+  "paper_id": "SYNTH_GIGA_EMPTY",
+  "title": "Fictional GigaChat acceptance scenario EMPTY",
+  "blocks": [
+    {"bid": "background:A", "kind": "text", "text": "Quartz specimens exhibited birefringence."},
+    {"bid": "p0004-b003", "kind": "caption", "text": "Microscopy revealed crystalline inclusions."}
+  ]
+}

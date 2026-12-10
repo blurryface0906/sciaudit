@@ -11,6 +11,7 @@ from src.contracts import (
     ClaimInput, InputError, LLMClient, ModelError, ModelOutputError, Paper,
     PipelineError, Prediction, RetrievalResult, SelfCheckResult, Trace, ValidationError,
 )
+from src.prediction import complete_contextual_json
 from src.validation import check_schema, get_schema, validate_evidence, validate_prediction
 
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "config/prompts/self_check.txt"
@@ -67,10 +68,12 @@ def self_check(
                    "draft": deepcopy(draft), "allow_retrieval": allow_retrieval}
         schema = result_schema(allow_retrieval=allow_retrieval)
         # Keep our own schema for validation even if an adapter mutates its arguments.
-        result = client.complete_json(
+        result = complete_contextual_json(
+            client,
             [{"role": "system", "content": prompt},
              {"role": "user", "content": json.dumps(payload, ensure_ascii=False, allow_nan=False)}],
-            schema=deepcopy(schema), call_id=call_id, trace=trace,
+            schema=deepcopy(schema), instance_id=item["instance_id"], bids=sorted(allowed),
+            call_id=call_id, trace=trace, self_check=True,
         )
         check_schema(result, schema, error_type=ModelOutputError, label="self_check")
         if result["action"] != "retrieve":

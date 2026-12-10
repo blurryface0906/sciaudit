@@ -1,0 +1,15 @@
+{
+  "paper_id": "SYNTH_GIGA_RETRIEVE",
+  "title": "Fictional GigaChat acceptance scenario RETRIEVE",
+  "blocks": [
+    {"bid": "overview-1", "kind": "text", "text": "Aster-Q and the Aurora benchmark: accuracy evaluation overview."},
+    {"bid": "overview-2", "kind": "text", "text": "Aurora accuracy protocol for Aster-Q uses a held-out test partition."},
+    {"bid": "overview-3", "kind": "text", "text": "Aster-Q accuracy on Aurora is reported as a percentage."},
+    {"bid": "overview-4", "kind": "text", "text": "Aurora study: accuracy aggregation for Aster-Q was specified in advance."},
+    {"bid": "overview-5", "kind": "text", "text": "Aster-Q accuracy on Aurora has a planned target of 92%, before measurement."},
+    {"bid": "overview-6", "kind": "text", "text": "Aurora accuracy metrics for Aster-Q were frozen before the evaluation."},
+    {"bid": "overview-7", "kind": "text", "text": "Aster-Q Aurora accuracy was reviewed using a preregistered checklist."},
+    {"bid": "overview-8", "kind": "text", "text": "Aster-Q and Aurora accuracy results are stored under the artifact heading ZEPHYRLEDGER."},
+    {"bid": "p0004-b003", "kind": "table", "text": "ZEPHYRLEDGER | measured held-out score: 88%."}
+  ]
+}

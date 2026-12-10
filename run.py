@@ -13,6 +13,7 @@ from uuid import uuid4
 from src import baseline
 from src.agent import run_agent
 from src.contracts import LLMClient, PipelineError, InputError
+from src.gigachat_client import GigaChatClient
 from src.llm_client import ChatCompletionsClient
 from src.paper_loader import load_paper
 from src.validation import (
@@ -25,7 +26,15 @@ ROOT = Path(__file__).resolve().parent
 def build_client(config: dict) -> LLMClient:
     """Build the shared model client from run settings and the environment."""
     keys = ("base_url", "model", "temperature", "seed", "max_tokens", "timeout", "max_retries")
-    return ChatCompletionsClient(**{key: config[key] for key in keys if key in config})
+    settings = {key: config[key] for key in keys if key in config}
+    provider = config.get("provider", "openai_compatible")
+    if provider == "gigachat":
+        return GigaChatClient(
+            **settings, constrain_evidence_ids=config.get("constrain_evidence_ids", False),
+        )
+    if provider == "openai_compatible":
+        return ChatCompletionsClient(**settings)
+    raise InputError("Unknown provider in config. Expected openai_compatible or gigachat.")
 
 
 def write_json(path, value):

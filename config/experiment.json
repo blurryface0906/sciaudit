@@ -2,9 +2,9 @@
   "experiment_id": "sciaudit-v1",
   "code_ref": "refs/tags/sciaudit-code-v1",
   "run_config": "config/gemini_final.json",
-  "status": "awaiting_holdout_confirmation",
-  "holdout_paper_id": null,
-  "holdout_confirmed_by": null,
+  "status": "frozen_for_runs",
+  "holdout_paper_id": "154",
+  "holdout_confirmed_by": "andrey, after confirmation from both teammates",
   "paper_ids": [
     "154",
     "157",
@@ -16,5 +16,74 @@
     "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725",
     "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d"
   },
-  "policy": "Confirm holdout eligibility and fix input/article versions before final API runs. Use the same code, config and prompts for baseline, agent and robustness. No tuning on holdout."
+  "policy": "I-JEPA (154) was not used for algorithm or prompt tuning, as confirmed by the team. No further tuning on any final outputs. Use the same frozen code, config, prompts and input/article versions for baseline and agent. Missing team manual records remain a submission completeness issue.",
+  "holdout_confirmed_on": "2026-12-10",
+  "run_ref": "refs/tags/sciaudit-eval-v1",
+  "non_holdout_paper_ids": [
+    "157",
+    "2611_34935"
+  ],
+  "data_versions": {
+    "154": {
+      "inputs_sha256": "9054d0457364825606a4678de1059a925512585318af58325b33c2ecf865dd33",
+      "paper_sha256": "77356088580985513cef0670ff4c8b2df44013d7fdea4532a9d37f314b6f5be5",
+      "instance_ids": [
+        "154_C01",
+        "154_C02",
+        "154_C03",
+        "154_C04",
+        "154_C05",
+        "154_C06"
+      ],
+      "claim_sha256": {
+        "154_C01": "45ea8e0a4328ceec5d3ebbf0fab6c62d3f3080736445951122a94d91b85c90ea",
+        "154_C02": "4175d6a85156affacf7bbf6d51261a5c87522d35b1d9ffd2353c82bebad028d7",
+        "154_C03": "53b652fe9cc5a0afa8b971e12fe37c3213dc410ad96cb9bca8bbfebbd39261c1",
+        "154_C04": "dfc4a3788301709855c87d741b1ee6aa12dee429ba3386511142abf8a843b2f6",
+        "154_C05": "8473c61b284dfed14fe575d6e0cf837606d813246c80b6f2ee526014eeca4619",
+        "154_C06": "1d977d0a8401979e8b8560f5c2bd2bf204e587f2d5b74492ec30eda1192b2ceb"
+      }
+    },
+    "157": {
+      "inputs_sha256": "1ecf23d5d6e19458f86e0c57a551144dbbc8a1011abbda86b0fbed706fc99b96",
+      "paper_sha256": "86ea64d8640b20d763ca786ca62bed34b93db2de706d4f8ce46666c18b13169d",
+      "instance_ids": [
+        "157_C01",
+        "157_C02",
+        "157_C03",
+        "157_C04",
+        "157_C05",
+        "157_C06"
+      ],
+      "claim_sha256": {
+        "157_C01": "15c6c6d84f8bebdece345a764f6c6f3fc62e6d7cfc57f9c0a022333a8de9f7a7",
+        "157_C02": "afa5111c844fae4a54efc35cf78488d5fadec30cf9ed2a26f10942f189e97596",
+        "157_C03": "4a9f00477406a5d25e23adbbd715ddb12b2a62f1c258c0f1ca69f0951f234eed",
+        "157_C04": "6261f273f13f848c9a0acd1e30fa9c76146bd5d39e039cd91bc883e9fc058b62",
+        "157_C05": "59329cb3f80f2ad068ff4c5ecab1f338536f085afebe115388f8ce55cc56728e",
+        "157_C06": "7e08d52fe8f0372c1e1b3924d6d91eb884e76c6f08938f12488ca8b1138293dd"
+      }
+    },
+    "2611_34935": {
+      "inputs_sha256": "e3ba51df451e440dd9a5b0d06d423b2c666b5ba274f95e236d6cd347ea0c3e2b",
+      "paper_sha256": "fe6249c7b1a93b15a57e93622bcc7a935c185dd27cd74dc9cd665e009bddaa7f",
+      "instance_ids": [
+        "2611_34935_C01",
+        "2611_34935_C02",
+        "2611_34935_C03",
+        "2611_34935_C04",
+        "2611_34935_C05",
+        "2611_34935_C06"
+      ],
+      "claim_sha256": {
+        "2611_34935_C01": "c8d9abcaa343f60f07c9ab908a3d5819b6779a1d00238683875790afe7df44e5",
+        "2611_34935_C02": "b4167a724a204427da8cf620ea1f1bd696a5138d563c792f0476d13a17ed6f64",
+        "2611_34935_C03": "00afd4dbc9641c3e34fdfa52b63f5e95a858e25fe346cbce0242c6c5c26a9e60",
+        "2611_34935_C04": "c056384657938992fafe7d2d66178070675e4db35028c7f4641b2dc3a15727b2",
+        "2611_34935_C05": "905f0559649322d35dd9fcb8809e66573d2beedd50ed8a4b9da1ad5c6fc2e188",
+        "2611_34935_C06": "a53cb8f9b4f375bc2545857a39a55e24274d57c537be6ab7ff6125f039c74863"
+      }
+    }
+  },
+  "claim_hash_format": "SHA256 of UTF-8 json.dumps(input_record, sort_keys=True, ensure_ascii=False, separators=(comma, colon), allow_nan=False), no trailing newline. Allows one-claim input files without changing records."
 }

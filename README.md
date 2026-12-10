@@ -22,7 +22,15 @@ python -m venv .venv
 
 Тесты работают без API-ключей и обращений к модели. Они проверяют форматы, сигнатуры, self-check, валидацию и тестовый клиент. Команды проверки данных и устройство нашей части описаны в [docs/SELF_CHECK.md](docs/SELF_CHECK.md).
 
-## Резервный GigaChat на синтетических данных
+## Общая версия для итоговых прогонов
+
+После ревью PR #3 выбрана модель `GigaChat-2-Max`. Версия запуска: тег `sciaudit-eval-v2`, конфиг `config/gigachat_final.json`, этап `--stage final`. В `config/experiment.json` зафиксированы версия кода, хеши конфига, промптов и входных данных. Контрольная статья: I-JEPA, ID 154. Общий набор содержит 18 согласованных утверждений.
+
+Для baseline, агента и robustness используем эту версию с включённым ограничением evidence ID. Конфиг сохраняет настройки проверенных синтетических прогонов: 4096 выходных токенов, таймаут 120 секунд, без автоматических повторов, восемь кандидатов и один дополнительный поиск. Temperature и seed не передаются. Ключ задаётся через `GIGACHAT_CREDENTIALS`, при необходимости сертификат через `GIGACHAT_CA_BUNDLE`.
+
+Обновите `main` и теги через `git pull --ff-only` и `git fetch --tags`. Для экспериментов используйте checkout тега `sciaudit-eval-v2`. В логах сверяйте фактическую версию модели. При её изменении приостановите оставшиеся запуски и согласуйте общую версию. Предыдущие попытки с Gemini остаются отдельно. Старый локальный `run_ijepa_final.py` рассчитан на Gemini и для этой версии не подходит.
+
+## Синтетическая проверка GigaChat
 
 Создайте проект GigaChat API для физических лиц в Studio. В разделе «Настройки API» нажмите «Получить ключ». Используйте готовое значение **Authorization Key** для `GIGACHAT_CREDENTIALS`. Python читает переменные из окружения процесса. [Быстрый старт GigaChat](https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart).
 
@@ -30,7 +38,7 @@ python -m venv .venv
 
 Для baseline, verification и self-check GigaChat отправляет исходную схему вызова в `response_format` с `type=json_schema` и `strict=true`. Локальная проверка JSON Schema остаётся обязательной. Bearer-токен используется только для официального endpoint `https://api.giga.chat/v1/chat/completions`. [Structured output GigaChat](https://developers.sber.ru/docs/ru/gigachat/guides/structured-output).
 
-На `SYNTH_C01` до включения structured output baseline прошёл (`20261210T152347Z-09bc2e17f1`, `warranted`, `b003`), а agent остановился на verification (`20261210T152354Z-4159445304`): ответ содержал Markdown и пояснение после JSON. Повторите оба прогона для проверки нового формата.
+На `SYNTH_C01` до включения structured output baseline прошёл (`20261210T152347Z-09bc2e17f1`, `warranted`, `b003`), а agent остановился на verification (`20261210T152354Z-4159445304`): ответ содержал Markdown и пояснение после JSON. Последующие проверки описаны в [результатах приёмки](docs/GIGACHAT_ACCEPTANCE.md).
 
 В Bash из корня репозитория введите ключ при запросе. Строку с путём к PEM задайте при необходимости.
 
@@ -49,7 +57,7 @@ python run.py --method agent --stage development --config config/gigachat_dev.js
   --output "$run_dir/agent.jsonl"
 ```
 
-Для каждого прогона CLI создаёт собственный каталог в `logs/` и выводит его путь. В `run_manifest.json` проверьте `stage=development`, `completed=1` и `failed=0`. В событиях `llm` проверьте `details.parameters.response_format`, исходный `raw_text`, версию модели и usage, включая вызов self-check у агента. Выбор модели для итоговых экспериментов команда утверждает отдельно.
+Для каждого прогона CLI создаёт собственный каталог в `logs/` и выводит его путь. В `run_manifest.json` проверьте `stage=development`, `completed=1` и `failed=0`. В событиях `llm` проверьте `details.parameters.response_format`, исходный `raw_text`, версию модели и usage, включая вызов self-check у агента. Эти команды предназначены для синтетических проверок.
 
 ### Экспериментальное ограничение ссылок
 
@@ -80,7 +88,7 @@ python run.py --method agent --stage development --config config/gigachat_dev.js
 | `docs/TEMPLATE_README.md` | Исходный README преподавателя |
 | `config/defaults.json` | top_k=8, один дополнительный поиск, модель ещё не выбрана |
 
-Официальные синтетические примеры сохранены в `data/examples/`. В `data/submission/` добавлены шесть утверждений и исходная ручная разметка Андрея по I-JEPA, ID 154. Все записи пока имеют статус `draft`. Модельные результаты, независимые проверки и `data/robustness/` ещё не заполнены. Для получения локального `154.json` используй [инструкцию подготовки](docs/IJEPA_PREPARATION.md).
+Официальные синтетические примеры сохранены в `data/examples/`. В `data/submission/` собраны 18 утверждений, исходная ручная разметка, независимые проверки и согласованные итоговые метки трёх участников. Итоговые модельные результаты ещё предстоит получить. Для получения локального `154.json` используй [инструкцию подготовки](docs/IJEPA_PREPARATION.md).
 
 ## Как начать свою часть
 

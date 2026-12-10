@@ -1,0 +1,14 @@
+{
+  "contract_version": "1",
+  "provider": "gigachat",
+  "constrain_evidence_ids": true,
+  "model": "GigaChat-2-Max",
+  "temperature": null,
+  "max_tokens": 4096,
+  "timeout": 120,
+  "max_retries": 0,
+  "retrieval_top_k": 8,
+  "max_additional_retrievals": 1,
+  "base_url": "https://api.giga.chat/v1",
+  "seed": null
+}

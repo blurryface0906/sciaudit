@@ -1,7 +1,7 @@
 {
-  "experiment_id": "sciaudit-v1",
-  "code_ref": "refs/tags/sciaudit-code-v1",
-  "run_config": "config/gemini_final.json",
+  "experiment_id": "sciaudit-v2-gigachat",
+  "code_ref": "refs/tags/sciaudit-code-v2",
+  "run_config": "config/gigachat_final.json",
   "status": "frozen_for_runs",
   "holdout_paper_id": "154",
   "holdout_confirmed_by": "andrey, after confirmation from both teammates",
@@ -10,15 +10,15 @@
     "157",
     "2611_34935"
   ],
-  "config_sha256": "8f6d087b558c006724a31ada92b4bd7fbd33bbf840a4f9eefc8d946406de7e3b",
+  "config_sha256": "1b1ceb46b073325cba0d29f56c66f20a680033f6ea512d74236bcad975a9c1b4",
   "prompts_sha256": {
     "baseline.txt": "d7df723cb7443e031788eb085f4d5dbc0f97d2669f1f70b8b6c592de8dcc55fd",
     "self_check.txt": "b5aa3fe9687b4c8edcbfd7b3ffdba1a47ea34e43e872617712754d2a140ac725",
     "verification.txt": "b84298c82d1f1444d3840ddf351f7f29676020360486af7472827490f8a8e50d"
   },
-  "policy": "I-JEPA (154) was not used for algorithm or prompt tuning, as confirmed by the team. No further tuning on any final outputs. Use the same frozen code, config, prompts and input/article versions for baseline and agent. Missing team manual records remain a submission completeness issue.",
+  "policy": "I-JEPA (154) was not used for algorithm or prompt tuning, as confirmed by the team. No further tuning on final outputs. Use sciaudit-eval-v2, the same GigaChat configuration, prompts and input/article versions for baseline, agent and robustness. Keep Gemini attempts separate from this evaluation.",
   "holdout_confirmed_on": "2026-12-10",
-  "run_ref": "refs/tags/sciaudit-eval-v1",
+  "run_ref": "refs/tags/sciaudit-eval-v2",
   "non_holdout_paper_ids": [
     "157",
     "2611_34935"
@@ -85,5 +85,9 @@
       }
     }
   },
-  "claim_hash_format": "SHA256 of UTF-8 json.dumps(input_record, sort_keys=True, ensure_ascii=False, separators=(comma, colon), allow_nan=False), no trailing newline. Allows one-claim input files without changing records."
+  "claim_hash_format": "SHA256 of UTF-8 json.dumps(input_record, sort_keys=True, ensure_ascii=False, separators=(comma, colon), allow_nan=False), no trailing newline. Allows one-claim input files without changing records.",
+  "code_commit": "49ef159d7e5df1f32f06b358902c9bca88a5cbfd",
+  "frozen_on": "2026-12-10",
+  "supersedes": "refs/tags/sciaudit-eval-v1",
+  "model_version_policy": "Request GigaChat-2-Max. The provider returned GigaChat-2-Max:2.0.30.01 during synthetic acceptance runs reported in PR #3. Record the actual returned model in every final call. If it changes, pause the remaining runs and agree a common version before combining results."
 }

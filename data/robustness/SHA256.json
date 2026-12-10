@@ -1,0 +1,12 @@
+{
+  "dataset_version": "robustness-h4-v1",
+  "eval_ref": "refs/tags/sciaudit-eval-v2",
+  "eval_commit": "adf9ae359ba242666bbff69da781f144ab578d8d",
+  "sha256": {
+    "data/robustness/inputs.jsonl": "b379e7b15e4ad331b34484ff9c74ea374ee99eb081fcf105e5f579d3c536f805",
+    "data/robustness/manifest.jsonl": "81e082a1713c81f257ca01c1e2af2a29897077cbff22d761168a77b32f5170cb",
+    "data/robustness/papers/154_linewrap.json": "7b98a5456c387772991c20ccc6be0d30ed883a2780a3bd26a7fd322a65ca98cf",
+    "data/robustness/papers/157_linewrap.json": "125f4dfcee923177f0c93d768c6756b1f9ade2a1de5830909d193bfe6f0fba84",
+    "data/robustness/papers/2611_34935_linewrap.json": "986820abd78682ff2d60a2ab87e8e899ac171ce9f1c71a08f075530048aa654d"
+  }
+}

@@ -1,0 +1,2778 @@
+{
+  "paper_id": "157",
+  "title": "FastVLM: Efficient Vision Encoding for Vision Language Models",
+  "blocks": [
+    {
+      "bid": "p0001-b001",
+      "page": 1,
+      "kind": "other",
+      "text": "CVF"
+    },
+    {
+      "bid": "p0001-b002",
+      "page": 1,
+      "kind": "text",
+      "text": "This CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version; the final published\nversion of the proceedings is available on IEEE Xplore."
+    },
+    {
+      "bid": "p0001-b003",
+      "page": 1,
+      "kind": "heading",
+      "text": "FastVLM: Efficient Vision Encoding for Vision Language Models",
+      "section": "FastVLM: Efficient Vision Encoding for Vision Language Models"
+    },
+    {
+      "bid": "p0001-b004",
+      "page": 1,
+      "kind": "text",
+      "text": "Pavan Kumar Anasosalu Vasu Fartash Faghri Chun-Liang Li Cem Koc Nate True Albert Antony\nGokul Santhanam James Gabriel Peter Grasch Oncel Tuzel Hadi Pouransari Apple",
+      "section": "FastVLM: Efficient Vision Encoding for Vision Language Models"
+    },
+    {
+      "bid": "p0001-b005",
+      "page": 1,
+      "kind": "text",
+      "text": "{panasosaluvasu,fartash,chunliang li,cem koc,otuzel,mpouransari}@apple.com",
+      "section": "FastVLM: Efficient Vision Encoding for Vision Language Models"
+    },
+    {
+      "bid": "p0001-b006",
+      "page": 1,
+      "kind": "heading",
+      "text": "Abstract",
+      "section": "Abstract"
+    },
+    {
+      "bid": "p0001-b007",
+      "page": 1,
+      "kind": "text",
+      "text": "Scaling the input image resolution is essential for enhancing the performance of Vision\nLanguage Models (VLMs), particularly in text-rich image understanding tasks. However,\npopular visual encoders such as ViTs become inefficient at high resolutions due to the\nlarge number of tokens and high encoding latency. At different operational resolutions,\nthe vision encoder of a VLM can be optimized along two axes: reducing encoding latency and\nminimizing the number of visual tokens passed to the LLM, thereby lowering overall\nlatency. Based on a comprehensive efficiency analysis of the interplay between image\nresolution, vision latency, token count, and LLM size, we introduce FastVLM-a model that\nachieves an optimized tradeoff between resolution, latency, and accuracy. FastVLM\nincorporates FastViTHD, a novel hybrid vision encoder designed to output fewer tokens and\nsignificantly reduce encoding time for high-resolution images. Unlike previous methods,\nFastVLM achieves the optimal balance between visual token count and image resolution\nsolely by scaling the input image, eliminating the need for additional token pruning and\nsimplifying the model design. In the LLaVA-1.5 setup, FastVLM achieves 3.2× improvement in\ntime-tofirst-token (TTFT) while maintaining similar performance on VLM benchmarks compared\nto prior works. Compared to LLaVa-OneVision at the highest resolution (1152×1152), FastVLM\nachieves comparable performance on key benchmarks like SeedBench and MMMU, using the same\n0.5B LLM, but with 85× faster TTFT and a vision encoder that is 3.4× smaller. Code and\nmodels are available at https: //github.com/apple/ml-fastvlm.",
+      "section": "Abstract"
+    },
+    {
+      "bid": "p0001-b008",
+      "page": 1,
+      "kind": "heading",
+      "text": "1. Introduction",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b009",
+      "page": 1,
+      "kind": "text",
+      "text": "Vision Language Models (VLMs) enable visual understanding alongside textual inputs. VLMs\nare often built by passing visual tokens from a pretrained vision backbone to a pretrained\nLarge Language Model (LLM) through a projection layer.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b010",
+      "page": 1,
+      "kind": "text",
+      "text": "Previous works [49, 50] have explored various training and fine-tuning strategies for\nthese three components: the vision backbone, the projection, and the LLM, which is\ntypically a decoder-only model.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b011",
+      "page": 1,
+      "kind": "caption",
+      "text": "Figure 1. FastVLM is more than 3× faster than prior work. Comparison of commonly used vision encoders for VLMs with (a) Qwen2 [80] 0.5B LLM and (b) Vicuna 7B [91] LLM. All the vision encoders are CLIP [64] pretrained. For a fair comparison all models are trained using LLaVA-1.5 [49] setup with the vision encoders made trainable for resolution adaptation, see Sec. 4 for more details. Marker size for each model corresponds to number of parameters of the vision encoder. The x-axis is the sum of vision encoder latency and LLM prefilling time. All models are benchmarked on an M1 Macbook Pro.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b012",
+      "page": 1,
+      "kind": "text",
+      "text": "0",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b013",
+      "page": 1,
+      "kind": "text",
+      "text": "200",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b014",
+      "page": 1,
+      "kind": "text",
+      "text": "400",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b015",
+      "page": 1,
+      "kind": "text",
+      "text": "600",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b016",
+      "page": 1,
+      "kind": "text",
+      "text": "800",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b017",
+      "page": 1,
+      "kind": "text",
+      "text": "Time To First Token (ms)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b018",
+      "page": 1,
+      "kind": "text",
+      "text": "48",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b019",
+      "page": 1,
+      "kind": "text",
+      "text": "50",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b020",
+      "page": 1,
+      "kind": "text",
+      "text": "52",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b021",
+      "page": 1,
+      "kind": "text",
+      "text": "54",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b022",
+      "page": 1,
+      "kind": "text",
+      "text": "56",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b023",
+      "page": 1,
+      "kind": "text",
+      "text": "Avg-5 VLM Evals (%)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b024",
+      "page": 1,
+      "kind": "text",
+      "text": "2562",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b025",
+      "page": 1,
+      "kind": "text",
+      "text": "5122",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b026",
+      "page": 1,
+      "kind": "text",
+      "text": "7682",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b027",
+      "page": 1,
+      "kind": "text",
+      "text": "10242",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b028",
+      "page": 1,
+      "kind": "text",
+      "text": "3362",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b029",
+      "page": 1,
+      "kind": "text",
+      "text": "3842",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b030",
+      "page": 1,
+      "kind": "text",
+      "text": "2562",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b031",
+      "page": 1,
+      "kind": "text",
+      "text": "3202",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b032",
+      "page": 1,
+      "kind": "text",
+      "text": "5122",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b033",
+      "page": 1,
+      "kind": "text",
+      "text": "7682",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b034",
+      "page": 1,
+      "kind": "text",
+      "text": "10242",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b035",
+      "page": 1,
+      "kind": "text",
+      "text": "3.2⇥",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b036",
+      "page": 1,
+      "kind": "text",
+      "text": "FastViTHD (ours)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b037",
+      "page": 1,
+      "kind": "text",
+      "text": "ViT-L/14",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b038",
+      "page": 1,
+      "kind": "text",
+      "text": "SigLIP-SO400M",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b039",
+      "page": 1,
+      "kind": "text",
+      "text": "ConvNeXt-XXL",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b040",
+      "page": 1,
+      "kind": "text",
+      "text": "ConvNeXt-L",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b041",
+      "page": 1,
+      "kind": "text",
+      "text": "(a) Qwen2-0.5B",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b042",
+      "page": 1,
+      "kind": "text",
+      "text": "0",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b043",
+      "page": 1,
+      "kind": "text",
+      "text": "250 500 750 1000 1250 1500 1750",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b044",
+      "page": 1,
+      "kind": "text",
+      "text": "Time To First Token (ms)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b045",
+      "page": 1,
+      "kind": "text",
+      "text": "56",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b046",
+      "page": 1,
+      "kind": "text",
+      "text": "58",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b047",
+      "page": 1,
+      "kind": "text",
+      "text": "60",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b048",
+      "page": 1,
+      "kind": "text",
+      "text": "62",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b049",
+      "page": 1,
+      "kind": "text",
+      "text": "64",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b050",
+      "page": 1,
+      "kind": "text",
+      "text": "Avg-5 VLM Evals (%)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b051",
+      "page": 1,
+      "kind": "text",
+      "text": "2562",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b052",
+      "page": 1,
+      "kind": "text",
+      "text": "5122",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b053",
+      "page": 1,
+      "kind": "text",
+      "text": "7682",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b054",
+      "page": 1,
+      "kind": "text",
+      "text": "10242",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b055",
+      "page": 1,
+      "kind": "text",
+      "text": "3362",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b056",
+      "page": 1,
+      "kind": "text",
+      "text": "3842",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b057",
+      "page": 1,
+      "kind": "text",
+      "text": "2562",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b058",
+      "page": 1,
+      "kind": "text",
+      "text": "3202",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b059",
+      "page": 1,
+      "kind": "text",
+      "text": "5122",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b060",
+      "page": 1,
+      "kind": "text",
+      "text": "7682",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b061",
+      "page": 1,
+      "kind": "text",
+      "text": "2.3⇥",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b062",
+      "page": 1,
+      "kind": "text",
+      "text": "FastViTHD (ours)",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b063",
+      "page": 1,
+      "kind": "text",
+      "text": "ViT-L/14",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b064",
+      "page": 1,
+      "kind": "text",
+      "text": "SigLIP-SO400M",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b065",
+      "page": 1,
+      "kind": "text",
+      "text": "ConvNeXt-XXL",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b066",
+      "page": 1,
+      "kind": "text",
+      "text": "ConvNeXt-L",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b067",
+      "page": 1,
+      "kind": "text",
+      "text": "(b) Vicuna-7B",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0001-b068",
+      "page": 1,
+      "kind": "other",
+      "text": "19769",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b001",
+      "page": 2,
+      "kind": "text",
+      "text": "Several studies [25, 57, 61] highlight image resolution as a key factor in VLM\nperformance, especially for textand chart-rich data. However, increasing image resolution\npresents multiple challenges. First, pretrained vision encoders may not support\nhigh-resolution images, as this would make pretraining inefficient. To address this, one\napproach is to continuously pretrain the vision backbone to adapt it for high resolutions\n[6]. Alternatively, tiling strategies, such as Sphinx [48], S2 [67], and AnyRes [49],\ndivide images into subregions, with each subregion processed independently by the\nbackbone.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b002",
+      "page": 2,
+      "kind": "text",
+      "text": "A further challenge is the runtime computational cost associated with high-resolution\ninference. Both single highresolution inference and multiple inferences at lower\nresolution (the tiling strategy) result in significant latency when generating visual\ntokens. Additionally, high-resolution images naturally produce more tokens, which\nincreases the LLM prefilling time (the LLM forward pass time on all tokens in the context,\nincluding visual tokens), thereby further increasing the time-to-first-token (TTFT), which\nis the sum of the vision encoder latency and the LLM prefilling time.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b003",
+      "page": 2,
+      "kind": "text",
+      "text": "In this work, we study VLM design and training from a runtime efficiency perspective. We\nexplore the optimization landscape as image resolution increases, aiming to improve\naccuracy-latency trade-off, where latency includes both the vision encoder inference time\nand the LLM prefilling time. Using extensive experiments with different LLM sizes and\nresolutions, we establish the Pareto optimal curve for a specific vision backbone, showing\nthe best accuracy achievable within a given runtime budget (TTFT) based on different\nchoices of resolution and LLM size.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b004",
+      "page": 2,
+      "kind": "text",
+      "text": "We start by exploring the use of a hybrid convolutional-transformer architecture FastViT\n[77], pretrained with MobileCLIP [78], as a vision backbone for the VLM setup (Section\n3.1). We demonstrate the potential of this hybrid backbone, which generates visual tokens\nover 4× faster than a ViT model while achieving higher overall VLM accuracy with\nmulti-scale features (Section 3.1.1). However, further architectural optimization is\npossible when the primary goal is a high-resolution VLM (rather than embedding generation\nas in MobileCLIP-pretrained FastViT). We introduce a new hybrid vision encoder, FastViTHD,\nspecifically designed for efficient VLM performance on highresolution images (Section\n3.2), and use it as the vision backbone to obtain FastVLM through visual instruction\ntuning. FastVLM demonstrates a significantly improved accuracy-latency trade-off over VLMs\nbased on ViTs, convolutional encoders, and our previously discussed hybrid FastViT for\ndifferent input image resolutions and LLM sizes (Figure 1a, Figs. 1b and 4). In\nparticular, FastVLM outperforms several prior works while being smaller, faster, and\ntrained with less data (Table 6). Compared to LLaVAOneVision [41] operating at the highest\npossible resolution",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b005",
+      "page": 2,
+      "kind": "text",
+      "text": "(1152×1152), FastVLM obtains comparable performance with the same 0.5B LLM, but with 85×\nfaster TTFT and a 3.4× smaller vision encoder.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b006",
+      "page": 2,
+      "kind": "text",
+      "text": "The following is a summary of our contributions:",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b007",
+      "page": 2,
+      "kind": "text",
+      "text": "We show that hybrid vision backbones outperform ViTs in VLMs, and introduce additional\narchitectural interventions, such as multi-scale vision features, to further improve VLM\nperformance while maintaining efficiency.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b008",
+      "page": 2,
+      "kind": "text",
+      "text": "We design and pretrain a new hybrid architecture, FastViTHD, optimized for efficient VLM\nperformance with high resolution input for FastVLM. In a controlled experimental setup,\nwhere only the vision backbone is changed, we show that FastViTHD outperforms its\nViT-based and convolution-based counterparts when used in VLMs: achieving 3.2× faster TTFT\nand 3.6× smaller size than SigLIP-SO400M [88], and 2.3× faster TTFT and 1.7× smaller size\nthan ConvNeXT [25]. We further demonstrate that FastVLM scales effectively as more visual\ninstruction tuning data becomes available.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b009",
+      "page": 2,
+      "kind": "text",
+      "text": "We systematically study the VLM accuracy-latency trade-off by considering both the vision\nbackbone latency and the LLM prefilling time on actual hardware benchmarks. Our results\ndemonstrate an improved resolution-latency-accuracy trade-off achieved by FastVLM,\nmeasured on-device rather than estimates.",
+      "section": "1. Introduction"
+    },
+    {
+      "bid": "p0002-b010",
+      "page": 2,
+      "kind": "heading",
+      "text": "2. Related Works",
+      "section": "2. Related Works"
+    },
+    {
+      "bid": "p0002-b011",
+      "page": 2,
+      "kind": "text",
+      "text": "Large Multimodal Models. With the emergence of large language models [63, 72, 74, 80, 91]\nand large pretrained vision models, such as CLIP [64], trained on web-scale image-text\ndatasets, several multimodal architectures have been proposed to encode images aligned\nwith a large language model (LLM) to enable the interpretation of visual signals. Earlier\nworks like Frozen [75] and Florence [1, 2] used a cross-attention mechanism where the\nimage embeddings are fused with text embeddings in intermediate layers of the LLM. More\nrecently, auto-regressive architectures have gained popularity where the image embedding\nis fed alongside text as input to an LLM. Some prominent works that use this architecture\nare LLaVA [49-51], mPLUG-Owl [82-84], InstructBLIP [19], BLIP-3 [79], SPHINX [48],\nMiniGPT-4 [92], VILA [46], MM1 [61], Qwen-VL [4], InternVL [14, 15] and Cambrian-1 [73].\nRecently, Fuyu [5] and EVE [21] introduced a simplified architecture that passes raw\nimages directly to the LLM decoder. Chameleon [71] introduced early fusion mixed-modal\nmodels where images are tokenized using a pretrained codebook. While skipping the image\nencoder is an intriguing approach, the performance of this new class of models lags behind\narchitectures that use a pretrained image encoder.",
+      "section": "2. Related Works"
+    },
+    {
+      "bid": "p0002-b012",
+      "page": 2,
+      "kind": "text",
+      "text": "Efficient Image Encoding. CLIP [64] pretrained vision transformers [22] are widely used\nfor encoding images in vision-language models, with popular choices including",
+      "section": "2. Related Works"
+    },
+    {
+      "bid": "p0002-b013",
+      "page": 2,
+      "kind": "other",
+      "text": "19770",
+      "section": "2. Related Works"
+    },
+    {
+      "bid": "p0003-b001",
+      "page": 3,
+      "kind": "text",
+      "text": "SigLIP [88], EVA-CLIP [70], InternViT [14] and DFNCLIP [23]. To enhance performance,\nrecent works [32, 68, 73] employ ensembles of vision encoders trained with different\nobjectives. These works are orthogonal to our work as they can benefit from using an\nefficient vision encoder among the ensemble of vision encoders. Since ViT-based\narchitectures are a popular choice for VLMs, inefficiencies arise from the number of\nvisual tokens, prompting methods like LLaVA-PruMerge [65] and Matryoshka-based token\nsampling [7, 28] to dynamically prune tokens. Other approaches [9, 17-19] reduce tokens\nusing perceiver-style resamplers or pooling techniques. Rather than using an isotropic\narchitecture like ViT and then designing custom resamplers and projectors, hierarchical\narchitectures can be a simpler design choice. Hierarchical backbones like ConvNeXT [53]\nand FastViT [77] produce fewer tokens as they downsample the input tensor at every stage\nof compute. Recently, ConvLLaVA [25] was introduced that uses a pure-convolutional vision\nencoder to encode images for a VLM. In our work, we introduce an improved\nconvolutiontransformer hybrid architecture for VLMs and discuss the pareto-optimal\noperating points when this architecture is scaled to higher input resolutions.",
+      "section": "2. Related Works"
+    },
+    {
+      "bid": "p0003-b002",
+      "page": 3,
+      "kind": "heading",
+      "text": "3. Architecture",
+      "section": "3. Architecture"
+    },
+    {
+      "bid": "p0003-b003",
+      "page": 3,
+      "kind": "text",
+      "text": "In this section, we first explore the adoption of the FastViT hybrid vision encoder for\nvision-language modeling. We then introduce architectural interventions to improve\nperformance on VLM tasks. We present FastViTHD, a new hybrid vision encoder designed for\nefficient high-resolution VLM. We provide comprehensive ablations to demonstrate the\noptimality of FastViTHD over FastViT and prior works for different LLMs and input\nresolutions. Figure 2 illustrates the overall architecture of FastVLM and FastViTHD. The\ntraining setup for all results in this section follows the same configuration as LLaVA-1.5\n[49] with Vicuna-7B [91] as the LLM decoder, unless mentioned otherwise. See Sec. 4 for\nmore details.",
+      "section": "3. Architecture"
+    },
+    {
+      "bid": "p0003-b004",
+      "page": 3,
+      "kind": "heading",
+      "text": "3.1. FastViT as VLM Image Encoder",
+      "section": "3.1. FastViT as VLM Image Encoder"
+    },
+    {
+      "bid": "p0003-b005",
+      "page": 3,
+      "kind": "text",
+      "text": "VLMs such as LLaVA have three main components: an image encoder, a vision-language\nprojector, and a large language model (LLM). Both the performance and runtime efficiency\nof a VLM highly depend on its vision backbone. Encoding images at high resolution is\nessential for achieving strong performance across various VLM benchmarks, especially for\ntext-rich tasks. Therefore, a vision encoder with scalable resolution is particularly\nbeneficial for VLMs. We identify hybrid vision encoders (convolutional layers followed by\ntransformer blocks) as an ideal candidate for VLMs, as their convolutional component\nenables native resolution scaling, and their transformer blocks further refine\nhigh-quality visual tokens for consumption by the LLM.",
+      "section": "3.1. FastViT as VLM Image Encoder"
+    },
+    {
+      "bid": "p0003-b006",
+      "page": 3,
+      "kind": "table",
+      "text": "R1: C1: [header] Image Encoder | C2: [header] Input Res. | C3: [header] #Visual Tokens | C4: [header] Latency Enc.(ms)↓ | C5: [header] GQA | C6: [header] TextVQA | C7: [header] POPE | C8: [header] DocVQA | C9: [header] Seed BenchI | C10: [header] Avg-5\nR2: C1: ViT-L/14 | C2: 336 | C3: 576 | C4: 127.4 | C5: 62.0 | C6: 58.2 | C7: 85.9 | C8: 28.1 | C9: 66.1 | C10: 60.1\nR3: C1: ViT-L/14 † | C2: 336 | C3: 576 | C4: 127.4 | C5: 63.5 | C6: 59.2 | C7: 86.3 | C8: 28.7 | C9: 68.6 | C10: 61.2\nR4: C1: FastViT | C2: 256 | C3: 64 | C4: 3.0 | C5: 60.2 | C6: 51.6 | C7: 82.9 | C8: 15.8 | C9: 61.5 | C10: 54.4\nR5: C1: FastViT | C2: 768 | C3: 576 | C4: 34.5 | C5: 62.7 | C6: 62.3 | C7: 86.5 | C8: 34.4 | C9: 67.1 | C10: 62.6",
+      "section": "3.1. FastViT as VLM Image Encoder",
+      "label": "Table 1. FastViT has higher accuracy than ViT-L/14 at near 4× lower latency. To scale resolution up to 768, FastViT is made trainable during Stage-2 training of LLaVA-1.5 setup. †To have a fair comparison, we also report the performance of ViT-L/14 finetuned during Stage-2 training of LLaVA-1.5. All latencies are reported in milliseconds. See Sec. 4 for details."
+    },
+    {
+      "bid": "p0003-b007",
+      "page": 3,
+      "kind": "caption",
+      "text": "Table 1. FastViT has higher accuracy than ViT-L/14 at near 4× lower latency. To scale resolution up to 768, FastViT is made trainable during Stage-2 training of LLaVA-1.5 setup. †To have a fair comparison, we also report the performance of ViT-L/14 finetuned during Stage-2 training of LLaVA-1.5. All latencies are reported in milliseconds. See Sec. 4 for details.",
+      "section": "3.1. FastViT as VLM Image Encoder"
+    },
+    {
+      "bid": "p0003-b008",
+      "page": 3,
+      "kind": "table",
+      "text": "R1: C1: [header] Image Encoder | C2: [header] Multi Scale | C3: [header] Pool Type | C4: [header] GQA | C5: [header] TextVQA | C6: [header] POPE | C7: [header] DocVQA | C8: [header] Seed BenchI | C9: [header] Avg-5\nR2: C1: [row header] FastViT | C2:  | C3: - | C4: 62.7 | C5: 62.3 | C6: 86.5 | C7: 34.4 | C8: 67.1 | C9: 62.6\nR3: C1: [row header] FastViT | C2: ✓ | C3: AvgPool | C4: 63.0 | C5: 62.2 | C6: 86.2 | C7: 35.1 | C8: 66.9 | C9: 62.7\nR4: C1: [row header] FastViT | C2: ✓ | C3: DWConv | C4: 63.0 | C5: 62.5 | C6: 86.8 | C7: 34.7 | C8: 67.4 | C9: 62.9",
+      "section": "3.1. FastViT as VLM Image Encoder",
+      "label": "Table 2. Pushing FastViT VLM performance using multi-scale features and pooling strategies. These modifications slightly improve FastViT. Training setup is LLaVA-1.5 with Vicuna 7B."
+    },
+    {
+      "bid": "p0003-b009",
+      "page": 3,
+      "kind": "caption",
+      "text": "Table 2. Pushing FastViT VLM performance using multi-scale features and pooling strategies. These modifications slightly improve FastViT. Training setup is LLaVA-1.5 with Vicuna 7B.",
+      "section": "3.1. FastViT as VLM Image Encoder"
+    },
+    {
+      "bid": "p0003-b010",
+      "page": 3,
+      "kind": "text",
+      "text": "We use a CLIP-pretrained hybrid vision encoder, specifically the MCi2 image encoder from\nMobileCLIP [78], which has 35.7M parameters and is based on the FastViT architecture. For\nsimplicity, we refer to this encoder as \"FastViT\" throughout the rest of the paper. As\nshown in Tab. 1, using FastViT at its CLIP-pretrained resolution (256×256) alone does not\nyield a strong VLM. The main advantage of a hybrid encoder like FastViT lies in its\nfavorable image resolution scaling characteristics, meaning it generates 5.2× fewer tokens\nthan the ViT architecture with a patch size of 14. The token reduction gives significant\nadvantage to VLM, as it reduces the prefilling time and timeto-first-token of the\ntransformer decoders. When the input resolution of FastViT is scaled to 768×768, it\nproduces the same number of visual tokens as ViT-L/14 with an input resolution of 336×336\nbut achieves better performance on VLM benchmarks. This performance gap is even more\npronounced on text-rich benchmarks like TextVQA and DocVQA, despite both architectures\nproducing the same number of visual tokens. Moreover, even with the same token count at\nhigher resolution, it encodes images much faster due to efficient convolution layers.",
+      "section": "3.1. FastViT as VLM Image Encoder"
+    },
+    {
+      "bid": "p0003-b011",
+      "page": 3,
+      "kind": "heading",
+      "text": "3.1.1. Multi-Scale Features",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0003-b012",
+      "page": 3,
+      "kind": "text",
+      "text": "Typical convolutional and hybrid architectures split up the computations into 4 distinct\nstages with a downsampling operation between them. While the VLM relies on features from\nthe penultimate layer, features in earlier stages of the network extract information at\ndifferent granularity. Aggregating information from multiple scales can complement\nhigh-level features from the penultimate layer. The architecture for multiple scale\nfeature extraction is shown in Fig. 2. We ablate between 2 designs to pool features",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0003-b013",
+      "page": 3,
+      "kind": "other",
+      "text": "19771",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b001",
+      "page": 4,
+      "kind": "text",
+      "text": "tones.",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b002",
+      "page": 4,
+      "kind": "text",
+      "text": "of a",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b003",
+      "page": 4,
+      "kind": "text",
+      "text": "of a",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b004",
+      "page": 4,
+      "kind": "text",
+      "text": "Arte de cavalo com a crina rosa. #arte #desenho",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b005",
+      "page": 4,
+      "kind": "text",
+      "text": "#art #cavalo #colorida #tatuagem Horse",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b006",
+      "page": 4,
+      "kind": "text",
+      "text": "Drawings, Realistic Drawings, Animal Drawings,",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b007",
+      "page": 4,
+      "kind": "text",
+      "text": "Watercolor Pictures, Watercolor Animals,",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b008",
+      "page": 4,
+      "kind": "text",
+      "text": "Watercolor Art, Tribal Back Tattoos, Dibujos",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b009",
+      "page": 4,
+      "kind": "text",
+      "text": "Tattoo, Nature Artwork",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b010",
+      "page": 4,
+      "kind": "text",
+      "text": "a painting of a horse 's head with red hair",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b011",
+      "page": 4,
+      "kind": "text",
+      "text": "a watercolor of a horse 's head with pink hair",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b012",
+      "page": 4,
+      "kind": "text",
+      "text": "from different stages, i.e. AvgPooling and 2D Depthwise convolutions. From Tab. 2, we find\nthat using depthwise convolutions results in better performance.",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b013",
+      "page": 4,
+      "kind": "caption",
+      "text": "Figure 2. Overview of the FastVLM architecture. FastVLM consists of our novel vision encoder, FastViTHD, trained using the same setup as LLaVA. The FastViTHD architecture is designed for low latency at high resolution, by utilizing additional self-attention layers, and downsampling to generate 4→ fewer tokens than FastViT, and 16→ fewer tokens than ViT-L/14 at resolution 336.",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b014",
+      "page": 4,
+      "kind": "text",
+      "text": "Stem",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b015",
+      "page": 4,
+      "kind": "text",
+      "text": "Stage 1",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b016",
+      "page": 4,
+      "kind": "text",
+      "text": "Patch Embed. Stride 2",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b017",
+      "page": 4,
+      "kind": "text",
+      "text": "Stage 2",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b018",
+      "page": 4,
+      "kind": "text",
+      "text": "Patch Embed. Stride 2",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b019",
+      "page": 4,
+      "kind": "text",
+      "text": "Stage 3",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b020",
+      "page": 4,
+      "kind": "text",
+      "text": "Patch Embed. Stride 2",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b021",
+      "page": 4,
+      "kind": "text",
+      "text": "Stage 4",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b022",
+      "page": 4,
+      "kind": "text",
+      "text": "Patch Embed. Stride 2",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b023",
+      "page": 4,
+      "kind": "text",
+      "text": "Stage 5",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b024",
+      "page": 4,
+      "kind": "text",
+      "text": "FastViTHD",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b025",
+      "page": 4,
+      "kind": "text",
+      "text": "C",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b026",
+      "page": 4,
+      "kind": "text",
+      "text": "Instruction/",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b027",
+      "page": 4,
+      "kind": "text",
+      "text": "Question",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b028",
+      "page": 4,
+      "kind": "text",
+      "text": "Tokenizer",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b029",
+      "page": 4,
+      "kind": "text",
+      "text": "Large",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b030",
+      "page": 4,
+      "kind": "text",
+      "text": "Language",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b031",
+      "page": 4,
+      "kind": "text",
+      "text": "Model",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b032",
+      "page": 4,
+      "kind": "text",
+      "text": "Answer",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b033",
+      "page": 4,
+      "kind": "text",
+      "text": "Vision Encoding",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b034",
+      "page": 4,
+      "kind": "text",
+      "text": "Connector",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b035",
+      "page": 4,
+      "kind": "text",
+      "text": "Projection",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b036",
+      "page": 4,
+      "kind": "text",
+      "text": "C",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b037",
+      "page": 4,
+      "kind": "text",
+      "text": "Convolutional Stem",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b038",
+      "page": 4,
+      "kind": "text",
+      "text": "RepMixer Stage",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b039",
+      "page": 4,
+      "kind": "text",
+      "text": "Self Attention Stage",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b040",
+      "page": 4,
+      "kind": "text",
+      "text": "Pool and Channel-wise Concatenation",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b041",
+      "page": 4,
+      "kind": "text",
+      "text": "(Learned)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b042",
+      "page": 4,
+      "kind": "text",
+      "text": "Pool",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b043",
+      "page": 4,
+      "kind": "text",
+      "text": "(Learned)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b044",
+      "page": 4,
+      "kind": "text",
+      "text": "Pool",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b045",
+      "page": 4,
+      "kind": "text",
+      "text": "(Learned)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b046",
+      "page": 4,
+      "kind": "text",
+      "text": "Pool",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b047",
+      "page": 4,
+      "kind": "caption",
+      "text": "Figure 3. Novel scaling strategy of FastViTHD lowers latency at various image resolutions. FastViT-Naive, a naive scaling of the FastViT architecture, and our proposed FastViTHD have the same number of parameters. ConvNeXt-L is provided for reference. All models are benchmarked on M1 Macbook Pro and trained with LLaVA-1.5 setup and Vicuna 7B. Note that the y-axis is in log scale.",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b048",
+      "page": 4,
+      "kind": "text",
+      "text": "256",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b049",
+      "page": 4,
+      "kind": "text",
+      "text": "512",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b050",
+      "page": 4,
+      "kind": "text",
+      "text": "768",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b051",
+      "page": 4,
+      "kind": "text",
+      "text": "1024",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b052",
+      "page": 4,
+      "kind": "text",
+      "text": "Image Resolution (px)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b053",
+      "page": 4,
+      "kind": "text",
+      "text": "10¹",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b054",
+      "page": 4,
+      "kind": "text",
+      "text": "10²",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b055",
+      "page": 4,
+      "kind": "text",
+      "text": "10³",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b056",
+      "page": 4,
+      "kind": "text",
+      "text": "Latency (ms)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b057",
+      "page": 4,
+      "kind": "text",
+      "text": "FastViT-Naive Scaling",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b058",
+      "page": 4,
+      "kind": "text",
+      "text": "ConvNeXt-L",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b059",
+      "page": 4,
+      "kind": "text",
+      "text": "FastViTHD (ours)",
+      "section": "3.1.1. Multi-Scale Features"
+    },
+    {
+      "bid": "p0004-b060",
+      "page": 4,
+      "kind": "heading",
+      "text": "3.2. FastViTHD: High Resolution Encoder for VLM",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b061",
+      "page": 4,
+      "kind": "text",
+      "text": "While FastViT with the introduced model interventions performs well as an image encoder\nthat is 8.7× smaller than ViT-L/14, previous studies [14, 43] have demonstrated that\nincreasing the scale of the image encoder improves its generalization capabilities. Hybrid\narchitectures [16, 86] typically scale the number of self-attention layers and width in a\n4-stage design, but this has drawbacks. From Fig. 3, simply scaling-up the number of\nself-attention layers in stages 3 and 4 of FastViT, as done in prior works, is suboptimal\nand slower than ConvNeXT-L. To mitigate this, we introduce an extra stage with a\ndownsampling layer, ensuring self-attention operates on tensors downsampled by a factor",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b062",
+      "page": 4,
+      "kind": "text",
+      "text": "of 32, rather than 16 as in recent models like ViTamin, see Fig. 2. More details on the\nnaive scaling approach can be found in Sec. B. Our design reduces image encoding latency\nand generates 4× fewer tokens for the compute-intensive LLM decoder, thereby decreasing\nthe time-to-first-token (TTFT). The architecture schematic is shown in Fig. 2, and we call\nthis model FastViTHD.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b063",
+      "page": 4,
+      "kind": "table",
+      "text": "R1: C1: [header] Image Encoder | C2: [header] Encoder Size(M)↓ | C3: [header] Input Res. | C4: [header] Latency Enc.(ms)↓ | C5: [header] Zero-Shot ImageNet | C6: [header] Avg Perf. Retrieval | C7: [header] Avg Perf. on 38 tasks\nR2: C1: [row header] ViT-L/14 [24] | C2: 304 | C3: 224 | C4: 47.2 | C5: 79.2 | C6: 60.8 | C7: 66.3\nR3: C1: [row header] ViTamin-L [11] | C2: 333 | C3: 224 | C4: 38.1 | C5: 80.8 | C6: 60.3 | C7: 66.7\nR4: C1: [row header] ConvNeXt-L | C2: 200 | C3: 320 | C4: 34.4 | C5: 76.8 | C6: 64.8 | C7: 63.9\nR5: C1: [row header] FastViTHD | C2: 125 | C3: 224 | C4: 6.8 | C5: 78.3 | C6: 67.7 | C7: 66.3",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM",
+      "label": "Table 3. FastViTHD achieves competitive results on CLIP benchmarks at significantly lower latency. We follow the same setup described in [11] to report average retrieval performance and setup described in [24] to report average performance on 38 tasks. All models are benchmarked on M1 Macbook Pro."
+    },
+    {
+      "bid": "p0004-b064",
+      "page": 4,
+      "kind": "caption",
+      "text": "Table 3. FastViTHD achieves competitive results on CLIP benchmarks at significantly lower latency. We follow the same setup described in [11] to report average retrieval performance and setup described in [24] to report average performance on 38 tasks. All models are benchmarked on M1 Macbook Pro.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b065",
+      "page": 4,
+      "kind": "text",
+      "text": "The model architecture consists of 5 stages, as shown in Fig. 2, with the first three\nstages utilizing RepMixer [77] blocks and the last two stages employing multi-headed\nselfattention [22] blocks. The model depth at each stage is [2, 12, 24, 4, 2], and the\nembedding dimensions for each stage are [96, 192, 384, 768, 1536]. The MLP expansion ratio\nfor the ConvFFN layers is set to 4.0. The model has 125.1M parameters, which is 3.5→\nlarger than the largest FastViT variant from MobileCLIP, but is still smaller than popular\nViT alternatives.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b066",
+      "page": 4,
+      "kind": "text",
+      "text": "We follow the CLIP pretraining setup of [78] using the DataCompDR-1B dataset to pretrain\nFastViTHD before employing it for FastVLM training. Table 3 shows that FastViTHD, despite\nbeing 2.4× smaller and 6.9× faster than ViT-L/14, achieves comparable average performance\nacross 38 multi-modal zero-shot tasks [24]. In comparison to ViTamin [11], a hybrid\ntransformer architecture built for VLMs, FastViTHD delivers superior average retrieval\nperformance while being 2.7× smaller and 5.6× faster. In",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0004-b067",
+      "page": 4,
+      "kind": "other",
+      "text": "19772",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b001",
+      "page": 5,
+      "kind": "text",
+      "text": "Tab. 4, we compare FastViTHD with other CLIP-pretrained hierarchical backbones, i.e.\nConvNeXT-L and ConvNeXTXXL, for VLM tasks after LLaVA-1.5 training. FastViTHD performs as\nwell as ConvNeXT-XXL while being 6.8× smaller and 3.3× faster.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b002",
+      "page": 5,
+      "kind": "table",
+      "text": "R1: C1: [header] Image Encoder | C2: [header] Input Res. | C3: [header] Latency Enc.(ms)↓ | C4: [header] #Visual Tokens | C5: [header] GQA | C6: [header] TextVQA | C7: [header] POPE | C8: [header] DocVQA | C9: [header] Seed BenchI | C10: [header] Avg-5\nR2: C1: [row header] FastViTHD | C2: 256 | C3: 10.1 | C4: 16 | C5: 60.6 | C6: 53.1 | C7: 82.3 | C8: 17.4 | C9: 63.7 | C10: 55.5\nR3: C1: [row header] C.N-L | C2: 320 | C3: 34.4 | C4: 100 | C5: 61.9 | C6: 55.5 | C7: 85.3 | C8: 21.3 | C9: 64.6 | C10: 57.7\nR4: C1: [row header] C.N-XXL | C2: 256 | C3: 89.9 | C4: 64 | C5: 62.7 | C6: 56.3 | C7: 85.3 | C8: 21.6 | C9: 65.6 | C10: 58.3\nR5: C1: [row header] FastViTHD | C2: 512 | C3: 33.5 | C4: 64 | C5: 63.0 | C6: 59.3 | C7: 86.4 | C8: 25.7 | C9: 67.1 | C10: 60.4\nR6: C1: [row header] FastViTHD | C2: 768 | C3: 122.6 | C4: 144 | C5: 62.4 | C6: 62.9 | C7: 87.7 | C8: 32.9 | C9: 68.2 | C10: 62.8\nR7: C1: [row header] C.N-L | C2: 512 | C3: 71.9 | C4: 256 | C5: 61.8 | C6: 61.0 | C7: 86.3 | C8: 30.8 | C9: 66.8 | C10: 61.3\nR8: C1: [row header] C.N-XXL | C2: 512 | C3: 397.1 | C4: 256 | C5: 62.3 | C6: 65.1 | C7: 87.7 | C8: 36.2 | C9: 68.4 | C10: 63.9\nR9: C1: [row header] FastViTHD | C2: 1024 | C3: 235.6 | C4: 256 | C5: 63.1 | C6: 64.4 | C7: 88.1 | C8: 35.6 | C9: 68.5 | C10: 63.9",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM",
+      "label": "Table 4. FastViTHD achieves higher accuracy than ConvNeXT while having lower latency at a higher resolution. The models are grouped based on the total number of visual tokens produced for the LLM to process. \"C.N\" stands for ConvNeXT. Training setup is LLaVA-1.5 with Vicuna 7B."
+    },
+    {
+      "bid": "p0005-b003",
+      "page": 5,
+      "kind": "caption",
+      "text": "Table 4. FastViTHD achieves higher accuracy than ConvNeXT while having lower latency at a higher resolution. The models are grouped based on the total number of visual tokens produced for the LLM to process. \"C.N\" stands for ConvNeXT. Training setup is LLaVA-1.5 with Vicuna 7B.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b004",
+      "page": 5,
+      "kind": "caption",
+      "text": "Figure 4. FastViTHD improves the Pareto-Optimal curve for accuracy versus time to first token compared with FastViT. Comparison of FastViT and FastViTHD backbones paired with Qwen2 [80] family (chat variant) LLMs of varying sizes and different image resolutions (annotated for each point). The Paretooptimal curve is highlighted for the two vision backbones. Training setup is LLaVA-1.5. Note that the x-axis is in log scale.",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b005",
+      "page": 5,
+      "kind": "text",
+      "text": "10²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b006",
+      "page": 5,
+      "kind": "text",
+      "text": "10³",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b007",
+      "page": 5,
+      "kind": "text",
+      "text": "Time To First Token (ms)",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b008",
+      "page": 5,
+      "kind": "text",
+      "text": "47.5",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b009",
+      "page": 5,
+      "kind": "text",
+      "text": "50.0",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b010",
+      "page": 5,
+      "kind": "text",
+      "text": "52.5",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b011",
+      "page": 5,
+      "kind": "text",
+      "text": "55.0",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b012",
+      "page": 5,
+      "kind": "text",
+      "text": "57.5",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b013",
+      "page": 5,
+      "kind": "text",
+      "text": "60.0",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b014",
+      "page": 5,
+      "kind": "text",
+      "text": "62.5",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b015",
+      "page": 5,
+      "kind": "text",
+      "text": "65.0",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b016",
+      "page": 5,
+      "kind": "text",
+      "text": "Avg-5 VLM Evals (%)",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b017",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b018",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b019",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b020",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b021",
+      "page": 5,
+      "kind": "text",
+      "text": "1536²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b022",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b023",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b024",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b025",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b026",
+      "page": 5,
+      "kind": "text",
+      "text": "1536²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b027",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b028",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b029",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b030",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b031",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b032",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b033",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b034",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b035",
+      "page": 5,
+      "kind": "text",
+      "text": "1536²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b036",
+      "page": 5,
+      "kind": "text",
+      "text": "2048²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b037",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b038",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b039",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b040",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b041",
+      "page": 5,
+      "kind": "text",
+      "text": "1536²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b042",
+      "page": 5,
+      "kind": "text",
+      "text": "256²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b043",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b044",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b045",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b046",
+      "page": 5,
+      "kind": "text",
+      "text": "3×",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b047",
+      "page": 5,
+      "kind": "text",
+      "text": "+2.5",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b048",
+      "page": 5,
+      "kind": "text",
+      "text": "Pareto-Optimal FastViTHD",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b049",
+      "page": 5,
+      "kind": "text",
+      "text": "Pareto-Optimal FastViT",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b050",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViT,Qwen-0.5B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b051",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViT,Qwen-1.5B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b052",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViT,Qwen-7B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b053",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViTHD,Qwen-0.5B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b054",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViTHD,Qwen-1.5B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b055",
+      "page": 5,
+      "kind": "text",
+      "text": "FastViTHD,Qwen-7B",
+      "section": "3.2. FastViTHD: High Resolution Encoder for VLM"
+    },
+    {
+      "bid": "p0005-b056",
+      "page": 5,
+      "kind": "heading",
+      "text": "3.2.1. Vision Encoder - Language Decoder Interplay",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b057",
+      "page": 5,
+      "kind": "text",
+      "text": "The accuracy-latency trade-off in a VLM is influenced by several factors. On one hand, the\noverall performance of the VLM depends on (1) the input image resolution, (2) the quantity\nand quality of visual tokens, and (3) the capability of the LLM. On the other hand, the\ntotal latency (time to first token generation) of a VLM is determined by (1) the latency\nof the vision encoder and (2) the prefilling time of the LLM. The latter is affected by\nboth the number of tokens produced by the vision encoder and the size of the LLM.",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b058",
+      "page": 5,
+      "kind": "text",
+      "text": "Due to the complex optimization landscape of VLMs, claims regarding the optimality of a\nvision encoder must be",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b059",
+      "page": 5,
+      "kind": "text",
+      "text": "verified across various pairs of (Resolution, LLM). Here, we empirically demonstrate the\noptimality of FastViTHD over FastViT. For each vision encoder, we consider three LLMs,\nQwen2 [80]-0.5B/1.5B/7B, along with a range of input image resolutions. For each\n(Resolution, LLM) pair, we conduct LLaVA-1.5 [49] pretraining and visual instruction\ntuning, and evaluate the resulting model over a range of tasks. The results are presented\nin Fig. 4.",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b060",
+      "page": 5,
+      "kind": "caption",
+      "text": "Figure 5. Vision latency dominates at high resolution. Breakdown of FastVLM's time to first token for varying image resolutions. Vision encoder is FastViTHD and LLM is Qwen2-1.5B.",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b061",
+      "page": 5,
+      "kind": "text",
+      "text": "256",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b062",
+      "page": 5,
+      "kind": "text",
+      "text": "512",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b063",
+      "page": 5,
+      "kind": "text",
+      "text": "768",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b064",
+      "page": 5,
+      "kind": "text",
+      "text": "1024",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b065",
+      "page": 5,
+      "kind": "text",
+      "text": "1536",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b066",
+      "page": 5,
+      "kind": "text",
+      "text": "Input Image Resolution (px)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b067",
+      "page": 5,
+      "kind": "text",
+      "text": "10¹",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b068",
+      "page": 5,
+      "kind": "text",
+      "text": "10²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b069",
+      "page": 5,
+      "kind": "text",
+      "text": "10³",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b070",
+      "page": 5,
+      "kind": "text",
+      "text": "Latency (ms)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b071",
+      "page": 5,
+      "kind": "text",
+      "text": "Vision Latency",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b072",
+      "page": 5,
+      "kind": "text",
+      "text": "LLM Prefilling",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b073",
+      "page": 5,
+      "kind": "caption",
+      "text": "Figure 6. Dynamic input resolution (AnyRes) is only optimal at the highest resolution when using fewer tiles (2×2). The vision encoder is FastViTHD. The tile grid size is specified in parenthesis. Training setup is LLaVA-1.5 with Vicuna 7B. Note that the x-axis is in log scale.",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b074",
+      "page": 5,
+      "kind": "text",
+      "text": "10²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b075",
+      "page": 5,
+      "kind": "text",
+      "text": "10³",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b076",
+      "page": 5,
+      "kind": "text",
+      "text": "Time To First Token (ms)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b077",
+      "page": 5,
+      "kind": "text",
+      "text": "60",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b078",
+      "page": 5,
+      "kind": "text",
+      "text": "61",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b079",
+      "page": 5,
+      "kind": "text",
+      "text": "62",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b080",
+      "page": 5,
+      "kind": "text",
+      "text": "63",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b081",
+      "page": 5,
+      "kind": "text",
+      "text": "64",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b082",
+      "page": 5,
+      "kind": "text",
+      "text": "65",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b083",
+      "page": 5,
+      "kind": "text",
+      "text": "Avg-5 VLM Evals (%)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b084",
+      "page": 5,
+      "kind": "text",
+      "text": "512²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b085",
+      "page": 5,
+      "kind": "text",
+      "text": "768²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b086",
+      "page": 5,
+      "kind": "text",
+      "text": "1024²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b087",
+      "page": 5,
+      "kind": "text",
+      "text": "1536²",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b088",
+      "page": 5,
+      "kind": "text",
+      "text": "512² (2x2)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b089",
+      "page": 5,
+      "kind": "text",
+      "text": "768² (2x2)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b090",
+      "page": 5,
+      "kind": "text",
+      "text": "768² (3x3)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b091",
+      "page": 5,
+      "kind": "text",
+      "text": "1024² (2x2)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b092",
+      "page": 5,
+      "kind": "text",
+      "text": "1024² (4x4)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b093",
+      "page": 5,
+      "kind": "text",
+      "text": "1152² (3x3)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b094",
+      "page": 5,
+      "kind": "text",
+      "text": "1536² (2x2)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b095",
+      "page": 5,
+      "kind": "text",
+      "text": "1536² (3x3)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b096",
+      "page": 5,
+      "kind": "text",
+      "text": "1536² (4x4)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b097",
+      "page": 5,
+      "kind": "text",
+      "text": "Static Resolution",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b098",
+      "page": 5,
+      "kind": "text",
+      "text": "Dynamic Resolution (AnyRes)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b099",
+      "page": 5,
+      "kind": "text",
+      "text": "First, we observe that for a vision encoder, the Paretooptimal curve (highlighted in Fig.\n4), which represents the maximum achievable performance for a given runtime budget (TTFT),\nconsists of varying sizes of LLMs. Specifically, pairing high resolution with a small LLM\nis suboptimal as a small LLM cannot effectively utilize that many tokens, and TTFT will be\ndominated by the latency of the vision encoder (see Fig. 5).",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b100",
+      "page": 5,
+      "kind": "text",
+      "text": "Second, the Pareto-optimal curve for FastViTHD in Fig. 4 is significantly better than that\nof FastViT. For a given runtime budget, considering all possible (Resolution, LLM) pairs,\nwe achieve significantly better performance (an improvement of over 2.5 points on the\nAverage-5 metric)",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0005-b101",
+      "page": 5,
+      "kind": "other",
+      "text": "19773",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0006-b001",
+      "page": 6,
+      "kind": "text",
+      "text": "with FastViTHD. Similarly, FastViTHD can reach a target VLM performance up to 3× faster.\nIt is important to note that in previous sections, we demonstrated that a FastViT-based\nVLM already represents a significant improvement over ViT-based VLMs, and yet FastViTHD\nprovides substantial gains over FastViT.",
+      "section": "3.2.1. Vision Encoder - Language Decoder Interplay"
+    },
+    {
+      "bid": "p0006-b002",
+      "page": 6,
+      "kind": "heading",
+      "text": "3.2.2. Static vs. Dynamic Input Resolution",
+      "section": "3.2.2. Static vs. Dynamic Input Resolution"
+    },
+    {
+      "bid": "p0006-b003",
+      "page": 6,
+      "kind": "text",
+      "text": "There are two ways to scale input resolution: adjusting the model's input resolution\ndirectly or tiling the image and setting the encoder's resolution to the tile size. The\ntiled inference (AnyRes) was introduced in prior works [48, 50] to enable ViT models to\nprocess high resolution images. Since FastViTHD is designed to run inference efficiently\non high input resolutions, we analyze the optimal operating point for various resolutions\nusing the two strategies. From Fig. 6, we see that setting the model's input resolution\ndirectly to the desired resolution offers the best accuracy-latency tradeoff, with dynamic\nresolution benefiting only at extreme resolutions like 1536×1536, due to memory bandwidth\nlimitations. If dynamic resolution is desired, using a setting with fewer tiles exhibits\nbetter accuracy-latency tradeoff. Further discussion on this setup is presented in Sec.\nC.1.",
+      "section": "3.2.2. Static vs. Dynamic Input Resolution"
+    },
+    {
+      "bid": "p0006-b004",
+      "page": 6,
+      "kind": "heading",
+      "text": "3.2.3. Comparison with Token Pruning & Downsampling",
+      "section": "3.2.3. Comparison with Token Pruning & Downsampling"
+    },
+    {
+      "bid": "p0006-b005",
+      "page": 6,
+      "kind": "text",
+      "text": "We further compare the performance of FastViTHD operating at different resolutions to\npopular token pruning methods in literature. From Tab. 5, we find that VLMs achieve better\naccuracy to latency trade-off using a hierarchical backbone as opposed to using token\npruning methods on isotropic architectures like ViT. By simply training the VLMs at lower\ninput resolution, FastViTHD achieves visual token counts as low as 16, while improving\nover recent token pruning methods. Interestingly, even the most effective token pruning\nmethods, such as those proposed by [7, 28, 29, 81], perform worse than FastViTHD trained\nat a lower input resolution of 256×256.",
+      "section": "3.2.3. Comparison with Token Pruning & Downsampling"
+    },
+    {
+      "bid": "p0006-b006",
+      "page": 6,
+      "kind": "heading",
+      "text": "4. Experiments",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b007",
+      "page": 6,
+      "kind": "text",
+      "text": "Training Setup. For all the ablations presented in Sec. 3, we follow the 2-stage setup\ndescribed in LLaVA-1.5 [49] with Vicuna-7B [91] as the LLM decoder, unless mentioned\notherwise. During the first stage, only the projector is trained using LLaVA-558K\nalignment dataset for one epoch, with a batch size of 256 and a learning rate of 10⁻³. At\nthis stage, the input image resolution matches the backbone pretraining resolution (e.g.,\n256 for FastViT and 224 for FastViTHD). In the second stage, we use LLaVA-665K supervised\nfinetuning dataset, training the models for one epoch and tuning all the modules, i.e.,\nvision encoder, projector and the LLM. At this stage, the input image resolution is set to\nthe target resolution.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b008",
+      "page": 6,
+      "kind": "text",
+      "text": "In Sec. 4, we present results with different LLM decoders, primarily with\nQwen2-0.5B/1.5B/7B model family",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b009",
+      "page": 6,
+      "kind": "text",
+      "text": "[80] (chat variant) and Vicuna-7B model [91]. We report results in two training setups,\nthe first one is the 2-Stage setup introduced in LLaVA-1.5. For the second training setup,\nwe follow the current trend in literature [39, 61] of training the VLMs in 3 stages, i.e.\nStage 1 for training the connector, Stage 1.5 for resolution scaling and Stage 2 for\nvisual instruction tuning. Information on datasets used in these stages can be found in\nSec. D. In this setup, the input image resolution is set to the backbone pretraining\nresolution for Stage 1 and adjusted to the target resolution for the following two stages.\nIn both setups, the vision encoder and LLM are frozen only in stage 1, while all modules\nare finetuned in the remaining stages.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b010",
+      "page": 6,
+      "kind": "table",
+      "text": "R1: C1: Model | C2: [header] Input Res. | C3: [header] #Visual Tokens | C4: [header] GQA | C5: [header] SQA | C6: [header] Text- VQA | C7: [header] POPE | C8: [header] VQA v2 | C9: [header] Seed Bench\nR2: C1: [row header] ViT-L/14 M³ [7] | C2: 336 | C3: 9 | C4: 58.0 | C5: - | C6: - | C7: 83.4 | C8: - | C9: 55.4\nR3: C1: [row header] ViT-L/14 MQT [28] | C2: 336 | C3: 16 | C4: 57.6 | C5: 67.5 | C6: - | C7: 80.8 | C8: 71.1 | C9: -\nR4: C1: [row header] FastViTHD | C2: 256 | C3: 16 | C4: 60.6 | C5: 69.2 | C6: 53.1 | C7: 82.3 | C8: 74.7 | C9: 58.8\nR5: C1: [row header] ViT-L/14 PruMerge [65] | C2: 336 | C3: 40 | C4: - | C5: 68.5 | C6: 56.0 | C7: 76.3 | C8: 72.0 | C9: -\nR6: C1: [row header] ViT-L/14 PruMerge+ [65] | C2: 336 | C3: 40 | C4: - | C5: 68.3 | C6: 57.1 | C7: 84.0 | C8: 76.8 | C9: -\nR7: C1: [row header] ViT-L/14 M³ [7] | C2: 336 | C3: 36 | C4: 60.3 | C5: - | C6: - | C7: 85.5 | C8: - | C9: 58.0\nR8: C1: [row header] FastV [13] | C2: 336 | C3: 64 | C4: 46.1 | C5: 51.1 | C6: 47.8 | C7: 48.0 | C8: 55.0 | C9: 51.9\nR9: C1: [row header] SparseVLM [90] | C2: 336 | C3: 64 | C4: 52.7 | C5: 62.2 | C6: 51.8 | C7: 75.1 | C8: 68.2 | C9: 51.1\nR10: C1: [row header] VisionZip [81] | C2: 336 | C3: 64 | C4: 55.1 | C5: 69.0 | C6: 55.5 | C7: 77.0 | C8: 62.9 | C9: 52.2\nR11: C1: [row header] VisionZip‡ [81] | C2: 336 | C3: 64 | C4: 57.0 | C5: 68.8 | C6: 56.0 | C7: 80.9 | C8: 74.2 | C9: 53.4\nR12: C1: [row header] DynamicLLaVAI [29] | C2: 336 | C3: 115 | C4: 61.4 | C5: 69.1 | C6: 57.0 | C7: 85.0 | C8: 78.0 | C9: -\nR13: C1: [row header] DynamicLLaVAI|T [29] | C2: 336 | C3: 115 | C4: 61.3 | C5: 68.6 | C6: 56.5 | C7: 85.9 | C8: 77.9 | C9: -\nR14: C1: [row header] FastViTHD | C2: 512 | C3: 64 | C4: 63.0 | C5: 68.9 | C6: 59.3 | C7: 86.4 | C8: 78.0 | C9: 61.8\nR15: C1: [row header] ViT-L/14 M³ [7] | C2: 336 | C3: 144 | C4: 61.3 | C5: - | C6: - | C7: 87.0 | C8: - | C9: 59.7\nR16: C1: [row header] ViT-L/14 MQT [28] | C2: 336 | C3: 144 | C4: 61.4 | C5: 67.6 | C6: - | C7: 83.9 | C8: 76.4 | C9: -\nR17: C1: [row header] FastV [13] | C2: 336 | C3: 192 | C4: 52.7 | C5: 67.3 | C6: 52.5 | C7: 64.8 | C8: 67.1 | C9: 57.1\nR18: C1: [row header] SparseVLM [90] | C2: 336 | C3: 192 | C4: 57.6 | C5: 69.1 | C6: 56.1 | C7: 83.6 | C8: 75.6 | C9: 55.8\nR19: C1: [row header] VisionZip [81] | C2: 336 | C3: 192 | C4: 59.3 | C5: 68.9 | C6: 57.3 | C7: 85.3 | C8: 76.8 | C9: 56.4\nR20: C1: [row header] VisionZip‡ [81] | C2: 336 | C3: 192 | C4: 60.1 | C5: 68.2 | C6: 57.8 | C7: 84.9 | C8: 77.4 | C9: 57.1\nR21: C1: [row header] FastViTHD | C2: 768 | C3: 144 | C4: 62.4 | C5: 67.6 | C6: 62.9 | C7: 87.7 | C8: 78.9 | C9: 62.5\nR22: C1: [row header] ViT-L/14 MQT [28] | C2: 336 | C3: 256 | C4: 61.6 | C5: 67.5 | C6: - | C7: 84.4 | C8: 76.8 | C9: -\nR23: C1: [row header] FastViTHD | C2: 1024 | C3: 256 | C4: 63.1 | C5: 67.4 | C6: 64.4 | C7: 88.1 | C8: 79.2 | C9: -",
+      "section": "4. Experiments",
+      "label": "Table 5. FastViTHD more effectively reduces tokens compared with token pruning methods. The models are grouped based on total number of visual tokens. \"-\" indicates that performance was not reported in the respective paper. All models presented in this table are trained using LLaVA-1.5 setup with Vicuna 7B. ‡- indicates further finetuning as reported in [81]. I - indicates vision only sparsification and I|T indicates vision-language sparsification, as reported in [29]."
+    },
+    {
+      "bid": "p0006-b011",
+      "page": 6,
+      "kind": "caption",
+      "text": "Table 5. FastViTHD more effectively reduces tokens compared with token pruning methods. The models are grouped based on total number of visual tokens. \"-\" indicates that performance was not reported in the respective paper. All models presented in this table are trained using LLaVA-1.5 setup with Vicuna 7B. ‡- indicates further finetuning as reported in [81]. I - indicates vision only sparsification and I|T indicates vision-language sparsification, as reported in [29].",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b012",
+      "page": 6,
+      "kind": "text",
+      "text": "All FastVLM models reported in the paper are trained on a single node with 8× NVIDIA\nH100-80GB GPUs. Stage 1 training of VLM is quick, taking roughly 30 minutes to train with\na Qwen2-7B decoder. Stage 1.5 and Stage 2 training runs are dependent on input resolution.\nFor an input resolution of 1024×1024, Stage 1.5 takes 77 hours and Stage 2 takes 8 hours.\nThe reported wall clock times correspond to the following datasets used in these stages:\n15 million samples in Stage 1.5 and 1.1 million samples in Stage 2.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b013",
+      "page": 6,
+      "kind": "text",
+      "text": "Evaluation. We evaluate the models on the mainstream benchmarks of GQA [30], ScienceQA\n[55], TextVQA [69], POPE [44], LLaVA-in-the-wild [50],",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0006-b014",
+      "page": 6,
+      "kind": "other",
+      "text": "19774",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0007-b001",
+      "page": 7,
+      "kind": "table",
+      "text": "R1: C1: [header] Row Ann. | C2: [header] Method | C3: [header] Vision Encoder | C4: [header] LLM | C5: [header] Data (M) (PT+IT) | C6: [header] Input Res. | C7: [header] #Visual Tokens | C8: [header, span R1–1/C8–10] Vis. Enc. TTFT GQA SQA Size(M)↓ (ms)↓ | C9: [see R1/C8] | C10: [see R1/C8] | C11:  | C12: [header] Text VQA | C13: [header] POPE | C14: [header] LLaVA BenchW | C15: [header] MM- Vet | C16: [header] VQA v2 | C17: [header] Doc MMMU VQA | C18: [header] BenchI | C19: [header, span R1–1/C19–20] Seed | C20: [see R1/C19]\nR2: C1: Model R1 | C2: nanoLLaVA | C3: ViT-SO400M | C4: Qw.1.5 | C5: - | C6: 384 | C7: 0.5B 729 | C8: Comparison 430 | C9: 535 | C10: 54.8 | C11: 59.0 | C12: 46.7 | C13: 84.1 | C14: - | C15: - 70.8 | C16: - | C17:  | C18: 30.4 | C19: [span R2–2/C19–20] - | C20: [see R2/C19]\nR3: C1: R2 | C2: LLaVAOV [41]* | C3: ViT-SO400M | C4: Qw.2 | C5: 4.5+3.2 | C6: 1152 | C7: 7290 | C8: 430 | C9: 14124 | C10: - | C11: 67.2 | C12: - | C13: - | C14: - | C15: 29.1 | C16: - 70.0 | C17: 31.4 | C18:  | C19: [span R3–3/C19–20] 65.5 | C20: [see R3/C19]\nR4: C1: R3 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+1.1 | C6: 1024 | C7: 256 | C8: 125 | C9: 166 | C10: 61.6 | C11: 61.4 | C12: 57.4 | C13: 87.4 | C14: 56.0 | C15: 31.8 | C16: 77.0 61.0 | C17:  | C18: 30.9 | C19: [span R4–4/C19–20] 65.6 | C20: [see R4/C19]\nR5: C1: R4 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 1024 | C7: 256 | C8: 125 | C9: 166 | C10: 63.1 | C11: 81.5 | C12: 62.9 | C13: 86.6 | C14: 66.7 | C15: 29.8 | C16: 78.8 70.4 | C17:  | C18: 32.9 | C19: [span R5–5/C19–20] 69.2 | C20: [see R5/C19]\nR6: C1: R5 | C2: FastVLM (Ours)* | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 2048 | C7: 1280 | C8: 125 | C9: 918 | C10: 64.0 | C11: 80.7 | C12: 65.4 | C13: 86.9 | C14: 65.2 | C15: 35.3 | C16: 79.2 82.1 | C17:  | C18: 32.9 | C19: [span R6–6/C19–20] 69.6 | C20: [see R6/C19]\nR7: C1: [row section] 1-2B Model Comparison | C2:  | C3:  | C4:  | C5:  | C6:  | C7:  | C8:  | C9:  | C10:  | C11:  | C12:  | C13:  | C14:  | C15:  | C16:  | C17:  | C18:  | C19:  | C20: \nR8: C1: R6 | C2: [18] | C3: ViT-L/14 | C4: ML. | C5: 1.2+3.6 | C6: 336 | C7: 144 | C8: 304 | C9: 458 | C10: 59.3 66.7 | C11: 52.1 | C12: 84.3 | C13: - | C14:  | C15: - | C16: - - | C17: - | C18:  | C19: [span R8–8/C19–20] - | C20: [see R8/C19]\nR9: C1: R7 | C2: MobileVLMv2 FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+1.1 | C6: 768 | C7: 144 | C8: 125 | C9: 152 | C10: 63.9 75.8 | C11: 64.4 | C12: 87.2 | C13: 65.2 | C14: 35.4 | C15: 79.4 | C16: 61.3 | C17:  | C18: 34.9 | C19: [span R9–9/C19–20] 71.7 | C20: [see R9/C19]\nR10: C1: R8 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 768 | C7: 144 | C8: 125 | C9: 152 | C10: 64.2 87.9 | C11: 66.4 | C12:  | C13: 88.3 | C14: 68.5 | C15: 41.1 | C16: 80.1 69.4 | C17:  | C18: 38.1 | C19: [span R10–10/C19–20] 72.4 | C20: [see R10/C19]\nR11: C1: R9 | C2: DeepSeekVL [54] | C3: ViT-SO400M | C4: DS. | C5: - | C6: 384 | C7: 576 | C8: 430 | C9: - | C10: - - | C11: - | C12:  | C13: 87.6 | C14: - | C15: 34.8 | C16: - | C17:  | C18: 32.2 | C19: [span R11–11/C19–20] 66.7 | C20: [see R11/C19]\nR12: C1: R10 | C2: MM1 [61]* | C3: ViT-H | C4: - | C5: 3000+1.5 | C6: 1344 | C7: 720 | C8: 632 | C9: - | C10: - 62.3 | C11: 68.2 | C12: 87.4 | C13:  | C14: 67.5 | C15: 39.4 | C16: - - | C17: 68.4 | C18: 33.2 | C19: [span R12–12/C19–20] 65.6 | C20: [see R12/C19]\nR13: C1: R11 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+1.1 | C6: 1024 | C7: 256 | C8: 125 | C9: 233 | C10: 64.2 74.8 | C11: 66.0 | C12: 88.0 | C13:  | C14: 66.9 | C15: 37.6 | C16: 79.9 67.7 | C17:  | C18: 33.1 | C19: [span R13–13/C19–20] 71.4 | C20: [see R13/C19]\nR14: C1: R12 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 1024 | C7: 256 | C8: 125 | C9: 233 | C10: 64.3 89.9 | C11: 69.0 | C12: 87.8 | C13: 68.0 | C14:  | C15: 43.6 | C16: 80.7 75.6 | C17:  | C18: 39.1 | C19: [span R14–14/C19–20] 73.1 | C20: [see R14/C19]\nR15: C1: R13 | C2: FastVLM (Ours)* | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 2048 | C7: 1280 | C8: 125 | C9: 1263 | C10: 64.7 90.8 | C11: 71.5 | C12: 86.8 | C13: 71.3 | C14: 45.2 | C15: 81.0 | C16:  | C17: 87.6 | C18: 40.1 | C19: [span R15–15/C19–20] 73.4 | C20: [see R15/C19]\nR16: C1: [row section] 7B Model Comparison | C2:  | C3:  | C4:  | C5:  | C6:  | C7:  | C8:  | C9:  | C10:  | C11:  | C12:  | C13:  | C14:  | C15:  | C16:  | C17:  | C18:  | C19:  | C20: \nR17: C1: R14 | C2: InstructBLIP [19] | C3: ViT-g/14 | C4: Vic. | C5: 129+1.2 | C6: 224 | C7: 32 | C8: 1012 | C9: 302 | C10: 49.2 60.5 | C11: 50.1 | C12: - | C13: 60.9 | C14:  | C15: 26.2 | C16: - - | C17:  | C18: 30.6 | C19: [span R17–17/C19–20] - | C20: [see R17/C19]\nR18: C1: R15 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 0.5+0.6 | C6: 256 | C7: 16 | C8: 125 | C9: 150 | C10: 60.6 | C11: 69.2 | C12: 53.1 82.3 | C13: 60.4 | C14:  | C15: 27.5 | C16: 74.7 | C17: 17.4 | C18: 36.2 | C19: [span R18–18/C19–20] 63.7 | C20: [see R18/C19]\nR19: C1: R16 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 15+1.1 | C6: 256 | C7: 16 | C8: 125 | C9: 150 | C10: 62.1 | C11: 75.7 | C12: 57.2 | C13: 83.9 | C14: 64.0 | C15: 31.5 | C16: 77.3 29.8 | C17:  | C18: 37.6 | C19: [span R19–19/C19–20] 68.8 | C20: [see R19/C19]\nR20: C1: R17 R18 | C2: MobileVLMv2 [18] | C3: ViT-L/14 | C4: Vic. | C5: 1.2+3.6 | C6: 336 | C7: 144 | C8: 304 | C9: 460 | C10: 62.6 | C11: 74.8 - | C12: 62.3 | C13: 85.3 | C14: - | C15: - | C16: - - | C17: 44.8 | C18: - 36.3 | C19: [span R20–20/C19–20] - | C20: [see R20/C19]\nR21: C1: R19 | C2: ConvLLaVA [25] FastVLM (Ours) | C3: ConvNeXT-L FastViTHD | C4: Vic. | C5: 4.9+0.6 | C6: 768 | C7: 144 144 | C8: 200 125 | C9: 496 387 | C10: - | C11: 59.1 | C12: 87.3 | C13: - | C14:  | C15: 44.8 | C16: - 32.9 | C17:  | C18: 34.9 | C19: [span R21–21/C19–20] 68.8 68.2 | C20: [see R21/C19]\nR22: C1:  | C2:  | C3:  | C4: Vic. | C5: 0.5+0.6 | C6: 768 | C7:  | C8:  | C9:  | C10: 62.4 | C11: 67.6 62.9 | C12:  | C13: 87.7 | C14: 63.8 | C15: 31.5 | C16: 78.9 79.1 | C17: 57.3 | C18:  | C19:  | C20: \nR23: C1: R20 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 0.5+1.1 | C6: 768 | C7: 144 | C8: 125 | C9: 387 | C10: 63.2 | C11: 73.5 67.5 | C12:  | C13: 86.3 | C14: 63.9 | C15: 33.0 | C16:  | C17:  | C18: 36.9 | C19: [span R23–23/C19–20] 69.9 | C20: [see R23/C19]\nR24: C1: R21 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 15+1.1 | C6: 768 | C7: 144 | C8: 125 | C9: 387 | C10: 65.0 | C11: 78.7 | C12: 69.4 | C13: 87.5 | C14: 67.0 | C15: 42.2 | C16: 81.3 65.5 | C17:  | C18: 37.0 | C19: [span R24–24/C19–20] 73.7 | C20: [see R24/C19]\nR25: C1: R22 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+1.1 | C6: 768 | C7: 144 | C8: 125 | C9: 446 | C10: 65.6 | C11: 85.9 | C12: 69.5 | C13: 87.2 | C14: 73.0 | C15: 41.3 | C16: 81.3 | C17: 66.9 | C18: 43.6 | C19: [span R25–25/C19–20] 75.3 | C20: [see R25/C19]\nR26: C1: R23 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 768 | C7: 144 | C8: 125 | C9: 446 | C10: 64.7 | C11: 96.0 | C12: 71.9 | C13: 87.4 | C14: 73.6 | C15: 49.4 | C16: 81.1 | C17: 75.3 | C18: 44.6 | C19: [span R26–26/C19–20] 74.3 | C20: [see R26/C19]\nR27: C1: R24 | C2: Qwen-VL [4] | C3: ViT-G/14 | C4: Qw. | C5: 1400+50 | C6: 448 | C7: 256 | C8: 1844 | C9: - | C10: 59.3 | C11: 67.1 | C12: 63.8 | C13: - | C14: - | C15: - | C16: 79.5 65.1 | C17:  | C18: - | C19: [span R27–27/C19–20] - | C20: [see R27/C19]\nR28: C1: R25 | C2: Qwen-VL-Chat [4] | C3: ViT-G/14 | C4: Qw. | C5: 1400+50 | C6: 448 | C7: 256 | C8: 1844 | C9: - | C10: 57.5 | C11: 68.2 61.5 | C12: - 87.7 | C13:  | C14: - | C15: - | C16: 78.2 - | C17: 62.6 | C18: - | C19: [span R28–28/C19–20] - | C20: [see R28/C19]\nR29: C1: R26 | C2: ConvLLaVA [25] | C3: ConvNeXT-L | C4: Vic. | C5: 4.9+0.6 | C6: 1024 | C7: 256 | C8: 200 | C9: 1157 | C10: - | C11: - | C12: 62.5 | C13: - | C14:  | C15: 44.4 | C16:  | C17: 48.5 | C18: 35.1 | C19: [span R29–29/C19–20] 69.3 | C20: [see R29/C19]\nR30: C1: R27 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 0.5+0.6 | C6: 1024 | C7: 256 | C8: 125 | C9: 577 | C10: 63.1 | C11: 67.4 | C12: 64.4 | C13: 88.1 | C14: 64.8 | C15: 31.7 | C16: 79.2 79.3 | C17: 35.6 | C18: 35.1 | C19: [span R30–30/C19–20] 68.5 | C20: [see R30/C19]\nR31: C1: R28 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Vic. | C5: 0.5+1.1 | C6: 1024 | C7: 256 | C8: 125 | C9: 577 | C10: 63.3 | C11: 74.1 | C12: 67.4 | C13: 87.1 | C14: 66.5 | C15: 32.4 | C16: 62.8 | C17:  | C18: 37.3 | C19: [span R31–31/C19–20] 69.9 | C20: [see R31/C19]\nR32: C1: R29 R30 | C2: FastVLM (Ours) FastVLM (Ours) | C3: FastViTHD FastViTHD | C4: Vic. Qw.2 | C5: 15+1.1 15+1.1 | C6: 1024 1024 | C7: 256 256 | C8: 125 125 | C9: 577 641 | C10: 65.2 65.8 | C11: 80.3 84.9 | C12: 70.6 72.1 | C13: 87.2 87.8 | C14: 71.5 75.8 | C15: 40.1 81.6 44.1 81.7 | C16: 73.3 | C17: 72.4 | C18: 36.7 46.2 | C19: [span R32–32/C19–20] 73.5 75.1 | C20: [see R32/C19]\nR33: C1: R31 | C2: LLaVA-1.5 [49] | C3: ViT-L/14 | C4: Vic. | C5: 0.5+0.6 | C6: 336 | C7: 576 | C8: 304 | C9: 1297 | C10: 62.0 | C11: 70.4 58.2 | C12: 85.9 | C13:  | C14: 59.6 | C15: 31.1 | C16: 76.6 | C17: 28.1 | C18: 35.3 | C19: [span R33–33/C19–20] 66.1 | C20: [see R33/C19]\nR34: C1: R32 | C2: MobileVLMv2 [18] | C3: ViT-L/14 | C4:  | C5:  | C6: 336 | C7:  | C8: 304 | C9: 1297 | C10: 64.6 | C11: 74.8 66.8 | C12:  | C13: 86.1 | C14: - | C15: - | C16: - - | C17:  | C18: - | C19: [span R34–34/C19–20] - | C20: [see R34/C19]\nR35: C1: R33 | C2: ShareGPT4V [12] | C3: ViT-L/14 | C4: Vic. Vic. | C5: 1.2+3.6 1.2+0.7 | C6:  | C7: 576 576 | C8: 304 | C9: 1297 | C10: 63.3 | C11: 68.4 | C12: 85.7 | C13:  | C14: 72.6 | C15: 37.6 | C16: 80.6 | C17: - | C18: - | C19: [span R35–35/C19–20] 69.7 | C20: [see R35/C19]\nR36: C1: R34 | C2: ViTamin [11] | C3: ViTamin-L | C4: Vic. | C5: 0.5+0.6 | C6: 336 | C7: 576 | C8: 333 | C9: 1308 | C10: 61.6 | C11: 67.6 | C12: 60.4 59.8 | C13:  | C14: 66.1 | C15: 33.6 | C16: 78.9 - | C17:  | C18: - | C19:  | C20: \nR37: C1: R35 | C2: ConvLLaVA [25] | C3: ConvNeXT-L | C4: Vic. | C5: 4.9+0.6 | C6: 384 1536 | C7: 576 | C8: 200 | C9: 2740 | C10: - | C11: - 65.8 | C12: 87.3 | C13: 85.5 | C14: - | C15: 45.9 | C16: - 59.0 | C17:  | C18:  | C19: [span R37–37/C19–20] - 70.2 | C20: [see R37/C19]\nR38: C1: R36 | C2: VILA [46] | C3:  | C4: L-2 | C5: 50+1 | C6:  | C7:  | C8: 304 | C9:  | C10:  | C11:  | C12: 85.5 | C13:  | C14:  | C15:  | C16:  | C17:  | C18: 35.8 | C19:  | C20: \nR39: C1: R37 | C2: LLaVA-FlexAttn [42] | C3: ViT-L/14 ViT-L/14 | C4: Vic. | C5: 0.5+0.6 | C6: 336 | C7: 576 | C8: 304 | C9: 1297 | C10: 62.3 68.2 | C11: 64.4 - | C12: 85.9 | C13:  | C14: 69.7 | C15: 34.9 | C16: 79.9 78.7 | C17: - | C18: - - | C19: [span R39–39/C19–20] 62.8 | C20: [see R39/C19]\nR40: C1: R38 | C2: MM1 [61]* | C3: ViT-H | C4: - | C5: 3000+1.5 | C6: 1008 1344 | C7: 576 720 | C8: 632 | C9: - - | C10: 62.2 - 72.6 | C11:  | C12: 48.9 72.8 | C13: 86.6 | C14: - 81.5 | C15: 29.4 42.1 | C16: 76.8 | C17: - | C18: 37.0 | C19: [span R40–40/C19–20] - 69.9 | C20: [see R40/C19]\nR41: C1: R39 | C2: LLaVA-NeXT †* | C3: ViT-L/14 | C4: L-3 | C5: - | C6: 672 | C7: 2880 | C8: 304 | C9: 20347 | C10: 65.2 72.8 | C11: 64.6 | C12: - | C13: 80.1 | C14: - | C15: 82.8 - | C16: 78.2 | C17:  | C18: 41.7 | C19: [span R41–41/C19–20] 72.7 | C20: [see R41/C19]\nR42: C1: R40 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+6.5 | C6: 1024 | C7: 256 | C8: 125 | C9: 641 | C10:  | C11:  | C12: 87.3 | C13: 72.4 | C14: 47.6 | C15:  | C16: 82.3 81.6 | C17: 78.7 | C18: 42.8 47.3 | C19:  | C20: 75.9\nR43: C1: R41 | C2: FastVLM (Ours) | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6: 1024 | C7: 256 | C8: 125 | C9: 641 | C10: 66.0 87.4 65.2 95.7 | C11: 73.1 73.4 | C12: 86.9 | C13: 71.1 | C14: 48.4 | C15:  | C16: 82.7 | C17: [span R43–43/C17–20] 74.1 | C18: [see R43/C17] | C19: [see R43/C17] | C20: [see R43/C17]\nR44: C1: R42 | C2: FastVLM (Ours)* | C3: FastViTHD | C4: Qw.2 | C5: 15+12.5 | C6:  | C7: 1280 | C8:  | C9: 3721 | C10: 65.5 | C11:  | C12: 87.6 | C13:  | C14: 75.1 | C15: 54.7 | C16: 82.5 | C17: 92.3 | C18: 47.6 | C19: [span R44–44/C19–20] 75.8 | C20: [see R44/C19]\nR45: C1:  | C2:  | C3:  | C4:  | C5:  | C6: 2048 | C7:  | C8: 125 | C9:  | C10: 96.9 | C11:  | C12: 76.6 | C13:  | C14:  | C15:  | C16:  | C17:  | C18:  | C19:  | C20: \nR46: C1: [row section] VLMs with Multiple Vision Encoders and 8B LLM | C2:  | C3:  | C4:  | C5:  | C6:  | C7:  | C8:  | C9:  | C10:  | C11:  | C12:  | C13:  | C14:  | C15:  | C16:  | C17:  | C18:  | C19:  | C20: \nR47: C1: 200 R43 304 | C2: MiniGemini-HD † | C3: ConvNeXT-L L-3 | C4:  | C5: 1.5+1.5 | C6: 1536 672 | C7: 2880 | C8: 21832 | C9:  | C10: 64.5 75.1 | C11: 70.2 | C12: - | C13: - | C14: - | C15: - | C16: 74.6 | C17: 37.3 | C18: [span R47–47/C18–20] 73.2 | C19: [see R47/C18] | C20: [see R47/C18]\nR48: C1: R44 304 | C2: Cambrian-1 [73] | C3: ViT-L/14 ViT-SO400M ConvNeXt-XXL DINOv2-ViT-L/14 ViT-L/14 | C4: L-3 | C5: 2.5+7 | C6: 384 1024 518 336 | C7: 576 | C8: 430 846 304 | C9: 5085 | C10: 64.6 | C11: 80.4 | C12: 71.7 - | C13: - | C14:  | C15: - | C16: - 77.8 | C17: 42.7 | C18: [span R48–48/C18–20] 74.7 | C19: [see R48/C18] | C20: [see R48/C18]",
+      "section": "4. Experiments",
+      "label": "Table 6. VLM evaluations and comparison with recent methods. The models are grouped based on total number of visual tokens. \"-\" indicates that performance was not reported in the respective paper. For the dataset column, \"-\" indicates that the dataset size for pretraining (\"PT\") or instruction tuning (\"IT\") is not explicitly mentioned in the respective paper. For methods that have more than 2 stages of training, we report the total samples used for all the pretraining stages as part of \"PT\". \"TTFT\" means time to first token (the sum of the vision encoder latency and the LLM prefilling time), we report latency only for models that are publicly available and in a format favorable to MLX [27] \"Vic.\" refers to Vicuna [91], \"Qw.2\" refers to Qwen2 [80] and \"Qw.\" refers to Qwen [3]. \"L-2\" refers to LLaMA-2. \"L-3\" refers to LLaMA-3. \"ML.\" refers to MobileLLaMA [17, 18]. \"DS.\" refers to DeepSeek LLM [20]. * For input resolution and visual tokens, we report the highest supported resolution by the respective models as some models like LLaVA-OneVision [41] and MM1 [61] use dynamic input resolution. FastVLM models using dynamic resolution employs a simple 2×2 grid, with tile size set to 1024. †- performance numbers reported from [73]. For VLMs that use multiple vision encoders, the size of each encoder is listed independently, for TTFT, the latency from each encoder is summed up."
+    },
+    {
+      "bid": "p0007-b002",
+      "page": 7,
+      "kind": "caption",
+      "text": "Table 6. VLM evaluations and comparison with recent methods. The models are grouped based on total number of visual tokens. \"-\" indicates that performance was not reported in the respective paper. For the dataset column, \"-\" indicates that the dataset size for pretraining (\"PT\") or instruction tuning (\"IT\") is not explicitly mentioned in the respective paper. For methods that have more than 2 stages of training, we report the total samples used for all the pretraining stages as part of \"PT\". \"TTFT\" means time to first token (the sum of the vision encoder latency and the LLM prefilling time), we report latency only for models that are publicly available and in a format favorable to MLX [27] \"Vic.\" refers to Vicuna [91], \"Qw.2\" refers to Qwen2 [80] and \"Qw.\" refers to Qwen [3]. \"L-2\" refers to LLaMA-2. \"L-3\" refers to LLaMA-3. \"ML.\" refers to MobileLLaMA [17, 18]. \"DS.\" refers to DeepSeek LLM [20]. * For input resolution and visual tokens, we report the highest supported resolution by the respective models as some models like LLaVA-OneVision [41] and MM1 [61] use dynamic input resolution. FastVLM models using dynamic resolution employs a simple 2×2 grid, with tile size set to 1024. †- performance numbers reported from [73]. For VLMs that use multiple vision encoders, the size of each encoder is listed independently, for TTFT, the latency from each encoder is summed up.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0007-b003",
+      "page": 7,
+      "kind": "other",
+      "text": "19775",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0008-b001",
+      "page": 8,
+      "kind": "text",
+      "text": "VQAv2 [26], MMVet [85], MMMU [87], DocVQA [60] and SeedBench [38]. For GQA, ScienceQA,\nTextVQA, POPE and LLaVA-in-the-wild benchmarks, we use the official evaluation from LLaVA\n[50]. For the remaining evaluations we use lmms-eval [89] library v0.2.2. We use the\ndefault settings for all the evaluations and lmms-eval defaults to 0613 version of GPT for\nevaluations that rely on GPT as a judge.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0008-b002",
+      "page": 8,
+      "kind": "text",
+      "text": "For ablations presented in Sec. 3, we report GQA, TextVQA, POPE, DocVQA and SeedBench. GQA\nand SeedBench are general knowledge benchmarks, DocVQA and TextVQA represent text-rich\nevaluations and POPE is a hallucination benchmark. Together these benchmarks provide\ndiversity and are quick to evaluate for ablations. Most importantly, they exhibit lower\nvariance to different initializations and under probabilistic decoding setting. We report\nthe variance for all the evals for different initialization in Sec. D.3. The standard\ndeviation across the 5 selected metrics is less than 0.5. We call the average of these 5\nbenchmarks Avg-5, and use it as a reliable signal for our analysis. The empirical standard\ndeviation estimate for Avg-5 is 0.1.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0008-b003",
+      "page": 8,
+      "kind": "text",
+      "text": "Benchmarking. We benchmark all the models on a MacBook Pro with the M1 Max chip and 32GB\nRAM. The image encoder is converted to a Core ML package file using coremltools v7.2 and\nbenchmarked on the neural engine using XCode 15.4 (15F31d). The LLM is benchmarked on the\nMacBook Pro GPU using MLX [27]. The model is first converted using mlx lm.convert tool,\nwhich converts the models on huggingface to the MLX format and casts the tensors to FP16.\nThe prefilling latency is estimated using mlx lm.cache prompt tool [27].\nTime-To-First-Token (TTFT) is estimated by adding the image encoding latency at a specific\nresolution to the LLM prefilling latency for the associated visual tokens.",
+      "section": "4. Experiments"
+    },
+    {
+      "bid": "p0008-b004",
+      "page": 8,
+      "kind": "heading",
+      "text": "4.1. Comparison with state-of-the-art",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b005",
+      "page": 8,
+      "kind": "text",
+      "text": "In Tab. 6, we compare FastVLM with recently published methods. The training setup can vary\nwidely between works. For each, we report the LLM decoder and the sizes of the instruction\ntuning and pretraining datasets used to train the respective VLMs, to facilitate a fair\ncomparison.",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b006",
+      "page": 8,
+      "kind": "text",
+      "text": "Hierarchical Backbones. When we compare FastVLM (R20) with ConvLLaVA [25] (R18), with the\nsame LLM and similar training data size, our model obtains +8.4% better performance on\nTextVQA and +12.5% better performance on DocVQA while being 22% faster. The gap widens at\nhigher resolution, where FastVLM (R28 and R29) achieves superior performance on wide range\nof benchmarks while being 2× faster than ConvLLaVA (R26), with the same LLM decoder.",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b007",
+      "page": 8,
+      "kind": "text",
+      "text": "Dataset Scaling. When scaling the pretraining dataset by incorporating an intermediate\npretraining stage for resolution scaling with 15M samples, FastVLM (R21) matches",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b008",
+      "page": 8,
+      "kind": "text",
+      "text": "or surpasses MM1 [61] (R38) across a wide range of benchmarks. Remarkably, FastVLM\nachieves this performance while generating 5× fewer visual tokens. With an input\nresolution of 1024×1024 and a larger instruction tuning dataset of size 12.5M, FastVLM\n(R41) outperforms MM1 (R38) and LLaVA-NeXT (R39) across various benchmarks, including\ntext-rich evaluations, like TextVQA and DocVQA, which are sensitive to input resolution\nand number of visual tokens. The gap widens when further scale up input resolution using\nAnyRes, more details in Sec. C.1. We provide details of the dataset splits in Sec. D.",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b009",
+      "page": 8,
+      "kind": "text",
+      "text": "Multiple Vision Encoders. Recently, MiniGemini [45] and Cambrian-1 [73] introduced models\nthat rely on multiple vision encoders. In Tab. 6, we compare FastVLM (R40), which uses a\nsingle vision encoder with methods that use multiple encoders and trained on similarly\nscaled visual instruction tuning dataset. In Cambrian-1 [73] (R44), vision encoding\ncontributes 3.2× more than LLM prefilling to the total time-to-first-token of\napproximately 5 seconds (detailed breakdown is provided in Tab. 9). FastVLM (R40)\noutperforms Cambrian-1 (R44) when trained on a similar visual instruction tuning dataset,\nwhile being 7.9× faster. By scaling the instruction tuning dataset to 12.5M, FastVLM (R41)\nachieves superior performance over Cambrian-1 (R44) with 2.3× fewer visual tokens, even on\ntext-rich evaluations (see Tab. 10) that are sensitive to the number of visual tokens.",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b010",
+      "page": 8,
+      "kind": "text",
+      "text": "Effect of Decoder. VLM performance also depends on the quality of LLM, as demonstrated in\nprior studies, like [40]. By switching from Vicuna-7B (R21, R29) to Qwen2 [72, 80] models\n(R22, R30), we see improvement in performance across all the benchmarks. The improvements\nare significant on MMVet, LLaVA-in-the-wild and MMMU benchmarks. With Qwen2-0.5B as the\nLLM decoder, FastVLM (R4) outperforms LLaVA-OneVision [41] (R2) while being 85× faster.\nThis result underscores the quality of our vision encoder, as both models use the same LLM\ndecoder, while FastViTHD is 3.4× smaller compared to SigLIP-SO400M [88].",
+      "section": "4.1. Comparison with state-of-the-art"
+    },
+    {
+      "bid": "p0008-b011",
+      "page": 8,
+      "kind": "heading",
+      "text": "5. Conclusion",
+      "section": "5. Conclusion"
+    },
+    {
+      "bid": "p0008-b012",
+      "page": 8,
+      "kind": "text",
+      "text": "In this work, we introduced FastVLM, which leverages the FastViTHD vision backbone for\nefficient encoding of highresolution inputs. FastViTHD has a hybrid architecture, is\npretrained on reinforced image-text data, and outputs a substantially reduced number of\nvisual tokens with minimal accuracy sacrifice. FastVLM has competitive performance with\nprior works across a wide range of VLM benchmarks while improving efficiency in both\ntime-to-first-token and the number of parameters in the vision backbone. Rigorous\nbenchmarking on an M1 MacBook Pro demonstrates that FastVLM achieves a state-of-the-art\nresolution-latencyaccuracy trade-off compared to existing works.",
+      "section": "5. Conclusion"
+    },
+    {
+      "bid": "p0008-b013",
+      "page": 8,
+      "kind": "other",
+      "text": "19776",
+      "section": "5. Conclusion"
+    },
+    {
+      "bid": "p0009-b001",
+      "page": 9,
+      "kind": "heading",
+      "text": "References",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b002",
+      "page": 9,
+      "kind": "text",
+      "text": "Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine Miech, Iain Barr, Yana Hasson,\nKarel Lenc, Arthur Mensch, Katherine Millican, Malcolm Reynolds, Roman Ring, Eliza\nRutherford, Serkan Cabi, Tengda Han, Zhitao Gong, Sina Samangooei, Marianne Monteiro,\nJacob L. Menick, Sebastian Borgeaud, Andy Brock, Aida Nematzadeh, Sahand Sharifzadeh,\nMikolaj Binkowski, Ricardo Barreira, Oriol Vinyals, Andrew Zisserman, and Kar´en Simonyan.\nFlamingo: a visual language model for few-shot learning. Advances in neural information\nprocessing systems, 2022. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b003",
+      "page": 9,
+      "kind": "text",
+      "text": "Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel, Yusuf Hanafy, Wanrong Zhu, Kalyani\nMarathe, Yonatan Bitton, Samir Gadre, Shiori Sagawa, Jenia Jitsev, Simon Kornblith, Pang\nWei Koh, Gabriel Ilharco, Mitchell Wortsman, and Ludwig Schmidt. Openflamingo: An\nopen-source framework for training large autoregressive vision-language models. arXiv\npreprint arXiv:2308.01390, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b004",
+      "page": 9,
+      "kind": "text",
+      "text": "Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin Ge,\nYu Han, Fei Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin, Runji Lin, Dayiheng Liu, Gao\nLiu, Chengqiang Lu, Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren, Xuancheng Ren, Chuanqi\nTan, Sinan Tan, Jianhong Tu, Peng Wang, Shijie Wang, Wei Wang, Shengguang Wu, Benfeng Xu,\nJin Xu, An Yang, Hao Yang, Jian Yang, Shusheng Yang, Yang Yao, Bowen Yu, Hongyi Yuan,\nZheng Yuan, Jianwei Zhang, Xingxuan Zhang, Yichang Zhang, Zhenru Zhang, Chang Zhou,\nJingren Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical report. arXiv preprint\narXiv:2309.16609, 2023. 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b005",
+      "page": 9,
+      "kind": "text",
+      "text": "Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang\nZhou, and Jingren Zhou. Qwen-vl: A versatile vision-language model for understanding,\nlocalization, text reading, and beyond. arXiv preprint arXiv:2308.12966, 202k. 2, 7",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b006",
+      "page": 9,
+      "kind": "text",
+      "text": "Rohan Bavishi, Erich Elsen, Curtis Hawthorne, Maxwell Nye, Augustus Odena, Arushi Somani,\nand Sa˘gnak Tas¸ırlar. Introducing our multimodal models, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b007",
+      "page": 9,
+      "kind": "text",
+      "text": "Lucas Beyer, Andreas Steiner, Andr´e Susano Pinto, Alexander Kolesnikov, Xiao Wang, Daniel\nSalz, Maxim Neumann, Ibrahim Alabdulmohsin, Michael Tschannen, Emanuele Bugliarello,\nThomas Unterthiner, Daniel Keysers, Skanda Koppula, Fangyu Liu, Adam Grycner, Alexey\nGritsenko, Neil Houlsby, Manoj Kumar, Keran Rong, Julian Eisenschlos, Rishabh Kabra,\nMatthias Bauer, Matko Boˇsnjak, Xi Chen, Matthias Minderer, Paul Voigtlaender, Ioana Bica,\nIvana Balazevic, Joan Puigcerver, Pinelopi Papalampidi, Olivier Henaff, Xi Xiong, Radu\nSoricut, Jeremiah Harmsen, and Xiaohua Zhai. Paligemma: A versatile 3b vlm for transfer,\n2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b008",
+      "page": 9,
+      "kind": "text",
+      "text": "Mu Cai, Jianwei Yang, Jianfeng Gao, and Yong Jae Lee. Matryoshka multimodal models. arXiv\npreprint arXiv:2405.17430, 2024. 3, 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b009",
+      "page": 9,
+      "kind": "text",
+      "text": "Jie \"Cao and Jing\" Xiao. \"an augmented benchmark dataset for geometric question answering\nthrough dual parallel text encoding\". In \"Proceedings of the 29th International Conference\non Computational Linguistics\", \"2022\". 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b010",
+      "page": 9,
+      "kind": "text",
+      "text": "Junbum Cha, Wooyoung Kang, Jonghwan Mun, and Byungseok Roh. Honeybee: Locality-enhanced\nprojector for multimodal llm. In Proceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition (CVPR), 2024. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b011",
+      "page": 9,
+      "kind": "text",
+      "text": "Soravit Changpinyo, Piyush Sharma, Nan Ding, and Radu Soricut. Conceptual 12m: Pushing\nweb-scale image-text pretraining to recognize long-tail visual concepts. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3558-3568, 2021.\n2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b012",
+      "page": 9,
+      "kind": "text",
+      "text": "Jieneng Chen, Qihang Yu, Xiaohui Shen, Alan Yuille, and Liang-Chieh Chen. Vitamin:\nDesigning scalable vision models in the vision-language era. In Proceedings of the\nIEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024. 4, 7, 1, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b013",
+      "page": 9,
+      "kind": "text",
+      "text": "Lin Chen, Jisong Li, Xiaoyi Dong, Pan Zhang, Conghui He, Jiaqi Wang, Feng Zhao, and Dahua\nLin. Sharegpt4v: Improving large multi-modal models with better captions. arXiv preprint\narXiv:2311.12793, 2023. 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b014",
+      "page": 9,
+      "kind": "text",
+      "text": "Liang Chen, Haozhe Zhao, Tianyu Liu, Shuai Bai, Junyang Lin, Chang Zhou, and Baobao Chang.\nAn image is worth 1/2 tokens after layer 2: Plug-and-play inference acceleration for large\nvision-language models, 2024. 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b015",
+      "page": 9,
+      "kind": "text",
+      "text": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong\nZhang, Xizhou Zhu, Lewei Lu, Bin Li, Ping Luo, Tong Lu, Yu Qiao, and Jifeng Dai. Internvl:\nScaling up vision foundation models and aligning for generic visual-linguistic tasks.\narXiv preprint arXiv:2312.14238, 2023. 2, 3, 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b016",
+      "page": 9,
+      "kind": "text",
+      "text": "Zhe Chen, Weiyun Wang, Hao Tian, Shenglong Ye, Zhangwei Gao, Erfei Cui, Wenwen Tong,\nKongzhi Hu, Jiapeng Luo, Zheng Ma, et al. How far are we to gpt-4v? closing the gap to\ncommercial multimodal models with open-source suites. arXiv preprint arXiv:2404.16821,\n2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b017",
+      "page": 9,
+      "kind": "text",
+      "text": "Chenglin Yang et al. MOAT: Alternating mobile convolution and attention brings strong\nvision models. In ICLR, 2023. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b018",
+      "page": 9,
+      "kind": "text",
+      "text": "Xiangxiang Chu, Limeng Qiao, Xinyang Lin, Shuang Xu, Yang Yang, Yiming Hu, Fei Wei, Xinyu\nZhang, Bo Zhang, Xiaolin Wei, et al. Mobilevlm: A fast, reproducible and strong vision\nlanguage assistant for mobile devices. arXiv preprint arXiv:2312.16886, 2023. 3, 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b019",
+      "page": 9,
+      "kind": "text",
+      "text": "Xiangxiang Chu, Limeng Qiao, Xinyu Zhang, Shuang Xu, Fei Wei, Yang Yang, Xiaofei Sun,\nYiming Hu, Xinyang Lin, Bo Zhang, et al. Mobilevlm v2: Faster and stronger baseline for\nvision language model. arXiv preprint arXiv:2402.03766, 2024. 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b020",
+      "page": 9,
+      "kind": "text",
+      "text": "Wenliang Dai, Junnan Li, Dongxu Li, Anthony Meng Huat Tiong, Junqi Zhao, Weisheng Wang,\nBoyang Li, Pascale Fung, and Steven Hoi. Instructblip: Towards generalpurpose\nvision-language models with instruction tuning, 2023. 2, 3, 7",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b021",
+      "page": 9,
+      "kind": "text",
+      "text": "DeepSeek-AI. Deepseek llm: Scaling open-source language models with longtermism. arXiv\npreprint arXiv:2401.02954, 2024. 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b022",
+      "page": 9,
+      "kind": "text",
+      "text": "Haiwen Diao, Yufeng Cui, Xiaotong Li, Yueze Wang, Huchuan Lu, and Xinlong Wang. Unveiling\nencoder-free vision-language models. arXiv preprint arXiv:2406.11832, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0009-b023",
+      "page": 9,
+      "kind": "other",
+      "text": "19777",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b001",
+      "page": 10,
+      "kind": "text",
+      "text": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai,\nThomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, et\nal. An image is worth 16x16 words: Transformers for image recognition at scale. arXiv\npreprint arXiv:2010.11929, 2020. 2, 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b002",
+      "page": 10,
+      "kind": "text",
+      "text": "Alex Fang, Albin Madappally Jose, Amit Jain, Ludwig Schmidt, Alexander Toshev, and\nVaishaal Shankar. Data filtering networks. arXiv preprint arXiv:2309.17425, 2023. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b003",
+      "page": 10,
+      "kind": "text",
+      "text": "Samir Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios Smyrnis, Thao\nNguyen, Ryan Marten, Mitchell Wortsman, Dhruba Ghosh, Jieyu Zhang, et al. Datacomp: In\nsearch of the next generation of multimodal datasets. arXiv preprint arXiv:2304.14108,\n2023. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b004",
+      "page": 10,
+      "kind": "text",
+      "text": "Chunjiang Ge, Sijie Cheng, Ziming Wang, Jiale Yuan, Yuan Gao, Jun Song, Shiji Song, Gao\nHuang, and Bo Zheng. Convllava: Hierarchical backbones as visual encoder for large\nmultimodal models, 2024. 2, 3, 7, 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b005",
+      "page": 10,
+      "kind": "text",
+      "text": "Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh. Making the v\nin vqa matter: Elevating the role of image understanding in visual question answering. In\nProceedings of the IEEE conference on computer vision and pattern recognition, pages\n6904-6913, 2017. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b006",
+      "page": 10,
+      "kind": "text",
+      "text": "Awni Hannun, Jagrit Digani, Angelos Katharopoulos, and Ronan Collobert. MLX: Efficient and\nflexible machine learning on apple silicon, 2023. 7, 8, 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b007",
+      "page": 10,
+      "kind": "text",
+      "text": "Wenbo Hu, Zi-Yi Dou, Liunian Harold Li, Amita Kamath, Nanyun Peng, and Kai-Wei Chang.\nMatryoshka query transformer for large vision-language models, 2024. 3, 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b008",
+      "page": 10,
+      "kind": "text",
+      "text": "Wenxuan Huang, Zijie Zhai, Yunhang Shen, Shaoshen Cao, Fei Zhao, Xiangfeng Xu, Zheyu Ye,\nand Shaohui Lin. Dynamic-llava: Efficient multimodal large language models via dynamic\nvision-language context sparsification, 2024. 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b009",
+      "page": 10,
+      "kind": "text",
+      "text": "Drew A Hudson and Christopher D Manning. Gqa: A new dataset for real-world visual\nreasoning and compositional question answering. In Proceedings of the IEEE/CVF conference\non computer vision and pattern recognition, pages 6700-6709, 2019. 6, 5",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b010",
+      "page": 10,
+      "kind": "text",
+      "text": "Kushal Kafle, Scott Cohen, Brian Price, and Christopher Kanan. Dvqa: Understanding data\nvisualizations via question answering. In CVPR, 2018. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b011",
+      "page": 10,
+      "kind": "text",
+      "text": "Siddharth Karamcheti, Suraj Nair, Ashwin Balakrishna, Percy Liang, Thomas Kollar, and\nDorsa Sadigh. Prismatic vlms: Investigating the design space of visually-conditioned\nlanguage models. In International Conference on Machine Learning (ICML), 2024. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b012",
+      "page": 10,
+      "kind": "text",
+      "text": "Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali\nFarhadi. A diagram is worth a dozen images, 2016. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b013",
+      "page": 10,
+      "kind": "text",
+      "text": "Geewook Kim, Teakgyu Hong, Moonbin Yim, JeongYeon Nam, Jinyoung Park, Jinyeong Yim,\nWonseok Hwang, Sangdoo Yun, Dongyoon Han, and Seunghyun Park. Ocr-free document\nunderstanding transformer. In European Conference on Computer Vision (ECCV), 2022. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b014",
+      "page": 10,
+      "kind": "text",
+      "text": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson,\nTete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar,",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b015",
+      "page": 10,
+      "kind": "text",
+      "text": "and Ross Girshick. Segment anything. arXiv preprint arXiv:2304.02643, 2023. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b016",
+      "page": 10,
+      "kind": "text",
+      "text": "Ranjay Krishna, Yuke Zhu, Oliver Groth, Justin Johnson, Kenji Hata, Joshua Kravitz,\nStephanie Chen, Yannis Kalantidis, Li-Jia Li, David A. Shamma, Michael S. Bernstein, and\nLi Fei-Fei. Visual genome: Connecting language and vision using crowdsourced dense image\nannotations. International Journal of Computer Vision, 2017. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b017",
+      "page": 10,
+      "kind": "text",
+      "text": "Hugo Laurenc¸on, Andr´es Marafioti, Victor Sanh, and L´eo Tronchon. Building and better\nunderstanding visionlanguage models: insights and future directions., 2024. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b018",
+      "page": 10,
+      "kind": "text",
+      "text": "Bohao Li, Rui Wang, Guangzhi Wang, Yuying Ge, Yixiao Ge, and Ying Shan. Seed-bench:\nBenchmarking multimodal llms with generative comprehension. arXiv preprint\narXiv:2307.16125, 2023. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b019",
+      "page": 10,
+      "kind": "text",
+      "text": "Bo Li, Hao Zhang, Kaichen Zhang, Dong Guo, Yuanhan Zhang, Renrui Zhang, Feng Li, Ziwei\nLiu, and Chunyuan Li. Llava-next: What else influences visual instruction tuning beyond\ndata?, 2024. 6, 1, 2, 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b020",
+      "page": 10,
+      "kind": "text",
+      "text": "Bo Li, Kaichen Zhang, Hao Zhang, Dong Guo, Renrui Zhang, Feng Li, Yuanhan Zhang, Ziwei\nLiu, and Chunyuan Li. Llava-next: Stronger llms supercharge multimodal capabilities in the\nwild, 2024. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b021",
+      "page": 10,
+      "kind": "text",
+      "text": "Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li, Hao Zhang, Kaichen Zhang, Yanwei\nLi, Ziwei Liu, and Chunyuan Li. Llava-onevision: Easy visual task transfer. arXiv preprint\narXiv:2408.03326, 2024. 2, 7, 8, 3, 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b022",
+      "page": 10,
+      "kind": "text",
+      "text": "Junyan Li, Delin Chen, Tianle Cai, Peihao Chen, Yining Hong, Zhenfang Chen, Yikang Shen,\nand Chuang Gan. Flexattention for efficient high-resolution vision-language models. In\nEuropean Conference on Computer Vision, pages 286-302. Springer, 2025. 7",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b023",
+      "page": 10,
+      "kind": "text",
+      "text": "Kevin Y. Li, Sachin Goyal, Joao D. Semedo, and J. Zico Kolter. Inference optimal vlms need\nonly one visual token but larger models, 2024. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b024",
+      "page": 10,
+      "kind": "text",
+      "text": "Yifan Li, Yifan Du, Kun Zhou, Jinpeng Wang, Wayne Xin Zhao, and Ji-Rong Wen. Evaluating\nobject hallucination in large vision-language models. arXiv preprint arXiv:2305.10355,\n2023. 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b025",
+      "page": 10,
+      "kind": "text",
+      "text": "Yanwei Li, Yuechen Zhang, Chengyao Wang, Zhisheng Zhong, Yixin Chen, Ruihang Chu, Shaoteng\nLiu, and Jiaya Jia. Mini-gemini: Mining the potential of multi-modality vision language\nmodels. arXiv preprint arXiv:2403.18814, 2023. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b026",
+      "page": 10,
+      "kind": "text",
+      "text": "Ji Lin, Hongxu Yin, Wei Ping, Yao Lu, Pavlo Molchanov, Andrew Tao, Huizi Mao, Jan Kautz,\nMohammad Shoeybi, and Song Han. Vila: On pre-training for visual language models, 2023. 2,\n7",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b027",
+      "page": 10,
+      "kind": "text",
+      "text": "Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan,\nPiotr Doll´ar, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In\nEuropean Conference on Computer Vision, pages 740-755, 2014. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b028",
+      "page": 10,
+      "kind": "text",
+      "text": "Ziyi Lin, Chris Liu, Renrui Zhang, Peng Gao, Longtian Qiu, Han Xiao, Han Qiu, Chen Lin,\nWenqi Shao, Keqin Chen, et al. Sphinx: The joint mixing of weights, tasks, and visual\nembeddings for multi-modal large language models. arXiv preprint arXiv:2311.07575, 2023.\n2, 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0010-b029",
+      "page": 10,
+      "kind": "other",
+      "text": "19778",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b001",
+      "page": 11,
+      "kind": "text",
+      "text": "Haotian Liu, Chunyuan Li, Yuheng Li, and Yong Jae Lee. Improved baselines with visual\ninstruction tuning, 2023. 1, 2, 3, 5, 6, 7",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b002",
+      "page": 11,
+      "kind": "text",
+      "text": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. In\nAdvances in Neural Information Processing Systems (NeurIPS), 2023. 1, 6, 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b003",
+      "page": 11,
+      "kind": "text",
+      "text": "Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan Zhang, Sheng Shen, and Yong Jae Lee.\nLlava-next: Improved reasoning, ocr, and world knowledge, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b004",
+      "page": 11,
+      "kind": "text",
+      "text": "Yuliang Liu, Zhang Li, Mingxin Huang, Biao Yang, Wenwen Yu, Chunyuan Li, Xucheng Yin,\nCheng lin Liu, Lianwen Jin, and Xiang Bai. Ocrbench: On the hidden mystery of ocr in large\nmultimodal models, 2024. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b005",
+      "page": 11,
+      "kind": "text",
+      "text": "Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, and Saining\nXie. A convnet for the 2020s. Proceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition (CVPR), 2022. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b006",
+      "page": 11,
+      "kind": "text",
+      "text": "Haoyu Lu, Wen Liu, Bo Zhang, Bingxuan Wang, Kai Dong, Bo Liu, Jingxiang Sun, Tongzheng\nRen, Zhuoshu Li, Hao Yang, Yaofeng Sun, Chengqi Deng, Hanwei Xu, Zhenda Xie, and Chong\nRuan. Deepseek-vl: Towards real-world visionlanguage understanding, 2024. 7, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b007",
+      "page": 11,
+      "kind": "text",
+      "text": "Pan Lu, Swaroop Mishra, Tanglin Xia, Liang Qiu, Kai-Wei Chang, Song-Chun Zhu, Oyvind\nTafjord, Peter Clark, and Ashwin Kalyan. Learn to explain: Multimodal reasoning via\nthought chains for science question answering. Advances in Neural Information Processing\nSystems, 2022. 6, 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b008",
+      "page": 11,
+      "kind": "text",
+      "text": "Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao\nCheng, Kai-Wei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical\nreasoning of foundation models in visual contexts. In International Conference on Learning\nRepresentations (ICLR), 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b009",
+      "page": 11,
+      "kind": "text",
+      "text": "Gen Luo, Yiyi Zhou, Yuxin Zhang, Xiawu Zheng, Xiaoshuai Sun, and Rongrong Ji. Feast your\neyes: Mixture-ofresolution adaptation for multimodal large language models. arXiv preprint\narXiv:2403.03003, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b010",
+      "page": 11,
+      "kind": "text",
+      "text": "Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. ChartQA: A benchmark\nfor question answering about charts with visual and logical reasoning. In \"Findings of the\nAssociation for Computational Linguistics: ACL 2022\", \"2022\". 3, 4, 5",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b011",
+      "page": 11,
+      "kind": "text",
+      "text": "Minesh Mathew, Viraj Bagal, Rub`en P´erez Tito, Dimosthenis Karatzas, Ernest Valveny, and\nC. V Jawahar. Infographicvqa, 2021. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b012",
+      "page": 11,
+      "kind": "text",
+      "text": "Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar. Docvqa: A dataset for vqa on document\nimages. In Proceedings of the IEEE/CVF winter conference on applications of computer\nvision, pages 2200-2209, 2021. 8, 3, 5",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b013",
+      "page": 11,
+      "kind": "text",
+      "text": "Brandon McKinzie, Zhe Gan, Jean-Philippe Fauconnier, Sam Dodge, Bowen Zhang, Philipp\nDufter, Dhruti Shah, Xianzhi Du, Futang Peng, Floris Weers, Anton Belyi, Haotian Zhang,\nKaranjeet Singh, Doug Kang, Ankur Jain, Hongyu H`e, Max Schwarzer, Tom Gunter, Xiang Kong,\nAonan Zhang, Jianyu Wang, Chong Wang, Nan Du, Tao Lei, Sam Wiseman, Guoli Yin, Mark Lee,\nZirui Wang, Ruoming Pang, Peter Grasch, Alexander Toshev, and Yinfei Yang. Mm1:",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b014",
+      "page": 11,
+      "kind": "text",
+      "text": "Methods, analysis & insights from multimodal llm pretraining, 2024. 2, 6, 7, 8, 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b015",
+      "page": 11,
+      "kind": "text",
+      "text": "Anand Mishra, Shashank Shekhar, Ajeet Kumar Singh, and Anirban Chakraborty. Ocr-vqa:\nVisual question answering by reading text in images. In ICDAR, 2019. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b016",
+      "page": 11,
+      "kind": "text",
+      "text": "OpenAI. Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b017",
+      "page": 11,
+      "kind": "text",
+      "text": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal,\nGirish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable\nvisual models from natural language supervision. In International conference on machine\nlearning, pages 8748-8763. PMLR, 2021. 1, 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b018",
+      "page": 11,
+      "kind": "text",
+      "text": "Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, and Yan Yan. Llava-prumerge: Adaptive\ntoken reduction for efficient large multimodal models. arXiv preprint arXiv:2403.15388,\n2024. 3, 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b019",
+      "page": 11,
+      "kind": "text",
+      "text": "Piyush Sharma, Nan Ding, Sebastian Goodman, and Radu Soricut. Conceptual captions: A\ncleaned, hypernymed, image alt-text dataset for automatic image captioning. In Proceedings\nof the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1:\nLong Papers), pages 2556-2565, 2018. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b020",
+      "page": 11,
+      "kind": "text",
+      "text": "Baifeng Shi, Ziyang Wu, Maolin Mao, Xin Wang, and Trevor Darrell. When do we not need\nlarger vision models? In European Conference on Computer Vision (ECCV), 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b021",
+      "page": 11,
+      "kind": "text",
+      "text": "Min Shi, Fuxiao Liu, Shihao Wang, Shijia Liao, Subhashree Radhakrishnan, De-An Huang,\nHongxu Yin, Karan Sapra, Yaser Yacoob, Humphrey Shi, Bryan Catanzaro, Andrew Tao, Jan\nKautz, Zhiding Yu, and Guilin Liu. Eagle: Exploring the design space for multimodal llms\nwith mixture of encoders. arXiv:2408.15998, 2024. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b022",
+      "page": 11,
+      "kind": "text",
+      "text": "Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi\nParikh, and Marcus Rohrbach. Towards vqa models that can read. In Proceedings of the\nIEEE/CVF conference on computer vision and pattern recognition, pages 8317-8326, 2019. 6,\n3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b023",
+      "page": 11,
+      "kind": "text",
+      "text": "Quan Sun, Yuxin Fang, Ledell Wu, Xinlong Wang, and Yue Cao. Eva-clip: Improved training\ntechniques for clip at scale. arXiv preprint arXiv:2303.15389, 2023. 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b024",
+      "page": 11,
+      "kind": "text",
+      "text": "Chameleon Team. Chameleon: Mixed-modal early-fusion foundation models, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b025",
+      "page": 11,
+      "kind": "text",
+      "text": "Qwen Team. Qwen2.5: A party of foundation models, 2024. 2, 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b026",
+      "page": 11,
+      "kind": "text",
+      "text": "Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun Woo, Manoj Middepogu, Sai Charitha\nAkula, Jihan Yang, Shusheng Yang, Adithya Iyer, Xichen Pan, Austin Wang, Rob Fergus, Yann\nLeCun, and Saining Xie. Cambrian-1: A fully open, vision-centric exploration of multimodal\nllms, 2024. 2, 3, 7, 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b027",
+      "page": 11,
+      "kind": "text",
+      "text": "Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux,\nTimoth´ee Lacroix, Baptiste Rozi`ere, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien\nRodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. Llama: Open and efficient\nfoundation language models, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b028",
+      "page": 11,
+      "kind": "text",
+      "text": "Maria Tsimpoukelli, Jacob Menick, Serkan Cabi, SM Eslami, Oriol Vinyals, and Felix Hill.\nMultimodal few-shot",
+      "section": "References"
+    },
+    {
+      "bid": "p0011-b029",
+      "page": 11,
+      "kind": "other",
+      "text": "19779",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b001",
+      "page": 12,
+      "kind": "text",
+      "text": "learning with frozen language models. Conference on Neural Information Processing Systems\n(NeurIPS), 2021. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b002",
+      "page": 12,
+      "kind": "text",
+      "text": "Pavan Kumar Anasosalu Vasu, James Gabriel, Jeff Zhu, Oncel Tuzel, and Anurag Ranjan.\nMobileone: An improved one millisecond mobile backbone. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition, 2023. 1",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b003",
+      "page": 12,
+      "kind": "text",
+      "text": "Pavan Kumar Anasosalu Vasu, James Gabriel, Jeff Zhu, Oncel Tuzel, and Anurag Ranjan.\nFastvit: A fast hybrid vision transformer using structural reparameterization. In\nProceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2023. 2,\n3, 4, 1",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b004",
+      "page": 12,
+      "kind": "text",
+      "text": "Pavan Kumar Anasosalu Vasu, Hadi Pouransari, Fartash Faghri, Raviteja Vemulapalli, and\nOncel Tuzel. Mobileclip: Fast image-text models through multi-modal reinforced training.\nIn Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition\n(CVPR), 2024. 2, 3, 4, 1",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b005",
+      "page": 12,
+      "kind": "text",
+      "text": "Le Xue, Manli Shu, Anas Awadalla, Jun Wang, An Yan, Senthil Purushwalkam, Honglu Zhou,\nViraj Prabhu, Yutong Dai, Michael S. Ryoo, Shrikant Kendre, Jieyu Zhang, Can Qin, Shu\nZhang, Chia-Chih Chen, Ning Yu, Juntao Tan, Tulika Manoj Awalgaonkar, Shelby Heinecke,\nHuan Wang, Yejin Choi, Ludwig Schmidt, Zeyuan Chen, Silvio Savarese, Juan Carlos Niebles,\nCaiming Xiong, and Ran Xu. xgenmm (BLIP-3): A family of open large multimodal models.\nCoRR, abs/2408.08872, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b006",
+      "page": 12,
+      "kind": "text",
+      "text": "An Yang, Baosong Yang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Zhou, Chengpeng Li,\nChengyuan Li, Dayiheng Liu, Fei Huang, Guanting Dong, Haoran Wei, Huan Lin, Jialong Tang,\nJialin Wang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Ma, Jin Xu, Jingren Zhou,\nJinze Bai, Jinzheng He, Junyang Lin, Kai Dang, Keming Lu, Keqin Chen, Kexin Yang, Mei Li,\nMingfeng Xue, Na Ni, Pei Zhang, Peng Wang, Ru Peng, Rui Men, Ruize Gao, Runji Lin, Shijie\nWang, Shuai Bai, Sinan Tan, Tianhang Zhu, Tianhao Li, Tianyu Liu, Wenbin Ge, Xiaodong\nDeng, Xiaohuan Zhou, Xingzhang Ren, Xinyu Zhang, Xipin Wei, Xuancheng Ren, Yang Fan, Yang\nYao, Yichang Zhang, Yu Wan, Yunfei Chu, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zhihao\nFan. Qwen2 technical report. arXiv preprint arXiv:2407.10671, 2024. 1, 2, 5, 6, 7, 8, 3",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b007",
+      "page": 12,
+      "kind": "text",
+      "text": "Senqiao Yang, Yukang Chen, Zhuotao Tian, Chengyao Wang, Jingyao Li, Bei Yu, and Jiaya Jia.\nVisionzip: Longer is better but not necessary in vision language models, 2024. 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b008",
+      "page": 12,
+      "kind": "text",
+      "text": "Jiabo Ye, Haiyang Xu, Haowei Liu, Anwen Hu, Ming Yan, Qi Qian, Ji Zhang, Fei Huang, and\nJingren Zhou. mplugowl3: Towards long image-sequence understanding in multimodal large\nlanguage models, 2024. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b009",
+      "page": 12,
+      "kind": "text",
+      "text": "Qinghao Ye, Haiyang Xu, Guohai Xu, Jiabo Ye, Ming Yan, Yiyang Zhou, Junyang Wang, Anwen\nHu, Pengcheng Shi, Yaya Shi, Chaoya Jiang, Chenliang Li, Yuanhong Xu, Hehong Chen, Junfeng\nTian, Qian Qi, Ji Zhang, and Fei Huang. mplug-owl: Modularization empowers large language\nmodels with multimodality, 2023.",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b010",
+      "page": 12,
+      "kind": "text",
+      "text": "Qinghao Ye, Haiyang Xu, Jiabo Ye, Ming Yan, Anwen Hu, Haowei Liu, Qi Qian, Ji Zhang, Fei\nHuang, and Jingren",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b011",
+      "page": 12,
+      "kind": "text",
+      "text": "Zhou. mplug-owl2: Revolutionizing multi-modal large language model with modality\ncollaboration, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b012",
+      "page": 12,
+      "kind": "text",
+      "text": "Weihao Yu, Zhengyuan Yang, Linjie Li, Jianfeng Wang, Kevin Lin, Zicheng Liu, Xinchao Wang,\nand Lijuan Wang. Mm-vet: Evaluating large multimodal models for integrated capabilities.\narXiv preprint arXiv:2308.02490, 2023. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b013",
+      "page": 12,
+      "kind": "text",
+      "text": "Weihao Yu, Chenyang Si, Pan Zhou, Mi Luo, Yichen Zhou, Jiashi Feng, Shuicheng Yan, and\nXinchao Wang. Metaformer baselines for vision. IEEE Transactions on Pattern Analysis and\nMachine Intelligence, 2024. 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b014",
+      "page": 12,
+      "kind": "text",
+      "text": "Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel Stevens,\nDongfu Jiang, Weiming Ren, Yuxuan Sun, Cong Wei, Botao Yu, Ruibin Yuan, Renliang Sun, Ming\nYin, Boyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen.\nMmmu: A massive multi-discipline multimodal understanding and reasoning benchmark for\nexpert agi. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 9556-9567, 2024. 8, 4",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b015",
+      "page": 12,
+      "kind": "text",
+      "text": "Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer. Sigmoid loss for\nlanguage image pre-training. International Conference on Computer Vision (ICCV), 2023. 2,\n3, 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b016",
+      "page": 12,
+      "kind": "text",
+      "text": "Kaichen Zhang, Bo Li, Peiyuan Zhang, Fanyi Pu, Joshua Adrian Cahyono, Kairui Hu, Shuai\nLiu, Yuanhan Zhang, Jingkang Yang, Chunyuan Li, and Ziwei Liu. Lmmseval: Reality check on\nthe evaluation of large multimodal models, 2024. 8",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b017",
+      "page": 12,
+      "kind": "text",
+      "text": "Yuan Zhang, Chun-Kai Fan, Junpeng Ma, Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis\nGudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer, et al. Sparsevlm: Visual token\nsparsification for efficient vision-language model inference. arXiv preprint\narXiv:2410.04417, 2024. 6",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b018",
+      "page": 12,
+      "kind": "text",
+      "text": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi\nLin, Zhuohan Li, Dacheng Li, Eric. P Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica.\nJudging llm-as-a-judge with mt-bench and chatbot arena, 2023. 1, 2, 3, 6, 7",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b019",
+      "page": 12,
+      "kind": "text",
+      "text": "Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mohamed Elhoseiny. Minigpt-4: Enhancing\nvision-language understanding with advanced large language models. arXiv preprint\narXiv:2304.10592, 2023. 2",
+      "section": "References"
+    },
+    {
+      "bid": "p0012-b020",
+      "page": 12,
+      "kind": "other",
+      "text": "19780",
+      "section": "References"
+    }
+  ],
+  "source": {
+    "url": "https://arxiv.org/abs/2412.13303",
+    "authors": [
+      "Pavan Kumar Anasosalu Vasu",
+      "Fartash Faghri",
+      "Chun-Liang Li",
+      "Cem Koc",
+      "Nate True",
+      "Albert Antony",
+      "Gokul Santhanam",
+      "James Gabriel",
+      "Peter Grasch",
+      "Oncel Tuzel",
+      "Hadi Pouransari"
+    ],
+    "year": 2025
+  }
+}
